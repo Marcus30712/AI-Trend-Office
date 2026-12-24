@@ -2,7 +2,7 @@
 // 사용법: node tools/context.mjs collect|briefing|weekly|advice [--date YYYY-MM-DD] [--data data]
 import { daysBetween, seoulDate } from '../lib/dates.js';
 import {
-  briefingWindow, weeklyWindow, itemsInWindow, collectContext, pastIdeaTitles, knownTags,
+  briefingWindow, weeklyWindow, itemsInWindow, collectContext, pastIdeaTitles, knownTags, KNOWN_DAYS,
 } from '../lib/windows.js';
 import { groupByTopic, reportRefs } from '../lib/today.js';
 import { ROLES, ADVISORS } from '../lib/advice.js';
@@ -31,7 +31,7 @@ if (mode === 'collect') {
   };
   if (mode === 'weekly') out.knownTags = knownTags(reports, date);
 } else if (mode === 'advice') {
-  // 자문: 그날 주간 보고와 그 소식, 최근 60일 소식(근거 후보), 지난 자문(같은 말 되풀이 피하기)
+  // 자문: 그날 주간 보고와 그 소식, 최근 두 주 소식의 제목(근거 후보), 지난 자문(같은 말 되풀이 피하기)
   const weekly = reports.find((r) => r.type === 'weekly' && r.date === date) ?? null;
   const cited = new Set(weekly ? reportRefs(weekly) : []);
   const prev = advice.filter((a) => a.date < date).sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
@@ -39,7 +39,8 @@ if (mode === 'collect') {
     date,
     weekly,
     items: items.filter((it) => cited.has(it.id)),
-    recentItems: items.filter((it) => it.collected <= date && daysBetween(it.collected, date) <= 60),
+    recentItems: items.filter((it) => it.collected <= date && daysBetween(it.collected, date) <= KNOWN_DAYS)
+      .map(({ id, title, published }) => ({ id, title, published })),
     prevAdvice: prev ? (({ name, ...a }) => a)(prev) : null,
     roles: ROLES,
     advisors: ADVISORS,

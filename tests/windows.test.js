@@ -29,10 +29,10 @@ test('itemsInWindow: 시작 날은 빼고 끝 날은 넣는다', () => {
   assert.deepEqual(got.map((x) => x.id), ['b', 'c']);
 });
 
-test('collectContext: 최근 60일에 모은 링크와 제목', () => {
-  const old = item({ id: 'old', url: 'https://x.com/old', title: '옛날', collected: '2026-10-02' }); // 61일 전
-  const recent = item({ id: 'new', url: 'https://x.com/new', title: '최근', collected: '2026-11-15' });
-  const ctx = collectContext([old, recent], ['2026-11-15'], '2026-12-02');
+test('collectContext: 최근 2주에 모은 링크와 제목 (더 오래된 같은 링크는 검사가 잡는다)', () => {
+  const old = item({ id: 'old', url: 'https://x.com/old', title: '옛날', collected: '2026-11-17' }); // 15일 전
+  const recent = item({ id: 'new', url: 'https://x.com/new', title: '최근', collected: '2026-11-18' });
+  const ctx = collectContext([old, recent], ['2026-11-18'], '2026-12-02');
   assert.deepEqual(ctx.knownUrls, ['https://x.com/new']);
   assert.deepEqual(ctx.knownTitles, ['최근']);
 });

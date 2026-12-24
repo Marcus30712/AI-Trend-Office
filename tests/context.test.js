@@ -1,7 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addDays } from '../lib/dates.js';
+import { item, weekly, TOPICS } from './helpers.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const run = (...args) => spawnSync('node', ['tools/context.mjs', ...args, '--data', 'tests/fixtures/data'], { cwd: root, encoding: 'utf8' });
@@ -37,6 +42,32 @@ test('advice: 그날 주간 보고와 근거 소식', () => {
   assert.deepEqual(out.advisors, ['big', 'act', 'risk']);
   assert.equal(out.prevAdvice, null);
   assert.equal(json('advice', '--date', '2026-12-12').weekly, null);
+});
+
+test('몇 달 쌓여도 로봇이 읽을 맥락은 커지지 않는다', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'aito-many-'));
+  for (const d of ['items', 'reports', 'advice']) mkdirSync(join(dir, d));
+  const last = '2026-12-05';
+  for (let i = 0; i < 120; i++) {
+    const day = addDays(last, -i);
+    const items = Array.from({ length: 20 }, (_, n) => {
+      const bot = TOPICS[n % 5];
+      return item({ id: `${day}-${bot}-${String(n + 1).padStart(2, '0')}`, bot, industries: [bot], collected: day, published: day, url: `https://example.com/${day}/a-rather-long-address-for-one-story-${n}`, title: `${day} ${n}번째 소식의 제목`, summary: '가'.repeat(200) });
+    });
+    writeFileSync(join(dir, 'items', `${day}.json`), JSON.stringify({ collectedAt: `${day}T08:20:00+09:00`, items }));
+  }
+  const ids = [`${last}-models-01`, `${last}-research-02`];
+  writeFileSync(join(dir, 'reports', `${last}-weekly.json`), JSON.stringify(weekly({ itemIds: ids, trends: [{ tag: 'AI-소형화', title: '흐름', body: '설명', itemIds: ids }] })));
+  const size = (mode, date) => {
+    const r = spawnSync('node', ['tools/context.mjs', mode, '--date', date, '--data', dir], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 });
+    assert.equal(r.status, 0, r.stderr);
+    return r.stdout.length;
+  };
+  for (const [mode, date] of [['collect', '2026-12-06'], ['advice', last]]) assert.ok(size(mode, date) < 80000, `${mode}: ${size(mode, date)}자`);
+  const advice = JSON.parse(spawnSync('node', ['tools/context.mjs', 'advice', '--date', last, '--data', dir], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 }).stdout);
+  assert.deepEqual(advice.items.map((x) => x.id), ids, '주간 보고가 근거로 단 소식은 요약까지');
+  assert.equal(advice.items[0].summary.length, 200);
+  assert.deepEqual(Object.keys(advice.recentItems[0]).sort(), ['id', 'published', 'title']);
 });
 
 test('모르는 낱말이면 2로 끝난다', () => assert.equal(run('yearly').status, 2));

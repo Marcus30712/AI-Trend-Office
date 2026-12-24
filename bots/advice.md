@@ -20,7 +20,7 @@
 ## 순서
 1. `node tools/context.mjs advice`를 돌린다.
    - `weekly`: 오늘 주간 보고. **null이면 자문을 쓰지 않고 끝낸다.** 커밋도 하지 않는다.
-   - `items`: 그 주간 보고가 근거로 단 소식. `recentItems`: 최근 60일 소식(근거 후보).
+   - `items`: 그 주간 보고가 근거로 단 소식. `recentItems`: 최근 두 주 소식의 제목(근거 후보). 자세한 내용은 `data/items/<날짜>.json`에서 읽는다.
    - `prevAdvice`: 지난 자문. 같은 말을 되풀이하지 않는다.
 2. 아래 모양으로 `data/advice/TODAY.json`에 쓴다. 같은 날 파일이 있으면 덮어쓴다.
 3. `bots/common.md`의 "끝내기" → 커밋 메시지 `data: advice TODAY`.
