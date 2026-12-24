@@ -4,7 +4,8 @@ import { daysBetween, seoulDate } from '../lib/dates.js';
 
 export const RECENT_DAYS = 60;                 // 서랍, 로봇 화면, 아이디어가 보는 기간
 export const REFRESH_MS = 10 * 60 * 1000;      // 앱을 다시 띄웠을 때 새 소식을 물어보는 간격
-export const shouldRefresh = (lastAt, now) => now - lastAt >= REFRESH_MS;
+export const RETRY_MS = 15 * 1000;             // 오늘 브리핑이 아직 없으면 이만큼만 쉬고 다시 묻는다
+export const shouldRefresh = (lastAt, now, haveToday) => now - lastAt >= (haveToday ? REFRESH_MS : RETRY_MS);
 
 export function makeLoader({ fetchJson, base }) {
   const kept = new Map();
@@ -28,6 +29,8 @@ export function makeLoader({ fetchJson, base }) {
   return {
     file,
     forget: () => kept.clear(),
+    // 목차에 있어서 받으려 했지만 받지 못한 파일 수 ("없다"와 "못 받았다"를 구별하려고)
+    lost: (rels) => rels.filter((rel) => !kept.has(rel)).length,
     async index() {
       const json = await fetchJson(`${base}/index.json`);
       return Array.isArray(json?.reports) ? json : null;

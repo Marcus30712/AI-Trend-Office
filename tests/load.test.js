@@ -1,7 +1,7 @@
 // 필요한 파일만 받는지 (app/load.js)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeLoader, shouldRefresh, REFRESH_MS } from '../app/load.js';
+import { makeLoader, shouldRefresh, REFRESH_MS, RETRY_MS } from '../app/load.js';
 
 const day = (d) => ({ collectedAt: `${d}T08:20:00+09:00`, items: [{ id: `${d}-models-01`, title: `${d} 소식` }] });
 function setup(over = {}) {
@@ -89,9 +89,22 @@ test('recentReports: 최근 60일 보고서만', async () => {
   assert.deepEqual(load.recentReports(null, new Date()), []);
 });
 
-test('앱을 다시 띄우면 10분이 지났을 때만 새 소식이 있는지 묻는다', () => {
+test('앱을 다시 띄우면: 오늘 브리핑이 있으면 10분에 한 번, 아직 없으면 금방 다시 묻는다', () => {
   const t = Date.parse('2026-12-05T09:00:00+09:00');
   assert.equal(REFRESH_MS, 10 * 60 * 1000);
-  assert.equal(shouldRefresh(t, t + 5 * 60e3), false);
-  assert.equal(shouldRefresh(t, t + 11 * 60e3), true);
+  assert.equal(shouldRefresh(t, t + 5 * 60e3, true), false);
+  assert.equal(shouldRefresh(t, t + 11 * 60e3, true), true);
+  assert.ok(RETRY_MS <= 20 * 1000);
+  assert.equal(shouldRefresh(t, t + 5 * 1000, false), false, '한꺼번에 여러 번 묻지 않게');
+  assert.equal(shouldRefresh(t, t + 5 * 60e3, false), true, '어젯밤 화면이면 10분을 기다리지 않는다');
+});
+
+test('lost: 목차에는 있는데 받지 못한 파일 수. 없는 것과 못 받은 것을 구별한다', async () => {
+  const { load, files } = setup({ 'data/items/2026-12-05.json': null });
+  const index = await load.index();
+  await load.itemsForDates(index, ['2026-12-05', '2026-12-02'], 'ko');
+  assert.equal(load.lost(['items/2026-12-05.json', 'items/2026-12-02.json']), 1);
+  files['data/items/2026-12-05.json'] = day('2026-12-05');
+  await load.itemsForDates(index, ['2026-12-05'], 'ko');
+  assert.equal(load.lost(['items/2026-12-05.json', 'items/2026-12-02.json']), 0);
 });

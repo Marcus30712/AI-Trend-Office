@@ -106,6 +106,13 @@ test('sameNumbers: 81만 9,902건처럼 단위 뒤 맨숫자', () => {
   assert.equal(sameNumbers('2023년 81만 9,902건', 'in 2023, 819,902'), true);
 });
 
+test('sameNumbers: 모델 이름과 크기에 붙은 글자(32B, 128K, 1M, 4K)는 그대로 써도 된다', () => {
+  for (const [ko, en] of [['큐원, Qwen3-32B 공개', 'Alibaba opens Qwen3-32B'], ['한 번에 128K 토큰', '128K tokens at once'], ['1M 토큰을 읽는다', 'reads 1M tokens'], ['4K 영상', '4K video'], ['700B 크기', '700B in size']]) assert.equal(sameNumbers(ko, en), true, `${ko} → ${en}`);
+  assert.equal(sameNumbers('300만 명', '3M people'), true);
+  assert.equal(sameNumbers('Qwen3-32B', 'Qwen3-23B'), false);
+  assert.equal(sameNumbers('3명', '3 million people'), false);
+});
+
 test('sameNumbers: 띄어 쓰지 않은 1만1,496개', () => {
   assert.equal(sameNumbers('일자리 1만1,496개', '11,496 jobs'), true);
 });

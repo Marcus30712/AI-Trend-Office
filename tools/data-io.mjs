@@ -19,11 +19,12 @@ export function loadData(dataDir) {
   const itemFiles = readJsonDir(join(dataDir, 'items')).map(({ name, data }) => ({
     name, collectedAt: data.collectedAt ?? null, items: data.items ?? [],
   }));
-  const reports = readJsonDir(join(dataDir, 'reports')).map(({ data }) => data);
+  const reportFiles = readJsonDir(join(dataDir, 'reports'));
+  const reports = reportFiles.map(({ data }) => data);
   // 토요일 자문(data/advice/YYYY-MM-DD.json)과 잠긴 면접 자문(data/interview/YYYY-MM-DD-N.json)
   const advice = readJsonDir(join(dataDir, 'advice')).map(({ name, data }) => ({ name, ...data }));
   const interviews = readJsonDir(join(dataDir, 'interview')).map(({ name, data }) => ({ name, ...data }));
-  return { itemFiles, items: itemFiles.flatMap((f) => f.items), reports, advice, interviews, en: loadEn(dataDir) };
+  return { itemFiles, items: itemFiles.flatMap((f) => f.items), reports, reportFiles, advice, interviews, en: loadEn(dataDir) };
 }
 
 // 영어 덧씌우기(data/en/<원본과 같은 상대 경로>) → Map(상대 경로 → JSON)

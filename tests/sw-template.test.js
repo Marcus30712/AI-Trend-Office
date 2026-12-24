@@ -12,7 +12,8 @@ test('precache install bypasses the HTTP cache', () => {
 });
 
 test('network-first fallback looks in every cache (precached config too)', () => {
-  const nf = tpl.slice(tpl.indexOf('async function networkFirst'), tpl.indexOf('async function cacheFirst'));
+  const nf = tpl.slice(tpl.indexOf('async function storedCopy'), tpl.indexOf('async function cacheFirst'));
+  assert.match(nf, /async function networkFirst[\s\S]*storedCopy\(request\)/);
   assert.match(nf, /caches\.match\(request/);
   assert.doesNotMatch(nf, /[^s]\bcache\.match\(/);
 });

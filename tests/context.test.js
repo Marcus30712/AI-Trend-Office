@@ -26,13 +26,17 @@ test('briefing: 기간 소식을 분야별로 묶어서도 보여 준다', () =>
   assert.deepEqual(out.window, { from: '2026-12-02', to: '2026-12-05' });
   assert.equal(out.windowCount, 5);
   assert.deepEqual(out.byTopic.map((t) => [t.topic, t.itemIds.length]), [['models', 1], ['research', 1], ['tools', 1], ['business', 2], ['policy', 0]]);
-  assert.deepEqual(out.pastIdeaTitles, ['우리 집 AI 요금 비교표']);
+  assert.deepEqual(out.pastIdeaTitles, ['우리 집 AI 요금 비교표', '휴대폰 속 AI 고르기', 'AI 규칙 달력'], '앞선 보고서와 같은 날의 주간 보고. 자기 아이디어는 빼고');
 });
 
 test('weekly: 한 주 소식과 지난 흐름 이름표', () => {
   const out = json('weekly', '--date', '2026-12-12');
   assert.deepEqual(out.window, { from: '2026-12-05', to: '2026-12-12' });
   assert.deepEqual(out.knownTags.map((t) => t.tag), ['AI-소형화', 'AI-자기개선']);
+});
+
+test('weekly: 같은 날 아침 브리핑의 아이디어도 이미 낸 것으로 알려 준다', () => {
+  assert.deepEqual(json('weekly', '--date', '2026-12-05').pastIdeaTitles, ['우리 집 AI 요금 비교표', '맡긴 일 중간 확인표']);
 });
 
 test('advice: 그날 주간 보고와 근거 소식', () => {

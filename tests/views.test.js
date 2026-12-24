@@ -123,13 +123,18 @@ test('브리핑 파일을 못 받으면 펼친 칸 대신 목록에 그대로 �
   }
 });
 
-test('빈 오피스: 목차가 없거나 보고서가 없어도 안내가 보인다', () => {
-  for (const idx of [null, buildIndex([], [], config, saturday)]) {
-    const html = home({ index: idx, latestReport: null, today: null });
-    assert.match(html, /아직 첫 보고서가 없어요\. 로봇들이 매일 아침 8시 12분쯤 조사를 시작해요\./);
-    assert.match(html, /assets\/pm\/waiting\.svg/);
-    assert.ok(!html.includes('지난 보고서'));
-  }
+test('빈 오피스: 보고서가 아직 하나도 없으면 언제 시작하는지 알려 준다', () => {
+  const html = home({ index: buildIndex([], [], config, saturday), latestReport: null, today: null });
+  assert.match(html, /아직 첫 보고서가 없어요\. 로봇들이 매일 아침 8시 12분쯤 조사를 시작해요\./);
+  assert.match(html, /assets\/pm\/waiting\.svg/);
+  assert.ok(!html.includes('지난 보고서'));
+});
+
+test('목차를 못 받았으면 보고서가 없다고 하지 않는다', () => {
+  const html = home({ index: null, latestReport: null, today: null });
+  assert.doesNotMatch(html, /아직 첫 보고서가 없어요/);
+  assert.match(html, /지금 불러올 수 없어요\. 인터넷에 연결한 뒤 다시 열어 주세요\./);
+  assert.match(html, /assets\/pm\/alert\.svg/);
 });
 
 test('26시간 넘게 멈추면 노란 띠와 경고 PM', () => {

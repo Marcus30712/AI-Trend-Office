@@ -3,6 +3,7 @@ import { filterReports, itemsForIndustry, itemsForBot } from '../lib/feed.js';
 import { seoulDate } from '../lib/dates.js';
 import { COPY, DETAIL, SETTINGS, TOUR, TOUR_UI, ADVICE, koDate, weekdayOf, getLang } from './copy.js';
 import { hasHangul } from '../lib/i18n.js';
+import { safeUrl } from '../lib/url.js';
 import { ROLES } from '../lib/advice.js';
 import { paragraphs } from '../lib/text.js';
 import { officeStats, formatSeoul as formatSeoulIn } from '../lib/schedule.js';
@@ -36,6 +37,10 @@ const ICONS = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
 };
 const icon = (key) => `<svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[key]}</svg>`;
+
+// lost: 목차에는 있는데 받지 못한 파일 수. 보일 것이 없으면 "없다"가 아니라 못 불러왔다고, 일부만 있으면 일부라고 말한다.
+const emptyNote = (lost, words) => `<p class="empty">${lost ? COPY.loadFailed : words}</p>`;
+const partNote = (lost) => (lost ? `<p class="stale" role="status">${COPY.loadPart(lost)}</p>` : '');
 
 // 긴 글을 두 문장씩 문단으로
 const paraHtml = (text) => paragraphs(text).map((x) => `<p>${escapeHtml(x)}</p>`).join('');
@@ -142,7 +147,7 @@ export function renderHome({ config, index, lastSeen, industry, now, latestRepor
   const open = Boolean(entry && today?.report);
   let feed;
   if (reports.length === 0) {
-    feed = `<p class="empty">${COPY.empty}</p>`;
+    feed = emptyNote(!index, COPY.empty);
   } else {
     const past = open ? reports.filter((r) => r.id !== entry.id) : reports;
     const shown = filterReports(past, industry);
@@ -165,7 +170,6 @@ export function renderHome({ config, index, lastSeen, industry, now, latestRepor
     + feed;
 }
 
-const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u ?? '') ? u : null);
 export const industryName = (config, id) => config.industries.find((i) => i.id === id)?.name ?? id;
 
 function sourceLink(it) {
@@ -227,8 +231,8 @@ function renderBody(report, itemsById, config) {
   return body;
 }
 
-export function renderReport(report, itemsById, config, callName = DEFAULT_CALL) {
-  if (!report) return `${backLink()}<p class="empty">${DETAIL.notFound}</p>`;
+export function renderReport(report, itemsById, config, callName = DEFAULT_CALL, lost = 0) {
+  if (!report) return `${backLink()}${emptyNote(lost, DETAIL.notFound)}`;
   const note = report.pmNote
     ? `<section class="pm-note-box">${pmImg('face', COPY.pmAlt, 'pm-face')}<div><p class="pm-who">${escapeHtml(config.bots.find((b) => b.id === 'editor')?.name ?? '')}</p><div class="pm-note">${paraHtml(applyName(report.pmNote, callName, getLang()))}</div></div></section>`
     : '';
@@ -240,27 +244,28 @@ export function renderReport(report, itemsById, config, callName = DEFAULT_CALL)
 export function renderReports(index) {
   const reports = index?.reports ?? [];
   return `<header class="top"><h1>${DETAIL.reportsTitle}</h1></header>`
-    + (reports.length ? `<ul class="feed">${reports.map(renderReportRow).join('')}</ul>` : `<p class="empty">${COPY.empty}</p>`);
+    + (reports.length ? `<ul class="feed">${reports.map(renderReportRow).join('')}</ul>` : emptyNote(!index, COPY.empty));
 }
 
-export function renderDrawers(config, items) {
-  return `<header class="top"><h1>${DETAIL.drawersTitle}</h1><p class="tagline">${DETAIL.drawersLead}</p></header>`
-    + `<ul class="drawers">${config.industries.map((ind) => {
+export function renderDrawers(config, items, lost = 0) {
+  const head = `<header class="top"><h1>${DETAIL.drawersTitle}</h1><p class="tagline">${DETAIL.drawersLead}</p></header>`;
+  if (lost && !items.length) return head + emptyNote(lost);
+  return `${head}${partNote(lost)}<ul class="drawers">${config.industries.map((ind) => {
       const n = items.filter((it) => it.industries.includes(ind.id)).length;
       return `<li><a class="drawer${n ? '' : ' is-empty'}" href="#/drawers/${ind.id}"><span>${escapeHtml(ind.name)}</span><span class="n">${DETAIL.count(n)}</span></a></li>`;
     }).join('')}</ul>`;
 }
 
-export function renderDrawer(industryId, items, config) {
+export function renderDrawer(industryId, items, config, lost = 0) {
   const list = itemsForIndustry(items, industryId);
   return `<a class="back" href="#/drawers">← ${DETAIL.drawersTitle}</a>`
     + `<header class="top"><h1>${escapeHtml(industryName(config, industryId))}</h1></header>`
-    + (list.length ? `<ul class="list">${list.map((it) => renderItem(it, config)).join('')}</ul>`
-      : `<p class="empty">${DETAIL.drawerEmpty}</p>`);
+    + (list.length ? `${partNote(lost)}<ul class="list">${list.map((it) => renderItem(it, config)).join('')}</ul>`
+      : emptyNote(lost, DETAIL.drawerEmpty));
 }
 
 // share: 주인 휴대폰(주인 열쇠가 있을 때)에서만 "X에서 쓰기" 버튼을 붙인다
-export function renderBot(botId, items, index, config, { share = false } = {}) {
+export function renderBot(botId, items, index, config, { share = false, lost = 0 } = {}) {
   const bot = config.bots.find((b) => b.id === botId);
   if (!bot) return `${backLink()}<p class="empty">${DETAIL.botNotFound}</p>`;
   const avatar = botId === 'editor' ? pmImg('face', COPY.pmAlt, 'face big pm-avatar')
@@ -274,12 +279,12 @@ export function renderBot(botId, items, index, config, { share = false } = {}) {
   if (botId === 'editor') {
     const rows = (index?.reports ?? []).slice(0, 20).map(renderReportRow);
     return `${head}<h2>${DETAIL.botReports}</h2>`
-      + (rows.length ? `<ul class="feed">${rows.join('')}</ul>` : `<p class="empty">${COPY.empty}</p>`);
+      + (rows.length ? `<ul class="feed">${rows.join('')}</ul>` : emptyNote(!index, COPY.empty));
   }
   const list = itemsForBot(items, botId);
   return `${head}<h2>${DETAIL.botItems}</h2>`
-    + (list.length ? `<ul class="list">${list.map((it) => renderItem(it, config, { share, grouped: true })).join('')}</ul>`
-      : `<p class="empty">${DETAIL.botEmpty}</p>`);
+    + (list.length ? `${partNote(lost)}<ul class="list">${list.map((it) => renderItem(it, config, { share, grouped: true })).join('')}</ul>`
+      : emptyNote(lost, DETAIL.botEmpty));
 }
 
 // ---- 자문실 ----
@@ -293,7 +298,7 @@ function adviceHead(config, tab) {
 }
 const advisorOf = (config, id) => (config.advisors ?? []).find((a) => a.id === id) ?? { id, name: id, title: '', face: '' };
 function sources(ids, itemsById) {
-  const links = (ids ?? []).map((id) => itemsById.get(id)).filter(Boolean)
+  const links = (ids ?? []).map((id) => itemsById.get(id)).filter((it) => safeUrl(it?.url))
     .map((it) => `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener">${escapeHtml(it.title)}</a>`);
   return links.length ? `<p class="src">${ADVICE.basis}: ${links.join(', ')}</p>` : '';
 }
@@ -307,9 +312,9 @@ function advisorBlock(config, id, body) {
 const tipList = (list, itemsById) => `<ul class="tips">${(list ?? []).map((t) => `<li>${mark(t.text)}${sources(t.itemIds, itemsById)}</li>`).join('')}</ul>`;
 
 // 이번 주 자문(또는 #/advice/<날짜>의 지난 자문). list: 날짜 내림차순, current: 보여 줄 한 편
-export function renderAdvice({ config, list = [], current = null, itemsById = new Map(), role = '', missing = '' }) {
+export function renderAdvice({ config, list = [], current = null, itemsById = new Map(), role = '', missing = '', lost = 0 }) {
   const head = adviceHead(config, 'week');
-  if (!current) return `${head}<p class="empty">${ADVICE.empty}</p>`;
+  if (!current) return head + emptyNote(lost, ADVICE.empty);
   const open = (r) => (r === role && ROLES.includes(role) ? ' open' : '');
   const roleTips = ROLES.map((r) => `<details class="role"${open(r)} data-role="${r}"><summary>${ADVICE.roles[r]}</summary>`
     + `${tipList(current.big?.roles?.[r], itemsById)}</details>`).join('');
@@ -322,7 +327,7 @@ export function renderAdvice({ config, list = [], current = null, itemsById = ne
   }).join('');
   const risks = (current.risk?.risks ?? []).map((x) => `<li><p>${mark(x.risk)}</p><p class="prepare"><b>${ADVICE.prepare}</b> ${mark(x.prepare)}</p>${sources(x.itemIds, itemsById)}</li>`).join('');
   const past = list.filter((a) => a.date !== current.date);
-  return head
+  return head + partNote(lost)
     + (missing ? `<p class="stale" role="status">${escapeHtml(ADVICE.missing(missing))}</p>` : '')
     + `<p class="adv-date">${koDate(current.date)} · <a href="#/reports/${encodeURIComponent(current.weeklyId)}">${ADVICE.weekly}</a></p>`
     + `<h2 class="adv-headline">${escapeHtml(current.headline)}</h2>`
@@ -336,11 +341,11 @@ export function renderAdvice({ config, list = [], current = null, itemsById = ne
 
 // 내 면접(잠금). cards: [{ id, date, content }] 열쇠로 연 것
 // today(YYYY-MM-DD)보다 면접일이 앞선 것은 접힌 "지난 면접" 칸으로 (최근 것이 위). 지우지는 않는다.
-export function renderInterviews({ config, hasKey, error = false, cards = [], itemsById = new Map(), today = '' }) {
+export function renderInterviews({ config, hasKey, error = false, cards = [], itemsById = new Map(), today = '', lost = 0 }) {
   const head = adviceHead(config, 'me');
   if (!hasKey) return `${head}<p class="empty">${ADVICE.locked}</p>`;
   if (error) return `${head}<p class="empty">${ADVICE.badKey}</p>`;
-  if (!cards.length) return `${head}<p class="empty">${ADVICE.meEmpty}</p>`;
+  if (!cards.length) return head + emptyNote(lost, ADVICE.meEmpty);
   const isPast = (c) => Boolean(today && c.content.interviewDate && c.content.interviewDate < today);
   const upcoming = cards.filter((c) => !isPast(c))
     .sort((a, b) => (a.content.interviewDate || '9999').localeCompare(b.content.interviewDate || '9999') || a.id.localeCompare(b.id));
@@ -360,7 +365,7 @@ export function renderInterviews({ config, hasKey, error = false, cards = [], it
       + `<h3>${ADVICE.traps}</h3><ul class="tips risks">${(c.traps ?? []).map((t) => `<li><p>${escapeHtml(t.trap)}</p><p class="prepare"><b>${ADVICE.instead}</b> ${mark(t.instead)}</p></li>`).join('')}</ul>`
       + `<p class="muted">${ADVICE.ivBasis}: ${escapeHtml(c.basis ?? '')}</p></article>`;
   };
-  return head
+  return head + partNote(lost)
     + (upcoming.length ? upcoming.map(card).join('') : `<p class="empty">${ADVICE.noUpcoming}</p>`)
     + (past.length ? `<details class="iv-past"><summary>${ADVICE.pastInterviews(past.length)}</summary>${past.map(card).join('')}</details>` : '');
 }
@@ -373,21 +378,21 @@ function ideasHead(tab) {
 }
 
 // 카드뉴스 탭: 주인 휴대폰(주인 열쇠)에서만 최근 소식 목록
-export function renderCardList({ hasKey, items = [] }) {
+export function renderCardList({ hasKey, items = [], lost = 0 }) {
   const head = ideasHead('card');
   if (!hasKey) return `${head}<p class="empty">${DETAIL.ownerLocked}</p>`;
-  if (!items.length) return `${head}<p class="empty">${DETAIL.cardEmpty}</p>`;
-  return `${head}<ul class="cardlist">${items.map((it) =>
+  if (!items.length) return head + emptyNote(lost, DETAIL.cardEmpty);
+  return `${head}${partNote(lost)}<ul class="cardlist">${items.map((it) =>
     `<li><h3>${escapeHtml(it.title)}</h3><p class="muted">${escapeHtml(it.source ?? '')} · ${koDate(it.published)}</p>`
     + `<a class="btn" href="#/ideas/card/${encodeURIComponent(it.id)}">${DETAIL.cardMake}</a></li>`).join('')}</ul>`;
 }
 
 // 카드 만들기: 미리 보기 캔버스와 고칠 칸 (그리기는 main.js → card-draw.js)
-export function renderCardMaker({ hasKey, item }) {
+export function renderCardMaker({ hasKey, item, lost = 0 }) {
   const head = ideasHead('card');
   if (!hasKey) return `${head}<p class="empty">${DETAIL.ownerLocked}</p>`;
   const back = `<p><a href="#/ideas/card">${DETAIL.cardBack}</a></p>`;
-  if (!item) return `${head}<p class="empty">${DETAIL.cardMissing}</p>${back}`;
+  if (!item) return head + emptyNote(lost, DETAIL.cardMissing) + back;
   const lines = splitSummary(item.summary);
   const date = koDate(item.published);
   const field = (i) => `<label class="label" for="card-line-${i}">${DETAIL.cardLineLabel(i + 1)}</label>`
@@ -401,10 +406,10 @@ export function renderCardMaker({ hasKey, item }) {
     + `<div class="xbtns"><button type="button" class="btn primary" id="card-save">${DETAIL.cardSave}</button></div>${back}</section>`;
 }
 
-export function renderIdeas(ideas) {
+export function renderIdeas(ideas, lost = 0) {
   const head = ideasHead('make');
-  if (!ideas.length) return `${head}<p class="empty">${DETAIL.ideasEmpty}</p>`;
-  return `${head}<ul class="ideas">${ideas.map(({ idea, reportId, date }) =>
+  if (!ideas.length) return head + emptyNote(lost, DETAIL.ideasEmpty);
+  return `${head}${partNote(lost)}<ul class="ideas">${ideas.map(({ idea, reportId, date }) =>
     `${cardLi(idea.title, idea.description)}<h3>${escapeHtml(idea.title)}</h3><p>${escapeHtml(idea.description)}</p>`
     + `<p class="src"><a href="#/reports/${encodeURIComponent(reportId)}">${COPY.reportLink(koDate(date))}</a></p></li>`,
   ).join('')}</ul><p class="muted">${DETAIL.ideasNote}</p>`;
@@ -412,7 +417,7 @@ export function renderIdeas(ideas) {
 
 const row = (label, value) => `<li class="kv"><span>${label}</span><span>${value}</span></li>`;
 
-export function renderSettings({ config, index, items, prefs, offline, standalone, now, appVersion = '' }) {
+export function renderSettings({ config, index, items, prefs, offline, standalone, now, appVersion = '', lost = 0 }) {
   const st = officeStats(index, items, config, now);
   const lang = getLang();
   const formatSeoul = (d) => formatSeoulIn(d, lang);
@@ -438,7 +443,7 @@ export function renderSettings({ config, index, items, prefs, offline, standalon
     + `<section class="panel"><h2 class="label" id="role-label">${SETTINGS.roleLabel}</h2><p class="muted">${SETTINGS.roleHelp}</p><div class="seg" role="radiogroup" aria-labelledby="role-label">${roleBtns}</div></section>`
     + `<section class="panel"><h2 class="label" id="theme-label">${SETTINGS.themeLabel}</h2><div class="seg" role="radiogroup" aria-labelledby="theme-label">${themeBtns}</div></section>`
     + `<section class="panel"><h2 class="label" id="lang-label">${SETTINGS.langLabel}</h2><div class="seg" role="radiogroup" aria-labelledby="lang-label">${langBtns}</div></section>`
-    + `<section class="panel"><h2 class="label">${SETTINGS.statusLabel}</h2><ul class="kvs">`
+    + `<section class="panel"><h2 class="label">${SETTINGS.statusLabel}</h2>${partNote(lost)}<ul class="kvs">`
     + row(SETTINGS.lastCollect, last)
     + row(SETTINGS.nextMorning, st.next.morning ? formatSeoul(st.next.morning) : '-')
     + row(SETTINGS.nextWeekly, st.next.weekly ? formatSeoul(st.next.weekly) : '-')

@@ -41,6 +41,7 @@ test('shouldPrune: 오래된 데이터 파일만 지우고 화면 파일은 건�
   assert.equal(shouldPrune(`${base}data/items/2026-11-29.json`, keep), false);
   assert.equal(shouldPrune(`${base}data/items/2026-11-01.json`, keep), true);
   assert.equal(shouldPrune(`${base}tests/fixtures/data/items/2026-11-01.json`, keep), false);
+  assert.equal(shouldPrune(`${base}data/interview/2026-11-01-1.json`, keep), false, '잠긴 면접 자문은 열쇠가 있는 휴대폰만 받으므로, 면접 날 인터넷이 없어도 열리게 남긴다');
 });
 
 test('precacheKey: 내 화면 저장본만 고른다 (같은 주소를 나눠 쓰는 다른 오피스 것은 보지 않는다)', () => {

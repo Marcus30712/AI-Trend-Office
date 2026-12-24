@@ -48,7 +48,8 @@ test('collectContext: 어디부터 찾을지. 보통 사흘 전, 멈춘 날이 �
   assert.equal(collectContext([], [], '2026-12-20').lastCollected, null);
 });
 
-test('pastIdeaTitles: 앞선 보고서의 아이디어만', () => {
-  const reports = [rep('2026-12-05', 'weekly', [{ title: '전' }]), rep('2026-12-12', 'weekly', [{ title: '오늘' }])];
-  assert.deepEqual(pastIdeaTitles(reports, '2026-12-12'), ['전']);
+test('pastIdeaTitles: 앞선 보고서와 같은 날의 다른 보고서. 토요일 주간 보고가 그날 아침 브리핑의 아이디어를 되풀이하지 않게', () => {
+  const reports = [rep('2026-12-05', 'weekly', [{ title: '전' }]), rep('2026-12-12', 'briefing', [{ title: '아침' }]), rep('2026-12-12', 'weekly', [{ title: '오늘' }]), rep('2026-12-13', 'briefing', [{ title: '나중' }])];
+  assert.deepEqual(pastIdeaTitles(reports, '2026-12-12', '2026-12-12-weekly'), ['전', '아침']);
+  assert.deepEqual(pastIdeaTitles(reports, '2026-12-12', '2026-12-12-briefing'), ['전', '오늘']);
 });

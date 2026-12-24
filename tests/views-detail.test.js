@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import {
-  renderReport, renderReports, renderDrawers, renderDrawer, renderBot, renderIdeas, renderItem,
+  renderReport, renderReports, renderDrawers, renderDrawer, renderBot, renderIdeas, renderItem, renderCardList,
 } from '../app/views.js';
 import { allIdeas } from '../lib/feed.js';
 import { buildIndex } from '../lib/windows.js';
@@ -82,7 +82,8 @@ test('없는 보고서와 위험한 링크', () => {
 test('보고서 목록: 새것부터 전부', () => {
   const html = renderReports(index);
   assert.deepEqual([...html.matchAll(/href="#\/reports\/([^"]+)"/g)].map((m) => m[1]), ['2026-12-05-weekly', '2026-12-05-briefing', '2026-12-02-briefing']);
-  assert.match(renderReports(null), /아직 첫 보고서가 없어요/);
+  assert.match(renderReports({ reports: [] }), /아직 첫 보고서가 없어요/);
+  assert.match(renderReports(null), /지금 불러올 수 없어요/);
 });
 
 test('분야 서랍: 다섯 칸과 건수, 두 꼬리표 소식은 두 서랍에 보인다', () => {
@@ -108,6 +109,20 @@ test('로봇 화면: 맡은 분야와 최근 소식, PM은 최근 보고서', ()
   assert.match(pm, /assets\/pm\/face\.svg/);
   assert.match(pm, /#\/reports\/2026-12-05-weekly/);
   assert.match(renderBot('nobody', data.items, index, config), /로봇을 찾을 수 없어요/);
+});
+
+test('파일을 못 받았을 때: 어느 화면도 "없다"고 하지 않고, 일부만 받았으면 그렇다고 알린다', () => {
+  const gone = {
+    drawers: renderDrawers(config, [], 3), drawer: renderDrawer('models', [], config, 3), bot: renderBot('models', [], index, config, { lost: 3 }),
+    ideas: renderIdeas([], 3), report: renderReport(undefined, byId, config, undefined, 1), cards: renderCardList({ hasKey: true, items: [], lost: 3 }),
+  };
+  for (const [name, html] of Object.entries(gone)) {
+    assert.match(html, /지금 불러올 수 없어요|불러오지 못/, name);
+    assert.doesNotMatch(html, /아직 이 서랍은|아직 모은 소식이|아직 아이디어가|찾을 수 없어요|최근 30일에 모은 소식이 없어요/, name);
+  }
+  assert.match(renderDrawers(config, data.items, 2), /소식 파일 2개를 불러오지 못해 일부만 보여요/);
+  assert.match(renderDrawer('models', data.items, config, 1), /일부만 보여요/);
+  assert.doesNotMatch(renderDrawers(config, data.items, 0), /불러오지 못/);
 });
 
 test('만들거리: 새 보고서부터, 어느 보고서인지, 60일 안내', () => {

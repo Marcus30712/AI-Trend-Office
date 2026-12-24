@@ -3,7 +3,7 @@
         python3 tests/screens.py data         실제 데이터로 화면만 확인
 스크린샷은 tests/screens/ 에 남는다 (저장소에는 올리지 않음).
 """
-import contextlib, functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
+import contextlib, functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,8 +17,19 @@ os.makedirs(OUT, exist_ok=True)
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    sick = None   # 이 글자가 든 주소는 503(서버 고장)으로 답한다
+    slow = None   # (글자, 초): 이 글자가 든 주소는 그만큼 늦게 답한다
+
     def log_message(self, *a):
         pass
+
+    def do_GET(self):
+        if Quiet.slow and Quiet.slow[0] in self.path:
+            time.sleep(Quiet.slow[1])
+        if Quiet.sick and Quiet.sick in self.path:
+            self.send_error(503)
+            return
+        super().do_GET()
 
 
 class Server(http.server.ThreadingHTTPServer):
@@ -196,16 +207,32 @@ def home_checks(browser):
             write(os.path.join(dst, k), v)
         node('tools/build-index.mjs', data)
         page.clock.set_fixed_time(SAT)
+        page.evaluate('scrollTo(0, 400)')
         page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         page.wait_for_function("document.querySelector('.today')?.innerText.includes('토요일 브리핑')", timeout=5000)
+        check(page.evaluate('scrollY') == 0, 'refresh: 새 브리핑이 왔는데 어젯밤 읽던 자리에 있어 제목이 안 보임')
 
-    # 첫날: 데이터가 하나도 없을 때
+        # 보고서를 읽는 중에 목차만 새로 만들어졌으면 읽던 자리를 지킨다
+        go(page, '#/reports/2026-12-05-weekly', data)
+        page.evaluate('scrollTo(0, 300)')
+        node('tools/build-index.mjs', data)
+        page.clock.set_fixed_time(SAT.replace('09:30', '09:45'))
+        with page.expect_response(lambda r: 'index.json' in r.url):
+            page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        page.wait_for_timeout(300)
+        check(page.evaluate('scrollY') == 300, f'refresh: 보고서를 읽다가 맨 위로 튐 ({page.evaluate("scrollY")})')
+
+    # 첫날: 목차는 있는데 소식과 보고서가 아직 하나도 없을 때
+    dst, none = copy_data('none')
+    for sub in ['items', 'reports', 'advice']:
+        shutil.rmtree(os.path.join(dst, sub))
+    node('tools/build-index.mjs', none)
     with phone(browser, SAT) as page:
-        go(page, '#/', 'tests/fixtures/none')
+        go(page, '#/', none)
         check('아직 첫 보고서가 없어요' in text(page), 'empty: 빈 오피스 안내가 없음')
         look(page, 'empty', full=True)
         for path in ['#/reports', '#/drawers', '#/ideas', '#/advice', '#/settings', '#/bots/models', '#/reports/none', '#/nowhere']:
-            go(page, path, 'tests/fixtures/none')
+            go(page, path, none)
             look(page, 'empty-other', titles=0 if path == '#/reports/none' else 1)
 
     # 다른 사이트 주소를 ?data= 로 넣어도 무시한다
@@ -263,6 +290,16 @@ def settings_checks(browser):
         check(page.inner_text('#copy-md') == '복사했어요', 'copy: 복사 완료 표시 없음')
         clip = page.evaluate('navigator.clipboard.readText()')
         check(clip.startswith('# 이번 주 트렌드') and '## 출처' in clip, 'copy: 복사된 글이 이상함')
+        # 다른 보고서를 눌렀다가 다 받기 전에 돌아오면, 보이는 보고서가 복사된다
+        Quiet.slow = ('2026-12-02-briefing', 0.6)
+        page.evaluate("location.hash = '#/reports/2026-12-02-briefing'")
+        page.wait_for_timeout(100)
+        page.evaluate("location.hash = '#/reports/2026-12-05-weekly'")
+        page.wait_for_timeout(1200)
+        Quiet.slow = None
+        page.click('#copy-md')
+        page.wait_for_timeout(200)
+        check(page.evaluate('navigator.clipboard.readText()').startswith('# 이번 주 트렌드'), 'copy: 화면에 보이는 것과 다른 보고서가 복사됨')
 
 
 def owner_checks(browser):
@@ -355,6 +392,115 @@ def offline_checks(browser):
         check(left['theme'] == '"dark"' and left['key'] == '"other"', 'apart: 다른 오피스의 설정을 바꿈')
 
 
+def add_day(dst, day, like='2026-12-02'):
+    """예시 데이터에 하루치(소식과 브리핑)를 더한다"""
+    for rel in [f'items/{like}.json', f'reports/{like}-briefing.json']:
+        with open(os.path.join(dst, rel), encoding='utf-8') as f:
+            body = f.read()
+        with open(os.path.join(dst, rel.replace(like, day)), 'w', encoding='utf-8') as f:
+            f.write(body.replace(like, day))
+
+
+def weak_checks(browser):
+    """인터넷이 나쁠 때: 새 소식은 저절로 뜨고, 못 받은 것을 없다고 하지 않는다"""
+    ready = "caches.keys().then((k) => k.some((x) => /^aito-[0-9a-f]{8}$/.test(x)))"
+    dst, data = copy_data('weak')
+    late = {k: read(os.path.join(dst, k)) for k in ['items/2026-12-05.json', 'reports/2026-12-05-briefing.json', 'reports/2026-12-05-weekly.json', 'advice/2026-12-05.json']}
+    for k in late:
+        os.remove(os.path.join(dst, k))
+    node('tools/build-index.mjs', data)
+    morning = "document.querySelector('.today')?.innerText.includes('토요일 브리핑')"
+
+    def night_phone(page):
+        go(page, '#/', data)
+        page.wait_for_function(ready)
+        page.wait_for_function('navigator.serviceWorker.controller !== null')
+        page.wait_for_timeout(1200)
+
+    def morning_comes():
+        add_day(dst, '2026-12-03')
+        for k, v in late.items():
+            write(os.path.join(dst, k), v)
+        node('tools/build-index.mjs', data)
+
+    def night_comes():
+        for k in [*late, 'items/2026-12-03.json', 'reports/2026-12-03-briefing.json']:
+            os.remove(os.path.join(dst, k))
+        node('tools/build-index.mjs', data)
+
+    # 1. 연결이 없는 아침에 앱을 띄웠다가, 연결이 돌아오면 손대지 않아도 새 브리핑
+    with phone(browser, WED) as page:
+        night_phone(page)
+        morning_comes()
+        page.context.set_offline(True)
+        page.clock.set_fixed_time(SAT)
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        page.wait_for_timeout(400)
+        check('수요일 브리핑' in page.inner_text('.today'), 'weak: 연결이 없을 때 저장해 둔 브리핑이 안 보임')
+        page.context.set_offline(False)
+        try:
+            page.wait_for_function(morning, timeout=4000)
+        except Exception:
+            check(False, 'weak: 연결이 돌아왔는데 어제 브리핑에 머묾')
+        # 2. 홈만 열었어도, 그사이 쌓인 보고서를 오프라인에서 열 수 있다 (설정의 "30일치 저장" 약속)
+        page.wait_for_timeout(1500)
+        page.context.set_offline(True)
+        go(page, '#/reports/2026-12-03-briefing', data)
+        check('수요일 브리핑' not in text(page) and '목요일 브리핑' in text(page) and page.locator('.item').count() == 8, f'weak: 열어 보지 않은 지난 보고서가 오프라인에서 안 열림 ({text(page)[:60]})')
+        page.context.set_offline(False)
+    night_comes()
+
+    # 3. 연결이 아주 느린 아침에 새로 열기: 저장본이 금방 보이고, 새 목차가 오면 저절로 바뀐다
+    with phone(browser, WED) as page:
+        night_phone(page)
+        morning_comes()
+        page.clock.set_fixed_time(SAT)
+        Quiet.slow = ('.json', 5.5)
+        t = time.time()
+        page.goto(f'{BASE}/index.html?data={data}&again=1#/')
+        page.wait_for_selector('.today', timeout=30000)
+        took = time.time() - t
+        check(took < 6.5, f'weak: 느린 연결에서 첫 화면까지 {took:.1f}초')
+        check('수요일 브리핑' in page.inner_text('.today'), 'weak: 느린 연결에서 저장본이 먼저 안 보임')
+        Quiet.slow = None
+        try:
+            page.wait_for_function(morning, timeout=8000)
+        except Exception:
+            check(False, 'weak: 새 목차가 뒤늦게 왔는데 화면이 그대로임')
+    Quiet.slow = None
+
+    # 4. 서버가 소식 파일을 못 줄 때 (저장본도 없는 휴대폰)
+    said = '지금 불러올 수 없어요'
+    with phone(browser, SAT, service_workers='block') as page:
+        Quiet.sick = '/items/'
+        for path, never in [('#/drawers', '0건'), ('#/drawers/models', '비어 있어요'), ('#/bots/models', '아직 모은 소식이')]:
+            go(page, path, data)
+            check(said in text(page) and never not in text(page), f'sick {path}: 못 받은 것을 없다고 함')
+        look(page, 'sick-bot')
+        Quiet.sick = '/items/2026-12-05'
+        go(page, '#/drawers', data)
+        check('소식 파일 1개를 불러오지 못해' in text(page), 'sick: 일부만 받았는데 알려 주지 않음')
+        look(page, 'sick-part', full=True)
+        Quiet.sick = '/reports/'
+        for path, never in [('#/ideas', '아직 아이디어가'), ('#/reports/2026-12-05-weekly', '찾을 수 없어요')]:
+            go(page, path, data)
+            check(said in text(page) and never not in text(page), f'sick {path}: 못 받은 것을 없다고 함')
+        go(page, '#/reports/none', data)
+        check('찾을 수 없어요' in text(page), 'sick: 정말 없는 보고서인데 못 불러왔다고 함')
+        Quiet.sick = '/advice/'
+        go(page, '#/advice', data)
+        check(said in text(page) and '첫 자문은' not in text(page), 'sick #/advice: 못 받은 것을 없다고 함')
+        Quiet.sick = 'index.json'
+        for path in ['#/', '#/reports', '#/drawers', '#/ideas', '#/advice', '#/bots/editor', '#/bots/models', '#/reports/2026-12-05-weekly', '#/settings']:
+            go(page, path, data)
+            check('불러오지 못' in text(page) or said in text(page), f'sick 목차 {path}: 아무 안내가 없음')
+            check('아직 ' not in text(page) or path == '#/settings', f'sick 목차 {path}: 못 받은 것을 없다고 함 ({text(page)[:80]})')
+        go(page, '#/', data)
+        look(page, 'sick-home', full=True)
+        Quiet.sick = None
+    shutil.rmtree(dst)
+
+
 HANGUL_LEFT = """() => {
   const c = document.body.cloneNode(true);
   c.querySelectorAll('[lang="ko"], .is-pending, .plot, #tour, script, style').forEach((n) => n.remove());
@@ -400,6 +546,7 @@ with sync_playwright() as p:
         settings_checks(browser)
         owner_checks(browser)
         offline_checks(browser)
+        weak_checks(browser)
     english_checks(browser)
     browser.close()
 

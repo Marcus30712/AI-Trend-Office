@@ -70,8 +70,16 @@ export function localizeIndex(index, lang) {
 const byId = (list) => new Map(list.map((it) => [it.id, it]));
 const report = (id) => load.report(state.index, id, getLang());
 const itemsOf = (dates) => load.itemsForDates(state.index, dates, getLang());
-const recent = (days) => itemsOf(load.recentDates(state.index, new Date(), days));
 const itemsFor = async (ids) => byId(await itemsOf(datesOf(ids)));
+// 받지 못한 파일 수. 목차부터 못 받았으면 무엇이 있는지 모르므로 1로 친다.
+const lostOf = (rels) => (state.index ? load.lost(rels) : 1);
+async function recent(days) {
+  const dates = load.recentDates(state.index, new Date(), days);
+  const items = await itemsOf(dates);
+  return { items, lost: lostOf(dates.map((d) => `items/${d}.json`)) };
+}
+
+// 화면마다 HTML을 돌려준다. 화면이 정말로 보인 뒤에 할 일이 있으면 { html, shown }
 
 async function homeView() {
   const newest = newestReport(state.index);
@@ -87,31 +95,34 @@ async function homeView() {
 async function reportView(id) {
   const rep = await report(id) ?? undefined;
   const map = await itemsFor(reportRefs(rep));
+  const listed = !state.index || state.index.reports.some((r) => r.id === id);
   // 문서용 복사 버튼이 쓸 글을 미리 만들어 둔다 (클립보드 쓰기는 클릭 순간에 바로 해야 해서)
-  state.copyText = rep ? reportMarkdown(rep, map, state.config) : '';
-  return renderReport(rep, map, state.config, callName());
+  const copyText = rep ? reportMarkdown(rep, map, state.config) : '';
+  return { html: renderReport(rep, map, state.config, callName(), !rep && listed ? 1 : 0), shown: () => { state.copyText = copyText; } };
 }
 
 async function ideasView() {
-  const list = await Promise.all(load.recentReports(state.index, new Date()).map((r) => report(r.id)));
-  return renderIdeas(allIdeas(list.filter(Boolean)));
+  const reports = load.recentReports(state.index, new Date());
+  const list = await Promise.all(reports.map((r) => report(r.id)));
+  return renderIdeas(allIdeas(list.filter(Boolean)), lostOf(reports.map((r) => `reports/${r.id}.json`)));
 }
 
 // 카드뉴스: 주인 열쇠가 있는 휴대폰에서만 목록·만들기
 async function cardView(id) {
   const hasKey = Boolean(ownerKey());
-  const list = hasKey ? recentItems(await recent(30), new Date()) : [];
-  return id ? renderCardMaker({ hasKey, item: list.find((i) => i.id === id) ?? null }) : renderCardList({ hasKey, items: list });
+  const { items, lost } = hasKey ? await recent(30) : { items: [], lost: 0 };
+  const list = recentItems(items, new Date());
+  return id ? renderCardMaker({ hasKey, item: list.find((i) => i.id === id) ?? null, lost }) : renderCardList({ hasKey, items: list, lost });
 }
 
 // 자문실: 자문 파일은 작아서 모두 받아 목록을 만든다. date가 있으면 그 자문, 없으면 가장 최근 것.
 async function adviceView(date) {
-  const files = [...(state.index?.adviceFiles ?? [])].sort().reverse();
-  const list = (await Promise.all(files.map((f) => load.file(state.index, `advice/${encodeURIComponent(f)}`, getLang())))).filter(Boolean);
+  const files = [...(state.index?.adviceFiles ?? [])].sort().reverse().map((f) => `advice/${encodeURIComponent(f)}`);
+  const list = (await Promise.all(files.map((f) => load.file(state.index, f, getLang())))).filter(Boolean);
   const found = date ? list.find((a) => a.date === date) : null;
   const current = found || list[0] || null;
   const missing = date && !found && current ? date : '';
-  return renderAdvice({ config: state.config, list, current, itemsById: await itemsFor(adviceRefs(current)), role: store.get('aito.role', ''), missing });
+  return renderAdvice({ config: state.config, list, current, itemsById: await itemsFor(adviceRefs(current)), role: store.get('aito.role', ''), missing, lost: lostOf(files) });
 }
 
 // 내 면접: 이 휴대폰에 저장된 주인 열쇠로 잠긴 면접 자문을 연다 (열쇠가 없으면 내려받지도 않는다)
@@ -124,27 +135,33 @@ async function interviewsView() {
   return renderInterviews({
     config: state.config, hasKey: true, error: wrongKey, cards: opened,
     itemsById: await itemsFor(adviceRefs(opened.map((o) => o.content))), today: seoulDate(new Date()),
+    lost: state.index ? raw.filter((f) => !f).length : 1,
   });
 }
 
 async function botView(id) {
-  const html = renderBot(id, id === 'editor' ? [] : await recent(), state.index, state.config, { share: Boolean(ownerKey()) });
-  markSeen(id, state.index?.bots?.[id]);
-  return html;
+  const { items, lost } = id === 'editor' ? { items: [], lost: 0 } : await recent();
+  const status = state.index?.bots?.[id];
+  return { html: renderBot(id, items, state.index, state.config, { share: Boolean(ownerKey()), lost }), shown: () => { if (state.index) markSeen(id, status); } };
 }
 
 async function settingsView() {
   return renderSettings({
-    config: state.config, index: state.index, items: await recent(),
+    config: state.config, index: state.index, ...await recent(),
     prefs: { lang: getLang(), name: store.get('aito.name', ''), theme: store.get('aito.theme', 'system'), ownerKey: ownerKey(), role: store.get('aito.role', '') },
     offline: await offlineState(), standalone: isStandalone(), now: new Date(), appVersion: await appVersion(),
   });
 }
 
-// 주소에 맞는 화면. [아래 메뉴에서 켜질 칸, HTML]
+async function drawersView(id) {
+  const { items, lost } = await recent();
+  return id ? renderDrawer(id, items, state.config, lost) : renderDrawers(state.config, items, lost);
+}
+
+// 주소에 맞는 화면. [아래 메뉴에서 켜질 칸, 화면]
 async function viewFor({ section, key, sub }) {
   if (section === 'reports') return ['reports', key ? await reportView(key) : renderReports(state.index)];
-  if (section === 'drawers') return ['drawers', key ? renderDrawer(key, await recent(), state.config) : renderDrawers(state.config, await recent())];
+  if (section === 'drawers') return ['drawers', await drawersView(key)];
   if (section === 'bots' && key) return ['home', await botView(key)];
   if (section === 'ideas') return ['ideas', key === 'card' ? await cardView(sub) : await ideasView()];
   if (section === 'advice') return ['advice', key === 'me' ? await interviewsView() : await adviceView(key)];
@@ -156,13 +173,18 @@ let routeSeq = 0;     // 받는 사이에 다른 화면으로 갔으면 늦게 �
 let shown = null;     // 지금 보이는 화면
 let homeY = 0;        // 홈으로 돌아오면 읽던 자리로
 
-async function route() {
+// keepPlace: 보던 화면을 새 소식으로 다시 그릴 때. 읽던 자리를 지키되, 새 브리핑이 왔으면 홈은 맨 위부터 보여 준다.
+async function route({ keepPlace = false, newBriefing = false } = {}) {
   const seq = ++routeSeq;
   if (shown === 'home') homeY = window.scrollY;
+  if (newBriefing) homeY = 0;
   const at = parseHash(location.hash);
-  const [tab, html] = await viewFor(at);
+  const [tab, view] = await viewFor(at);
   if (seq !== routeSeq) return;
 
+  const { html, shown: onShown } = typeof view === 'string' ? { html: view } : view;
+  onShown?.();
+  const y = window.scrollY;
   const chipsLeft = document.querySelector('.chips')?.scrollLeft;
   document.getElementById('app').innerHTML = html;
   document.getElementById('nav').innerHTML = renderNav(tab);
@@ -171,6 +193,7 @@ async function route() {
   if (state.tourStep !== null) showTour(state.tourStep);
   shown = tab === 'home' && !at.section ? 'home' : at.section;
   if (shown === 'home') window.scrollTo(0, homeY);
+  else if (keepPlace) window.scrollTo(0, y);
   else if (!(at.section === 'reports' && at.sub && showItem(at.sub))) window.scrollTo(0, 0);
 }
 
@@ -258,9 +281,12 @@ async function onCheckUpdate(btn) {
   if (result !== 'updating') btn.disabled = false;
 }
 
-// 어젯밤 열어 둔 앱을 아침에 다시 띄워도 새 브리핑이 보이게: 목차를 다시 받아 바뀌었으면 화면을 새로 그린다
-async function refreshData() {
-  if (!state.koConfig || !shouldRefresh(state.indexAt, Date.now())) return;
+// 어젯밤 열어 둔 앱을 아침에 다시 띄워도 새 브리핑이 보이게: 목차를 다시 받아 바뀌었으면 화면을 새로 그린다.
+// now: 연결이 막 돌아왔거나 새 목차가 뒤늦게 도착했을 때는 쉬는 시간 없이 바로 묻는다
+async function refreshData({ now = false } = {}) {
+  if (!state.koConfig) return;
+  const before = latestBriefing(state.index);
+  if (!now && !shouldRefresh(state.indexAt, Date.now(), before?.date === seoulDate(new Date()))) return;
   state.indexAt = Date.now();
   const raw = await load.index();
   if (!raw) return;
@@ -272,8 +298,10 @@ async function refreshData() {
   }
   const at = parseHash(location.hash);
   if (isEditing(at)) return; // 고치던 글이 지워지지 않게. 다음 화면부터 새 소식이 보인다
-  if (changed || !at.section) route();
+  if (changed || !at.section) await route({ keepPlace: true, newBriefing: latestBriefing(state.index)?.id !== before?.id });
+  if (changed) keepOfflineCopies();
 }
+window.addEventListener('online', () => refreshData({ now: true }));
 
 // 앱을 다시 띄울 때 조용히 새 소식과 새 화면 파일(30분에 한 번)을 확인한다
 let lastAutoCheck = Date.now();
@@ -423,20 +451,21 @@ async function start() {
   }
   applyLang(pickLang({ param, saved: store.get('aito.lang', null), navLang: navigator.language }));
   if (!store.get('aito.tourDone', false)) state.tourStep = 0;
-  window.addEventListener('hashchange', route);
-  route();
+  window.addEventListener('hashchange', () => route());
+  await route();
+  keepOfflineCopies();
 }
 
-// 첫 방문에는 저장 장치가 페이지를 맡기 전에 데이터를 받아 와서 저장본이 비어 있다.
-// 저장 장치가 맡은 직후 한 번 더 받아 두어, 바로 오프라인이 되어도 홈과 최근 보고서가 보이게 한다.
-async function warmOfflineData() {
+// 최근 30일치를 휴대폰에 저장해 둔다 (설정 화면의 약속). 저장 장치가 남기는 목록 가운데 아직 없는 파일과,
+// 하루에 여러 번 바뀔 수 있는 오늘 파일만 받는다. 받은 파일은 저장 장치(sw.js)가 저장한다.
+async function keepOfflineCopies() {
+  if (!state.rawIndex || !globalThis.caches || !navigator.serviceWorker?.controller) return;
   try {
-    const index = await getJson(`${DATA}/index.json`);
-    if (!index) return;
-    // 저장 장치가 남기는 목록과 똑같이 받아 둔다 (data/index.json 은 이미 받음)
-    const files = dataKeepList(index).filter((p) => p !== 'data/index.json').map((p) => `${DATA}/${p.slice('data/'.length)}`);
-    await Promise.all(files.map((u) => fetch(u, { cache: 'no-store' }).catch(() => null)));
-  } catch { /* 실패해도 다음 방문 때 채워짐 */ }
+    const have = new Set((await (await caches.open('aito-data')).keys()).map((r) => r.url));
+    const today = seoulDate(new Date());
+    const files = dataKeepList(state.rawIndex).map((p) => new URL(`${DATA}/${p.slice('data/'.length)}`, location.href).href);
+    await Promise.all(files.filter((u) => !have.has(u) || u.includes(today)).map((u) => fetch(u, { cache: 'no-store' }).catch(() => null)));
+  } catch { /* 실패해도 다음에 새 소식이 올 때 채워짐 */ }
 }
 
 function registerOffline() {
@@ -445,11 +474,13 @@ function registerOffline() {
   let reloaded = false;
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController) { warmOfflineData(); return; }
+    // 첫 방문에는 저장 장치가 페이지를 맡기 전에 데이터를 받아 와서 저장본이 비어 있다
+    if (!hadController) { keepOfflineCopies(); return; }
     if (reloaded) return;
     reloaded = true;
     location.reload();
   });
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'late-index') refreshData({ now: true }); });
   navigator.serviceWorker.register('sw.js').catch(() => { /* 오프라인 없이도 동작 */ });
 }
 

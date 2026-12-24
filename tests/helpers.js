@@ -39,6 +39,7 @@ export function weekly(overrides = {}) {
     id: '2026-12-05-weekly',
     type: 'weekly',
     date: '2026-12-05',
+    createdAt: '2026-12-05T09:16:00+09:00',
     trends: [{ tag: 'AI-소형화', title: '흐름', body: '설명', itemIds: [] }],
     ideas: [
       { title: '아이디어 A', description: '설명', itemIds: [] },

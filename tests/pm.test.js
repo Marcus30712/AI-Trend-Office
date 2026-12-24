@@ -13,7 +13,13 @@ test('pmState: no reports → waiting with a greeting', () => {
   assert.equal(s.pose, 'waiting');
   assert.equal(s.text, '사장님, 안녕하세요! 조사팀이 매일 아침 AI 소식을 모아요. 첫 브리핑은 곧 들고 올게요.');
   assert.equal(s.reportId, null);
-  assert.equal(pmState({ index: null, latestReport: null, now: fresh }).pose, 'waiting');
+});
+
+test('pmState: 목차를 못 받았으면 첫 브리핑을 기다리라고 하지 않고, 못 불러왔다고 말한다', () => {
+  const s = pmState({ index: null, latestReport: null, now: fresh });
+  assert.equal(s.pose, 'alert');
+  assert.match(s.text, /불러오지 못했어요/);
+  assert.match(pmState({ index: null, latestReport: null, now: fresh, lang: 'en' }).text, /couldn't load/);
 });
 
 test('pmState: latest briefing → brief with pmNote; weekly → weekly', () => {

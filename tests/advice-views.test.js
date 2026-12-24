@@ -40,6 +40,15 @@ test('advice room: two tabs, the latest advice by three advisors, past list', ()
   assert.doesNotMatch(html, /href="#\/advice\/2026-12-05"/, 'the shown one is not repeated in the list');
 });
 
+test('자문이나 면접 자문을 못 받았으면 아직 없다고 하지 않는다', () => {
+  const week = renderAdvice({ config, list: [], current: null, itemsById, role: '', lost: 1 });
+  assert.match(week, /지금 불러올 수 없어요/);
+  assert.doesNotMatch(week, /첫 자문은 토요일/);
+  const me = renderInterviews({ config, hasKey: true, cards: [], lost: 1 });
+  assert.match(me, /지금 불러올 수 없어요/);
+  assert.doesNotMatch(me, /채팅으로 회사/);
+});
+
 test('role pref opens that role first; an odd value opens none', () => {
   const html = renderAdvice({ config, list: [advice()], current: advice(), itemsById, role: 'teamlead' });
   assert.match(html, /<details class="role" open data-role="teamlead"/);

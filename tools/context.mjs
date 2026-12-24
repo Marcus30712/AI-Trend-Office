@@ -27,7 +27,7 @@ if (mode === 'collect') {
   out = {
     date, window, windowCount: inWindow.length, items: inWindow,
     byTopic: groupByTopic([...byId.keys()], byId, loadConfig()).map((g) => ({ topic: g.topic.id, name: g.topic.name, itemIds: g.items.map((it) => it.id) })),
-    pastIdeaTitles: pastIdeaTitles(reports, date),
+    pastIdeaTitles: pastIdeaTitles(reports, date, `${date}-${mode}`),
   };
   if (mode === 'weekly') out.knownTags = knownTags(reports, date);
 } else if (mode === 'advice') {

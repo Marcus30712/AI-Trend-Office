@@ -1,5 +1,5 @@
 // 모든 데이터 파일을 검사한다. 사용법: node tools/validate.mjs [dataDir=data] [--strict-en]
-import { validateItem, validateReport, findDuplicateUrls } from '../lib/schema.js';
+import { validateItem, validateReport, findDuplicateUrls, stampError } from '../lib/schema.js';
 import { briefingWindow, weeklyWindow, itemsInWindow, pastIdeaTitles } from '../lib/windows.js';
 import { validateAdvice } from '../lib/advice.js';
 import { loadConfig, loadData } from './data-io.mjs';
@@ -32,7 +32,8 @@ try {
 }
 
 for (const file of data.itemFiles) {
-  if (!file.collectedAt) errors.push(`items/${file.name}: collectedAt이 없습니다`);
+  const stamp = stampError(file.collectedAt, file.name.replace(/\.json$/, ''));
+  if (stamp) errors.push(`items/${file.name}: collectedAt은 ${stamp}`);
   for (const it of file.items) {
     errors.push(...validateItem(it, config));
     if (it.collected && `${it.collected}.json` !== file.name) errors.push(`${it.id}: 수집일과 파일 이름이 다릅니다`);
@@ -42,9 +43,10 @@ for (const url of findDuplicateUrls(data.items)) errors.push(`같은 링크가 �
 const byId = new Map(data.items.map((it) => [it.id, it]));
 if (byId.size !== data.items.length) errors.push('같은 소식 id가 두 번 있습니다');
 
-for (const report of data.reports) {
+for (const { name, data: report } of data.reportFiles) {
+  if (name !== `${report.id}.json`) errors.push(`reports/${name}: 파일 이름은 ${report.id}.json이어야 합니다 (다르면 화면에서 열리지 않습니다)`);
   const window = report.type === 'weekly' ? weeklyWindow(report.date, data.reports) : briefingWindow(report.date, data.reports);
-  const opts = { windowCount: itemsInWindow(data.items, window).length, pastIdeaTitles: pastIdeaTitles(data.reports, report.date) };
+  const opts = { windowCount: itemsInWindow(data.items, window).length, pastIdeaTitles: pastIdeaTitles(data.reports, report.date, report.id) };
   errors.push(...validateReport(report, byId, opts, config));
 }
 const reportIds = new Set(data.reports.map((r) => r.id));
