@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-05-briefing",
+ "type": "briefing",
+ "date": "2026-12-05",
+ "createdAt": "2026-12-05T08:34:00+09:00",
+ "headline": "오래 일하는 AI, 중간 확인이 성패를 가른다",
+ "pmNote": "사장님, 토요일 아침이에요! 연구 로봇이 찾아온 소식이 눈에 띄어요. 긴 일을 맡길 때는 중간에 한 번 확인하는 편이 낫다고 해요.",
+ "itemIds": [
+  "2026-12-05-models-01",
+  "2026-12-05-research-01",
+  "2026-12-05-tools-01",
+  "2026-12-05-business-01",
+  "2026-12-05-business-02"
+ ],
+ "trends": [],
+ "ideas": [
+  {
+   "title": "맡긴 일 중간 확인표",
+   "description": "AI에게 맡긴 긴 일을 언제 확인할지 미리 정해 두는 한 장짜리 표.",
+   "itemIds": [
+    "2026-12-05-research-01"
+   ]
+  }
+ ],
+ "industrySummary": {},
+ "windowCount": 5
+}

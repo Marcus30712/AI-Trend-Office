@@ -1,0 +1,70 @@
+{
+ "collectedAt": "2026-12-05T08:22:00+09:00",
+ "items": [
+  {
+   "id": "2026-12-05-models-01",
+   "title": "다온테크, 그림 모델 새 판 공개",
+   "summary": "다온테크가 글자를 또렷하게 그리는 그림 모델을 냈다. 하루 열 장까지 무료다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-05/models-01",
+   "published": "2026-12-04",
+   "bot": "models",
+   "industries": [
+    "models"
+   ],
+   "collected": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-research-01",
+   "title": "오래 일하는 AI, 어디서 멈추나",
+   "summary": "연구팀이 긴 작업에서 AI가 실패하는 지점을 모았다. 절반은 중간 확인을 건너뛴 경우였다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-05/research-01",
+   "published": "2026-12-03",
+   "bot": "research",
+   "industries": [
+    "research"
+   ],
+   "collected": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-tools-01",
+   "title": "일정 앱, 메일 보고 약속 제안",
+   "summary": "일정 앱이 메일을 읽고 약속 시간을 제안한다. 보내기 전에 꼭 확인을 받는다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-05/tools-01",
+   "published": "2026-12-04",
+   "bot": "tools",
+   "industries": [
+    "tools"
+   ],
+   "collected": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-business-01",
+   "title": "가온랩, 2억 달러 투자 유치",
+   "summary": "가온랩이 2억 달러를 투자받았다. 데이터센터를 늘리는 데 쓴다고 밝혔다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-05/business-01",
+   "published": "2026-12-04",
+   "bot": "business",
+   "industries": [
+    "business"
+   ],
+   "collected": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-business-02",
+   "title": "나루AI와 통신사 협력 발표",
+   "summary": "나루AI가 통신사와 함께 휴대폰용 AI를 만든다. 첫 제품은 내년 봄에 나온다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-05/business-02",
+   "published": "2026-12-03",
+   "bot": "business",
+   "industries": [
+    "business"
+   ],
+   "collected": "2026-12-05"
+  }
+ ]
+}

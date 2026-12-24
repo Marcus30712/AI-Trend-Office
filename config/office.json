@@ -1,0 +1,186 @@
+{
+ "bots": [
+  {
+   "id": "models",
+   "name": "새 모델",
+   "person": "새 모델 로봇",
+   "face": "assets/team/models.svg",
+   "icon": "✨",
+   "topics": "새로 나온 AI 모델, 성능과 값의 변화, 누구나 내려받는 공개 모델, 한국 회사의 모델",
+   "en": {
+    "name": "New Models",
+    "person": "New Models Robot",
+    "topics": "New AI models, changes in ability and price, open models anyone can download, models from Korean companies",
+    "short": "Models"
+   }
+  },
+  {
+   "id": "research",
+   "name": "연구",
+   "person": "연구 로봇",
+   "face": "assets/team/research.svg",
+   "icon": "🔬",
+   "topics": "AI가 AI를 발전시키는 연구(RSI), 새 논문과 실험, 성능 재는 법, AI가 할 수 있는 일의 변화",
+   "en": {
+    "name": "Research",
+    "person": "Research Robot",
+    "topics": "Research on AI improving AI (RSI), new papers and experiments, how ability is measured, what AI can now do",
+    "short": "Research"
+   }
+  },
+  {
+   "id": "tools",
+   "name": "도구·기능",
+   "person": "도구·기능 로봇",
+   "face": "assets/team/tools.svg",
+   "icon": "🔧",
+   "topics": "ChatGPT, Claude, Gemini 같은 앱의 새 기능, 일과 공부에 바로 쓰는 AI 도구, 스마트폰과 컴퓨터의 AI",
+   "en": {
+    "name": "Tools & Features",
+    "person": "Tools & Features Robot",
+    "topics": "New features in apps like ChatGPT, Claude and Gemini, AI tools for work and study, AI on phones and computers",
+    "short": "Tools"
+   }
+  },
+  {
+   "id": "business",
+   "name": "회사·돈",
+   "person": "회사·돈 로봇",
+   "face": "assets/team/business.svg",
+   "icon": "💰",
+   "topics": "AI 회사의 투자와 인수, 실적과 상장, 협력과 경쟁, AI가 바꾸는 일자리",
+   "en": {
+    "name": "Companies & Money",
+    "person": "Companies & Money Robot",
+    "topics": "Investment and acquisitions, earnings and listings, partnerships and rivalry, how AI changes jobs",
+    "short": "Money"
+   }
+  },
+  {
+   "id": "policy",
+   "name": "규제·안전",
+   "person": "규제·안전 로봇",
+   "face": "assets/team/policy.svg",
+   "icon": "🛡️",
+   "topics": "나라별 AI 법과 규칙, 재판과 조사, AI를 쓴 해킹과 사고, 안전 점검, 저작권과 개인정보",
+   "en": {
+    "name": "Rules & Safety",
+    "person": "Rules & Safety Robot",
+    "topics": "AI laws and rules by country, court cases and investigations, AI-driven hacking and incidents, safety checks, copyright and privacy",
+    "short": "Safety"
+   }
+  },
+  {
+   "id": "editor",
+   "name": "PM 로봇",
+   "icon": "🎧",
+   "topics": "조사팀 소식을 모아 매일 아침 사장님께 브리핑",
+   "en": {
+    "name": "PM Robot",
+    "topics": "Brings the research team’s news into one morning briefing for the Boss"
+   }
+  }
+ ],
+ "industries": [
+  {
+   "id": "models",
+   "name": "새 모델",
+   "en": {
+    "name": "New Models"
+   }
+  },
+  {
+   "id": "research",
+   "name": "연구",
+   "en": {
+    "name": "Research"
+   }
+  },
+  {
+   "id": "tools",
+   "name": "도구·기능",
+   "en": {
+    "name": "Tools & Features"
+   }
+  },
+  {
+   "id": "business",
+   "name": "회사·돈",
+   "en": {
+    "name": "Companies & Money"
+   }
+  },
+  {
+   "id": "policy",
+   "name": "규제·안전",
+   "en": {
+    "name": "Rules & Safety"
+   }
+  }
+ ],
+ "schedule": {
+  "morning": {
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "08:12"
+  },
+  "weekly": {
+   "days": [
+    6
+   ],
+   "time": "09:11"
+  }
+ },
+ "ownerKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4/tPckAu+gz9br+YRBx32TRdH9+DXyVFxZ50jiiU8iRF2FyGlQZnGN03XYd2/Q+lvP+z/9WSSm6vJ8kF5Xq/KUkIQb2iaMhr4aDjKEk9SIwa+mvK9n2cTzphTnnVOtV4Oh7wDcZbUcWeWDfrrK3I1ycouEmgj4tBDSg/jTSWNpFygpWOSAoXL3kgH6qlBqKo/kM8hwIyY9vsSyNkXBl1V2DgIq4RWl1y2SQFd5Td+oYoDW/KhNneBy6UGBiwDx08KY1t0cDJ9f/ex1BJ90E1ISG1zzT7vui0CKSiwL6P+nZUzdTf5wraVGjMwiuveyvXMYVccMd8amNCHIDH3kxkUwIDAQAB",
+ "advisors": [
+  {
+   "id": "big",
+   "name": "큰그림 로봇",
+   "short": "큰그림",
+   "title": "이번 주의 뜻",
+   "face": "assets/team/big.svg",
+   "covers": "이번 주 AI 흐름이 고객센터 관리자의 일에 주는 뜻과 직급별 할 일",
+   "en": {
+    "name": "Big Picture Robot",
+    "short": "Big Picture",
+    "title": "What it means",
+    "covers": "What this week’s AI news means for contact center managers, and to-dos by role"
+   }
+  },
+  {
+   "id": "act",
+   "name": "실행 로봇",
+   "short": "실행",
+   "title": "지금 써 볼 것",
+   "face": "assets/team/act.svg",
+   "covers": "지금 써 볼 것과 지켜볼 것, 직급별 면접 한 수",
+   "en": {
+    "name": "Action Robot",
+    "short": "Action",
+    "title": "What to try",
+    "covers": "What to try now and what to watch, plus an interview tip for each role"
+   }
+  },
+  {
+   "id": "risk",
+   "name": "위험 로봇",
+   "short": "위험",
+   "title": "조심할 것",
+   "face": "assets/team/risk.svg",
+   "covers": "놓치면 사고가 나는 것과 대비책",
+   "en": {
+    "name": "Risk Robot",
+    "short": "Risk",
+    "title": "What to avoid",
+    "covers": "What could go wrong if missed, and how to prepare"
+   }
+  }
+ ]
+}
