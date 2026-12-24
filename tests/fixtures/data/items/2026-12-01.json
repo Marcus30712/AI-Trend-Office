@@ -1,0 +1,57 @@
+{
+ "collectedAt": "2026-12-01T08:20:00+09:00",
+ "items": [
+  {
+   "id": "2026-12-01-models-01",
+   "title": "가온랩, 새 모델 가온 2 공개",
+   "summary": "가온랩이 새 모델 가온 2를 내놓았다. 앞선 모델보다 한 번에 읽는 글의 양이 두 배로 늘었다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-01/models-01",
+   "published": "2026-11-30",
+   "bot": "models",
+   "industries": [
+    "models"
+   ],
+   "collected": "2026-12-01"
+  },
+  {
+   "id": "2026-12-01-research-01",
+   "title": "AI가 혼자 하는 실험이 길어졌다",
+   "summary": "한 연구팀이 AI가 사람 없이 이어서 한 실험 시간을 쟀다. 여섯 달 사이 두 배가 됐다고 한다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-01/research-01",
+   "published": "2026-11-30",
+   "bot": "research",
+   "industries": [
+    "research"
+   ],
+   "collected": "2026-12-01"
+  },
+  {
+   "id": "2026-12-01-tools-01",
+   "title": "메모 앱에 회의 요약 기능 추가",
+   "summary": "메모 앱이 회의 녹음을 할 일 목록으로 바꿔 준다. 유료 요금제부터 쓸 수 있다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-01/tools-01",
+   "published": "2026-11-29",
+   "bot": "tools",
+   "industries": [
+    "tools"
+   ],
+   "collected": "2026-12-01"
+  },
+  {
+   "id": "2026-12-01-policy-01",
+   "title": "AI 표시 의무, 다음 달 시행",
+   "summary": "AI가 만든 그림에 표시를 붙이는 규칙이 다음 달 시작된다. 계도 기간은 여섯 달이다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-01/policy-01",
+   "published": "2026-11-30",
+   "bot": "policy",
+   "industries": [
+    "policy"
+   ],
+   "collected": "2026-12-01"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs><clipPath id="slot"><rect x="0" y="0" width="240" height="90"/></clipPath></defs>
+  <rect width="240" height="240" fill="#FCEBBB"/>
+  <path d="M60 240c0-28 24-44 60-44s60 16 60 44z" fill="#B87B04"/>
+  <rect x="104" y="172" width="32" height="30" rx="8" fill="#8F5F00"/>
+  <circle cx="42" cy="130" r="14" fill="#B87B04"/>
+  <circle cx="198" cy="130" r="14" fill="#B87B04"/>
+  <rect x="46" y="76" width="148" height="104" rx="28" fill="#F2B01E"/>
+  <rect x="82" y="85" width="76" height="12" rx="6" fill="#6B4700"/>
+  <g clip-path="url(#slot)">
+    <circle cx="120" cy="60" r="31" fill="#FFF0B8" stroke="#B87B04" stroke-width="7"/>
+    <path d="M107 66l13-14 13 14" fill="none" stroke="#B87B04" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="92" cy="126" r="10" fill="#1B2430"/>
+  <circle cx="148" cy="126" r="10" fill="#1B2430"/>
+  <circle cx="95.500" cy="122.500" r="3.200" fill="#FFFFFF"/>
+  <circle cx="151.500" cy="122.500" r="3.200" fill="#FFFFFF"/>
+  <path d="M92 149L112 161L150 143" fill="none" stroke="#1B2430" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="222" r="7" fill="#FFF0B8"/>
+</svg>

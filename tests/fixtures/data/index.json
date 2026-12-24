@@ -1,0 +1,83 @@
+{
+ "generatedAt": "2026-12-24T17:42:30.514Z",
+ "lastCollectedAt": "2026-12-05T08:22:00+09:00",
+ "itemFiles": [
+  "2026-12-05.json",
+  "2026-12-02.json",
+  "2026-12-01.json"
+ ],
+ "adviceFiles": [
+  "2026-12-05.json"
+ ],
+ "interviewFiles": [],
+ "en": [],
+ "reports": [
+  {
+   "id": "2026-12-05-weekly",
+   "type": "weekly",
+   "date": "2026-12-05",
+   "headline": "이번 주: AI는 작아지고, 맡기는 일은 길어졌다",
+   "itemCount": 3,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "research",
+    "policy"
+   ]
+  },
+  {
+   "id": "2026-12-05-briefing",
+   "type": "briefing",
+   "date": "2026-12-05",
+   "headline": "오래 일하는 AI, 중간 확인이 성패를 가른다",
+   "itemCount": 5,
+   "ideaCount": 1,
+   "industries": [
+    "models",
+    "research",
+    "tools",
+    "business"
+   ]
+  },
+  {
+   "id": "2026-12-02-briefing",
+   "type": "briefing",
+   "date": "2026-12-02",
+   "headline": "작고 싼 모델이 휴대폰 안으로 들어온다",
+   "itemCount": 8,
+   "ideaCount": 1,
+   "industries": [
+    "models",
+    "research",
+    "policy",
+    "tools"
+   ]
+  }
+ ],
+ "bots": {
+  "models": {
+   "lastRun": "2026-12-05T08:22:00+09:00",
+   "newCount": 1
+  },
+  "research": {
+   "lastRun": "2026-12-05T08:22:00+09:00",
+   "newCount": 1
+  },
+  "tools": {
+   "lastRun": "2026-12-05T08:22:00+09:00",
+   "newCount": 1
+  },
+  "business": {
+   "lastRun": "2026-12-05T08:22:00+09:00",
+   "newCount": 2
+  },
+  "policy": {
+   "lastRun": "2026-12-05T08:22:00+09:00",
+   "newCount": 0
+  },
+  "editor": {
+   "lastRun": "2026-12-05T09:16:00+09:00",
+   "newCount": 1
+  }
+ }
+}

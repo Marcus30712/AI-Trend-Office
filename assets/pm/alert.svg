@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 316" width="240" height="316">
+  <path d="M62 214C46 206 36 192 32 174" fill="none" stroke="#2B3544" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="30" cy="164" r="16" fill="#17935F"/>
+  <rect x="82" y="276" width="28" height="36" rx="12" fill="#1B2430"/>
+  <rect x="128" y="276" width="28" height="36" rx="12" fill="#1B2430"/>
+  <rect x="58" y="182" width="122" height="112" rx="38" fill="#2B3544"/>
+  <path d="M98 182L119 216L140 182z" fill="#FFFFFF"/>
+  <rect x="103" y="164" width="32" height="26" rx="8" fill="#1B2430"/>
+  <path d="M46 104a73 73 0 0 1 146 0" fill="none" stroke="#17935F" stroke-width="12" stroke-linecap="round"/>
+  <rect x="51" y="44" width="136" height="124" rx="38" fill="#2B3544"/>
+  <rect x="66" y="62" width="106" height="84" rx="26" fill="#F7FAFF"/>
+  <rect x="33" y="86" width="26" height="46" rx="13" fill="#17935F"/>
+  <rect x="179" y="86" width="26" height="46" rx="13" fill="#17935F"/>
+  <path d="M86 84l20-7M152 84l-20-7" stroke="#1B2430" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="99" cy="102" rx="8" ry="11" fill="#1B2430"/>
+  <ellipse cx="139" cy="102" rx="8" ry="11" fill="#1B2430"/>
+  <circle cx="101.5" cy="98" r="3" fill="#FFFFFF"/>
+  <circle cx="141.5" cy="98" r="3" fill="#FFFFFF"/>
+  <path d="M106 128q13-12 26 0" fill="none" stroke="#1B2430" stroke-width="5.500" stroke-linecap="round"/>
+  <path d="M166 66c8 11 11 16 11 22a11 11 0 0 1-22 0c0-6 3-11 11-22z" fill="#6FB7F2" stroke="#2B3544" stroke-width="3"/>
+  <path d="M46 128c2 22 16 32 40 32" fill="none" stroke="#17935F" stroke-width="7" stroke-linecap="round"/>
+  <rect x="79" y="151" width="26" height="16" rx="8" fill="#17935F"/>
+  <path d="M184 196L224 268H144z" fill="#FFC83D" stroke="#FFC83D" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M184 196L224 268H144z" fill="none" stroke="#8F5F00" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M184 216v24" stroke="#1B2430" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="184" cy="255" r="5.500" fill="#1B2430"/>
+  <circle cx="146" cy="268" r="15" fill="#17935F"/>
+</svg>

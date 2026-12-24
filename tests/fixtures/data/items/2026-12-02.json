@@ -1,0 +1,97 @@
+{
+ "collectedAt": "2026-12-02T08:21:00+09:00",
+ "items": [
+  {
+   "id": "2026-12-02-models-01",
+   "title": "나루AI, 휴대폰에서 도는 작은 모델 출시",
+   "summary": "나루AI가 인터넷 없이 휴대폰에서 도는 모델을 내놓았다. 크기는 3GB 남짓이다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/models-01",
+   "published": "2026-12-01",
+   "bot": "models",
+   "industries": [
+    "models"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-models-02",
+   "title": "가온 2 사용료 절반으로 인하",
+   "summary": "가온랩이 가온 2의 사용료를 절반으로 낮췄다. 낮춘 값은 이번 주부터 적용된다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/models-02",
+   "published": "2026-12-01",
+   "bot": "models",
+   "industries": [
+    "models"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-research-01",
+   "title": "AI가 AI 코드를 고치는 시험 공개",
+   "summary": "연구팀이 AI가 다른 AI의 학습 코드를 고치게 한 시험 결과를 냈다. 사람 검토를 거친 것만 썼다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/research-01",
+   "published": "2026-12-01",
+   "bot": "research",
+   "industries": [
+    "research",
+    "policy"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-tools-01",
+   "title": "번역 앱, 영상 통화 자막 지원",
+   "summary": "번역 앱이 영상 통화에 실시간 자막을 붙인다. 한국어를 포함해 40개 언어를 지원한다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/tools-01",
+   "published": "2026-12-01",
+   "bot": "tools",
+   "industries": [
+    "tools"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-tools-02",
+   "title": "브라우저에서 말로 표 정리하기",
+   "summary": "브라우저가 웹 페이지의 표를 말로 정리해 준다. 이번 달 안에 모두에게 열린다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/tools-02",
+   "published": "2026-11-30",
+   "bot": "tools",
+   "industries": [
+    "tools"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-policy-01",
+   "title": "AI 안전 점검 결과 첫 공개",
+   "summary": "정부 기관이 주요 AI 모델의 안전 점검 결과를 처음으로 공개했다. 다섯 모델을 살폈다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/policy-01",
+   "published": "2026-12-01",
+   "bot": "policy",
+   "industries": [
+    "policy"
+   ],
+   "collected": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-policy-02",
+   "title": "음성 복제 사기 막는 규칙 예고",
+   "summary": "통신 규제 기관이 목소리를 흉내 낸 전화를 막는 규칙을 예고했다. 의견은 한 달 동안 받는다.",
+   "source": "Example News",
+   "url": "https://example.com/2026-12-02/policy-02",
+   "published": "2026-11-30",
+   "bot": "policy",
+   "industries": [
+    "policy"
+   ],
+   "collected": "2026-12-02"
+  }
+ ]
+}
