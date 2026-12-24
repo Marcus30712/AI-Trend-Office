@@ -101,6 +101,8 @@ test('로봇 화면: 맡은 분야와 최근 소식, PM은 최근 보고서', ()
   assert.match(html, /<h1>새 모델 로봇<\/h1>/);
   assert.match(html, /새로 나온 AI 모델/);
   assert.match(html, /다온테크, 그림 모델 새 판 공개/);
+  assert.doesNotMatch(html, /<span class="tag">새 모델<\/span>/, '자기 분야 꼬리표는 되풀이하지 않는다');
+  assert.match(renderBot('research', data.items, index, config), /<span class="tag">규제·안전<\/span>/);
   assert.ok(!html.includes('AI 안전 점검 결과 첫 공개'));
   const pm = renderBot('editor', data.items, index, config);
   assert.match(pm, /assets\/pm\/face\.svg/);

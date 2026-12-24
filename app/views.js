@@ -180,7 +180,7 @@ const pendingTag = (...texts) => (pendingEn(...texts) ? `<span class="pending-en
 // 카드 하나(<li>)를 열 때: 번역이 아직이면 is-pending과 꼬리표
 const cardLi = (...texts) => (pendingEn(...texts) ? `<li class="is-pending">${pendingTag(...texts)}` : '<li>');
 
-// level: 제목 태그 단계. grouped: 분야 소제목 아래에 있으면 그 분야 꼬리표는 또 붙이지 않는다.
+// level: 제목 태그 단계. grouped: 분야 소제목이나 그 분야 로봇 화면 아래면 같은 꼬리표를 또 붙이지 않는다.
 export function renderItem(it, config, { share = false, level = 3, grouped = false } = {}) {
   const tags = it.industries.slice(grouped ? 1 : 0).map((id) => `<span class="tag">${escapeHtml(industryName(config, id))}</span>`).join('');
   return `<li class="item${pendingEn(it.title, it.summary) ? ' is-pending' : ''}" id="item-${escapeHtml(it.id)}">${pendingTag(it.title, it.summary)}<h${level}>${escapeHtml(it.title)}</h${level}>`
@@ -278,7 +278,7 @@ export function renderBot(botId, items, index, config, { share = false } = {}) {
   }
   const list = itemsForBot(items, botId);
   return `${head}<h2>${DETAIL.botItems}</h2>`
-    + (list.length ? `<ul class="list">${list.map((it) => renderItem(it, config, { share })).join('')}</ul>`
+    + (list.length ? `<ul class="list">${list.map((it) => renderItem(it, config, { share, grouped: true })).join('')}</ul>`
       : `<p class="empty">${DETAIL.botEmpty}</p>`);
 }
 

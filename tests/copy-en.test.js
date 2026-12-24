@@ -32,6 +32,13 @@ test('영어 화면 글자: 한국어와 같은 모양, 한글 없음', () => {
   assert.equal(copy.COPY, ko.COPY);
 });
 
+test('영어 개수: 하나면 단수', () => {
+  copy.setLang('en');
+  assert.equal(copy.COPY.counts(8, 1), '8 new · 1 idea');
+  assert.equal(copy.COPY.counts(14, 2), '14 new · 2 ideas');
+  assert.equal(copy.SETTINGS.reports(1, 0), 'Reports: 1 briefing · 0 weekly');
+});
+
 test('날짜·요일도 언어를 따른다', () => {
   assert.equal(copy.koDate('2026-12-09'), '12월 9일');
   copy.setLang('en');

@@ -27,7 +27,7 @@ test('advice room: two tabs, the latest advice by three advisors, past list', ()
   const older = advice({ id: '2026-11-28-advice', date: '2026-11-28', headline: '지난주 자문' });
   const html = renderAdvice({ config, list: [advice(), older], current: advice(), itemsById, role: '' });
   assert.match(html, /<nav class="subtabs"[^>]*><a href="#\/advice" aria-current="page">이번 주 자문<\/a><a href="#\/advice\/me">내 면접<\/a><\/nav>/);
-  assert.match(html, /토요일마다 AI 변화가 내 일에 주는 뜻/);
+  assert.match(html, /매주 토요일, 세 로봇이 자문해요\./);
   assert.deepEqual([...html.matchAll(/data-advisor="(\w+)"/g)].map((m) => m[1]), ['big', 'act', 'risk']);
   assert.match(html, /<h2 class="adv-head"><img[^>]*src="assets\/team\/big\.svg"[^>]*><span>큰그림 로봇<\/span><\/h2>/);
   assert.match(html, new RegExp(advice().big.view));

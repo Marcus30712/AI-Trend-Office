@@ -44,6 +44,12 @@ test('layoutCard: 짧은 글은 가장 큰 글자로', () => {
   assert.equal(r.bullets.length, 3);
 });
 
+test('layoutCard: 우리 소식 길이(제목 32자, 두세 문장)는 빈 곳이 크게 남지 않게 큰 글자로', () => {
+  const r = layoutCard({ title: '가'.repeat(32), lines: ['나'.repeat(45), '다'.repeat(45), '라'.repeat(45)], source: 'S' }, measure);
+  assert.equal(r.ok, true);
+  assert.ok(r.titleSize >= 72 && r.bodySize >= 44, `${r.titleSize}/${r.bodySize}`);
+});
+
 test('layoutCard: 긴 요약은 글자를 줄여 맞춘다', () => {
   const long = '가'.repeat(120);
   const r = layoutCard({ title: '제목', lines: [long, long, long], source: 'S' }, measure);

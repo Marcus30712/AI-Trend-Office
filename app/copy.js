@@ -90,7 +90,7 @@ const DETAIL_KO = {
 
 const ADVICE_KO = {
   title: '자문실',
-  lead: '토요일마다 AI 변화가 내 일에 주는 뜻을 자문해요.',
+  lead: '매주 토요일, 세 로봇이 자문해요.',
   meLead: '면접에서 나올 AI 질문을 준비해요. 주인 휴대폰에서만 열려요.',
   tabsLabel: '자문실 탭',
   tabs: { week: '이번 주 자문', me: '내 면접' },
@@ -193,7 +193,7 @@ const COPY_EN = {
   all: 'All',
   weekly: 'Weekly trends',
   briefing: (weekday) => `${weekday} briefing`,
-  counts: (items, ideas) => `${items} new · ${ideas} ideas`,
+  counts: (items, ideas) => `${items} new · ${ideas} ${Number(ideas) === 1 ? 'idea' : 'ideas'}`,
   stale: (date) => `No recent collection (last: ${date})`,
   empty: 'No reports yet. The robots start researching around 8:12 every morning, Seoul time.',
   emptyIndustry: 'No past reports cover this topic yet.',
@@ -263,7 +263,7 @@ const DETAIL_EN = {
 
 const ADVICE_EN = {
   title: 'Advisors',
-  lead: 'What each week’s AI news means for your work.',
+  lead: 'Three robots advise you every Saturday.',
   meLead: 'Prepare for AI questions in interviews. Opens only on the owner’s phone.',
   tabsLabel: 'Advisor tabs',
   tabs: { week: 'This week', me: 'My interviews' },
@@ -316,7 +316,7 @@ const SETTINGS_EN = {
   nextMorning: 'Next morning run starts',
   nextWeekly: 'Next weekly run starts',
   items: (n) => `${n} stories in the last 60 days`,
-  reports: (b, w) => `Reports: ${b} briefings · ${w} weekly`,
+  reports: (b, w) => `Reports: ${b} ${Number(b) === 1 ? 'briefing' : 'briefings'} · ${w} weekly`,
   count: (n) => `${n}`,
   tourLabel: 'See the guide again',
   tourHelp: 'Replay the four intro cards from the PM Robot.',
