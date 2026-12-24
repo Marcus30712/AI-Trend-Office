@@ -1,0 +1,57 @@
+{
+ "generatedAt": "2026-12-24T22:35:24.966Z",
+ "lastCollectedAt": "2026-12-25T07:34:54+09:00",
+ "itemFiles": [
+  "2026-12-25.json"
+ ],
+ "adviceFiles": [],
+ "interviewFiles": [],
+ "en": [
+  "items/2026-12-25.json",
+  "reports/2026-12-25-briefing.json"
+ ],
+ "reports": [
+  {
+   "id": "2026-12-25-briefing",
+   "type": "briefing",
+   "date": "2026-12-25",
+   "headline": "AI가 AI를 연구하는 속도, 이제 숫자로 보인다",
+   "itemCount": 15,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "research",
+    "policy",
+    "tools",
+    "business"
+   ],
+   "enHeadline": "How fast AI is researching AI, now in numbers"
+  }
+ ],
+ "bots": {
+  "models": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 3
+  },
+  "research": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 3
+  },
+  "tools": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 3
+  },
+  "business": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 5
+  },
+  "policy": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 4
+  },
+  "editor": {
+   "lastRun": "2026-12-25T07:34:54+09:00",
+   "newCount": 1
+  }
+ }
+}
