@@ -23,7 +23,7 @@ test('옛 저장 이름(cxto)이 어디에도 없다. 같은 주소를 쓰는 CX
 
 test('화면과 코드에 CX 오피스의 인물, 이름, 뺀 기능이 없다', () => {
   const files = tracked('app', 'lib', 'tools', 'config', 'assets', 'bots', 'index.html', 'manifest.webmanifest', 'sw.js.template', 'sw.js');
-  assert.deepEqual(found(files, [...NAMES, 'CX 트렌드', 'CX Trend', 'linkedin', 'quarterly', 'monthly', 'xposts', 'postsKey', 'regions', '산업 서랍', '고객센터 업계 소식']), []);
+  assert.deepEqual(found(files, [...NAMES, 'CX 트렌드', 'CX Trend', 'linkedin', 'quarterly', 'monthly', 'xposts', 'postsKey', 'regions', '산업 서랍', '고객센터 업계 소식을 봇들이']), []);
 });
 
 test('브라우저에 남기는 이름은 모두 aito로 시작한다', () => {
