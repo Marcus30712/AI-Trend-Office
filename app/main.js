@@ -1,6 +1,6 @@
 import {
   renderHome, renderNav, renderReport, renderReports, renderDrawers, renderDrawer, renderBot, renderIdeas,
-  renderAdvice, renderInterviews, renderSettings, renderTour, renderCardList, renderCardMaker,
+  renderAdvice, renderInterviews, renderSettings, renderTour, renderUpdate, renderCardList, renderCardMaker,
 } from './views.js';
 import { makeLoader, shouldRefresh } from './load.js';
 import { parseHash, isEditing } from './route.js';
@@ -16,9 +16,9 @@ import { newestReport } from '../lib/pm.js';
 import { latestBriefing, datesOf, reportRefs, adviceRefs } from '../lib/today.js';
 import { openSealedFiles } from '../lib/advice.js';
 import { seoulDate } from '../lib/dates.js';
-import { checkForUpdate, shortVersion, shouldAutoCheck } from '../lib/update.js';
+import { checkForUpdate, shortVersion, shouldAutoCheck, notesOf, changedSince } from '../lib/update.js';
 import { reportMarkdown } from './markdown.js';
-import { COPY, DETAIL, SETTINGS, setLang, getLang } from './copy.js';
+import { COPY, DETAIL, SETTINGS, UPDATE_UI, setLang, getLang } from './copy.js';
 import { pickLang, langParam } from '../lib/lang.js';
 import { localizeConfig } from '../lib/config-lang.js';
 import { dataBase } from './params.js';
@@ -27,7 +27,7 @@ import { dataBase } from './params.js';
 const DATA = dataBase(location.search);
 const SEEN_KEY = 'aito.lastSeen';
 
-const state = { koConfig: null, rawIndex: null, indexAt: 0, config: null, index: null, industry: 'all', tourStep: null, copyText: '' };
+const state = { about: null, koConfig: null, rawIndex: null, indexAt: 0, config: null, index: null, industry: 'all', tourStep: null, copyText: '' };
 
 async function getJson(url) {
   try {
@@ -149,7 +149,7 @@ async function settingsView() {
   return renderSettings({
     config: state.config, index: state.index, ...await recent(),
     prefs: { lang: getLang(), name: store.get('aito.name', ''), theme: store.get('aito.theme', 'system'), ownerKey: ownerKey(), role: store.get('aito.role', '') },
-    offline: await offlineState(), standalone: isStandalone(), now: new Date(), appVersion: await appVersion(),
+    offline: await offlineState(), standalone: isStandalone(), now: new Date(), ver: state.about?.ver, appVersion: await appVersion(),
   });
 }
 
@@ -191,6 +191,7 @@ async function route({ keepPlace = false, newBriefing = false } = {}) {
   keepChipInView(chipsLeft);
   if (document.getElementById('card-canvas')) setupCard();
   if (state.tourStep !== null) showTour(state.tourStep);
+  offerUpdate(); // 글을 고치던 화면에서 미뤄 둔 새 버전 창
   shown = tab === 'home' && !at.section ? 'home' : at.section;
   if (shown === 'home') window.scrollTo(0, homeY);
   else if (keepPlace) window.scrollTo(0, y);
@@ -278,12 +279,94 @@ async function onCheckUpdate(btn) {
   if (out) out.textContent = SETTINGS.update.checking;
   const result = await checkForUpdate(await swRegistration(), navigator.onLine !== false);
   if (out) out.textContent = SETTINGS.update[result];
-  if (result !== 'updating') btn.disabled = false;
+  btn.disabled = false;
+  if (result === 'updating') offerUpdate({ asked: true });
+}
+
+// ---- 새 버전 창 ----
+// 새 화면 파일을 다 받아 두면 저장 장치가 기다린다(sw.js의 canAsk). 바뀐 점을 보여 주고, 누르면 다시 시작한다.
+const fresh = { worker: null, about: null, later: null, asked: false };
+
+function askAbout(worker) {
+  return new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = (e) => resolve(e.data ?? {});
+    setTimeout(resolve, 3000, {}); // 답이 없어도 다시 시작할 수는 있게
+    worker.postMessage({ type: 'about' }, [port2]);
+  });
+}
+
+async function onNewVersion(worker) {
+  const about = await askAbout(worker);
+  if (worker.state !== 'installed') return; // 묻는 사이에 더 새것으로 바뀜
+  Object.assign(fresh, { worker, about });
+  if (document.getElementById('update-go')) closeUpdate();
+  offerUpdate();
+}
+
+// asked: 설정에서 "업데이트 확인"을 눌렀을 때. 글을 고치는 화면이어도, 나중에를 눌렀어도 보여 준다
+function offerUpdate({ asked = false } = {}) {
+  fresh.asked ||= asked;
+  if (!fresh.about || !state.config || state.tourStep !== null || document.getElementById('update')) return; // 첫 화면을 그릴 때 다시 부른다
+  if (!fresh.asked && (fresh.later === fresh.worker || isEditing(parseHash(location.hash)))) return;
+  fresh.asked = false;
+  openUpdate({ from: state.about?.ver, to: fresh.about.ver, notes: notesOf(fresh.about, getLang()) });
+}
+
+function openUpdate(content) {
+  document.getElementById('update')?.remove();
+  const holder = document.createElement('div');
+  holder.id = 'update';
+  holder.innerHTML = renderUpdate(content);
+  document.body.appendChild(holder);
+  holder.querySelector('.update').focus(); // 버튼이 아니라 창에: 읽던 중 눌린 글쇠로 다시 시작되지 않게
+}
+
+const openChanged = () => openUpdate({ to: state.about?.ver, notes: notesOf(state.about, getLang()), done: true });
+
+function closeUpdate() {
+  document.getElementById('update')?.remove();
+}
+
+function putOffUpdate() {
+  if (document.getElementById('update-go')) fresh.later = fresh.worker;
+  closeUpdate();
+  offerUpdate(); // 바뀐 점을 보는 사이에 더 새것이 왔을 때
+}
+
+function restart(btn) {
+  btn.disabled = true;
+  btn.textContent = UPDATE_UI.going;
+  store.set('aito.restarted', true);
+  fresh.worker.postMessage({ type: 'restart' }); // 새 저장 장치가 맡으면 registerOffline이 새로고침한다
+  setTimeout(() => location.reload(), 5000);
+}
+
+// 새 버전으로 열린 뒤 한 번: 다시 시작하기로 왔으면 짧은 알림, 창 없이 바뀌었으면 바뀐 점
+function greetVersion() {
+  const ver = state.about?.ver;
+  if (!ver) return;
+  const seen = store.get('aito.version', null);
+  const changed = changedSince({ ver, seen, used: store.get('aito.tourDone', false) });
+  const restarted = store.get('aito.restarted', false);
+  store.set('aito.version', ver);
+  store.set('aito.restarted', false);
+  if (!changed) return;
+  if (restarted) toast(UPDATE_UI.done(ver)); else openChanged();
+}
+
+function toast(text) {
+  const el = document.createElement('p');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  document.body.appendChild(el);
+  el.textContent = text;
+  setTimeout(() => el.remove(), 5000);
 }
 
 // 어젯밤 열어 둔 앱을 아침에 다시 띄워도 새 브리핑이 보이게: 목차를 다시 받아 바뀌었으면 화면을 새로 그린다.
-// now: 연결이 막 돌아왔거나 새 목차가 뒤늦게 도착했을 때는 쉬는 시간 없이 바로 묻는다
-async function refreshData({ now = false } = {}) {
+// now: 연결이 막 돌아왔거나 새 목차가 뒤늦게 도착했을 때는 쉬는 시간 없이 바로 묻는다. quiet: 바뀐 것이 없으면 화면을 건드리지 않는다
+async function refreshData({ now = false, quiet = false } = {}) {
   if (!state.koConfig) return;
   const before = latestBriefing(state.index);
   if (!now && !shouldRefresh(state.indexAt, Date.now(), before?.date === seoulDate(new Date()))) return;
@@ -298,10 +381,14 @@ async function refreshData({ now = false } = {}) {
   }
   const at = parseHash(location.hash);
   if (isEditing(at)) return; // 고치던 글이 지워지지 않게. 다음 화면부터 새 소식이 보인다
-  if (changed || !at.section) await route({ keepPlace: true, newBriefing: latestBriefing(state.index)?.id !== before?.id });
+  if (changed || !(at.section || quiet)) await route({ keepPlace: true, newBriefing: latestBriefing(state.index)?.id !== before?.id });
   if (changed) keepOfflineCopies();
 }
-window.addEventListener('online', () => refreshData({ now: true }));
+// 연결이 돌아왔다는 신호는 인터넷이 정말 되기 조금 전에 오기도 한다. 그때 받은 것은 저장본이므로 잠시 뒤 다시 묻는다
+window.addEventListener('online', () => {
+  refreshData({ now: true });
+  for (const ms of [2000, 8000]) setTimeout(refreshData, ms, { now: true, quiet: true });
+});
 
 // 앱을 다시 띄울 때 조용히 새 소식과 새 화면 파일(30분에 한 번)을 확인한다
 let lastAutoCheck = Date.now();
@@ -339,6 +426,7 @@ function closeTour() {
   state.tourStep = null;
   store.set('aito.tourDone', true);
   document.getElementById('tour')?.remove();
+  offerUpdate();
 }
 
 function showCopyFallback() {
@@ -374,6 +462,10 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#tour-replay')) { state.tourStep = 0; showTour(0); return; }
   const upd = e.target.closest('#check-update');
   if (upd) { onCheckUpdate(upd); return; }
+  if (e.target.closest('#whats-new')) { openChanged(); return; }
+  const go = e.target.closest('#update-go');
+  if (go) { restart(go); return; }
+  if (e.target.closest('#update-later, #update-ok')) { putOffUpdate(); return; }
   if (e.target.closest('#owner-key-save')) {
     const v = document.getElementById('owner-key')?.value.trim();
     if (v) { store.set('aito.ownerKey', v); route(); }
@@ -414,7 +506,9 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.getElementById('tour')) closeTour();
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('update')) putOffUpdate();
+  else if (document.getElementById('tour')) closeTour();
 });
 
 // 화면 언어를 바꾼다: 글자·이름·제목을 바꾼다 (소식과 보고서는 다시 그릴 때 그 언어로 겹친다)
@@ -437,7 +531,7 @@ function pickLanguage(lang) {
 async function start() {
   applyTheme();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // 자리는 route가 정한다
-  state.koConfig = await (await fetch('config/office.json')).json();
+  [state.koConfig, state.about] = await Promise.all([fetch('config/office.json').then((r) => r.json()), getJson('config/version.json')]);
   state.rawIndex = await load.index();
   state.indexAt = Date.now();
   // ?lang=en 링크로 들어오면 그 선택을 저장해 다른 화면으로 가도 유지한다
@@ -452,6 +546,7 @@ async function start() {
   applyLang(pickLang({ param, saved: store.get('aito.lang', null), navLang: navigator.language }));
   if (!store.get('aito.tourDone', false)) state.tourStep = 0;
   window.addEventListener('hashchange', () => route());
+  greetVersion();
   await route();
   keepOfflineCopies();
 }
@@ -470,18 +565,27 @@ async function keepOfflineCopies() {
 
 function registerOffline() {
   if (!('serviceWorker' in navigator)) return;
-  // 새 화면 파일이 설치되면 한 번만 새로고침해서 옛 화면에 갇히지 않게 한다
+  // 새 저장 장치가 화면을 맡으면(다시 시작하기를 눌렀을 때) 한 번만 새로고침한다
   let reloaded = false;
-  const hadController = !!navigator.serviceWorker.controller;
+  let first = !navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     // 첫 방문에는 저장 장치가 페이지를 맡기 전에 데이터를 받아 와서 저장본이 비어 있다
-    if (!hadController) { keepOfflineCopies(); return; }
+    if (first) { first = false; keepOfflineCopies(); return; }
     if (reloaded) return;
     reloaded = true;
     location.reload();
   });
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'late-index') refreshData({ now: true }); });
-  navigator.serviceWorker.register('sw.js').catch(() => { /* 오프라인 없이도 동작 */ });
+  navigator.serviceWorker.register('sw.js').then((reg) => { if (reg) watchVersions(reg); }).catch(() => { /* 오프라인 없이도 동작 */ });
+}
+
+// 새 화면 파일을 다 받아 두었는지 지켜본다
+function watchVersions(reg) {
+  const ready = (worker) => { if (worker?.state === 'installed' && navigator.serviceWorker.controller) onNewVersion(worker); };
+  const follow = (worker) => worker?.addEventListener('statechange', () => ready(worker));
+  ready(reg.waiting);
+  follow(reg.installing);
+  reg.addEventListener('updatefound', () => follow(reg.installing));
 }
 
 registerOffline();

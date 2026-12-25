@@ -13,6 +13,8 @@ DATA = sys.argv[1] if REAL else 'tests/fixtures/data'
 SAT = '2026-12-05T09:30:00+09:00'   # 예시 데이터의 마지막 날: 브리핑과 주간 보고가 함께 있는 토요일
 WED = '2026-12-02T09:00:00+09:00'
 KST_TOPICS = ['models', 'research', 'tools', 'business', 'policy']
+with open(os.path.join(ROOT, 'config/version.json'), encoding='utf-8') as f:
+    VER = json.load(f)['ver']
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -81,8 +83,8 @@ def write(path, value):
 def phone(browser, now=None, tour=False, **opts):
     """새 휴대폰 하나 (저장 공간이 비어 있다)"""
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, **{'locale': 'ko-KR', **opts})
-    if not tour:
-        ctx.add_init_script("try { localStorage.setItem('aito.tourDone', 'true'); } catch (e) {}")
+    if not tour:   # 이미 쓰던 휴대폰: 사용법과 이번 판의 바뀐 점을 본 뒤
+        ctx.add_init_script(f"try {{ localStorage.setItem('aito.tourDone', 'true'); localStorage.getItem('aito.version') || localStorage.setItem('aito.version', '\"{VER}\"'); }} catch (e) {{}}")
     page = ctx.new_page()
     if now and not REAL:
         page.clock.set_fixed_time(now)
@@ -376,7 +378,7 @@ def offline_checks(browser):
         check('볼 수 있어요' in page.inner_text('.offline'), 'offline: 설정의 오프라인 상태가 준비됨이 아님')
         page.click('#check-update')
         page.wait_for_function("document.getElementById('update-status').textContent.includes('다시 눌러')")
-        check(re.fullmatch(r'[0-9a-f]{8}', page.inner_text('#app-version') or ''), f'update: 화면 버전이 이상함 ({page.inner_text("#app-version")})')
+        check(page.inner_text('#app-version') == VER and re.fullmatch(r'[0-9a-f]{8}', page.inner_text('#app-build') or ''), f'update: 화면 버전이 이상함 ({page.inner_text("#app-version")} {page.inner_text("#app-build")})')
         page.context.set_offline(False)
         page.click('#check-update')
         page.wait_for_function("document.getElementById('update-status').textContent.includes('최신')", timeout=10000)
@@ -450,6 +452,22 @@ def weak_checks(browser):
         page.context.set_offline(False)
     night_comes()
 
+    # 연결이 돌아왔다는 신호는 인터넷이 정말 되기 조금 전에 오기도 한다. 그래도 새 브리핑을 놓치지 않는다
+    with phone(browser, WED) as page:
+        night_phone(page)
+        morning_comes()
+        page.clock.set_fixed_time(SAT)
+        Quiet.sick = 'index.json'
+        page.evaluate("dispatchEvent(new Event('online'))")
+        page.wait_for_timeout(600)
+        Quiet.sick = None
+        try:
+            page.wait_for_function(morning, timeout=4000)
+        except Exception:
+            check(False, 'weak: 연결 신호가 먼저 왔을 때 어제 브리핑에 머묾')
+    Quiet.sick = None
+    night_comes()
+
     # 3. 연결이 아주 느린 아침에 새로 열기: 저장본이 금방 보이고, 새 목차가 오면 저절로 바뀐다
     with phone(browser, WED) as page:
         night_phone(page)
@@ -501,6 +519,132 @@ def weak_checks(browser):
     shutil.rmtree(dst)
 
 
+def update_checks(browser):
+    """새 버전 창: 진짜로 새 판을 올려 보고, 창이 뜨고 다시 시작하면 바뀌는지 본다"""
+    site = tempfile.mkdtemp()
+    names = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '--', 'app', 'lib', 'assets', 'config', 'data', 'index.html', 'manifest.webmanifest', 'sw.js'],
+                           cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    for n in names:
+        os.makedirs(os.path.dirname(os.path.join(site, n)), exist_ok=True)
+        shutil.copy(os.path.join(ROOT, n), os.path.join(site, n))
+    web = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=site))
+    threading.Thread(target=web.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{web.server_address[1]}/index.html'
+    sw = open(os.path.join(site, 'sw.js'), encoding='utf-8').read()
+
+    def release(ver, build, note):
+        write(os.path.join(site, 'config/version.json'), {'ver': ver, 'note': note, 'note_en': ['Something new']})
+        path = os.path.join(site, 'sw.js')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(re.sub(r"const CACHE = 'aito-[0-9a-f]{8}'", f"const CACHE = 'aito-{build}'", sw))
+        at = time.time() + 60 * int(ver.split('.')[1]) + 60   # 확인용 서버는 초 단위로만 새것을 알아본다: 판마다 시각을 벌려 둔다
+        os.utime(path, (at, at))
+
+    def look_for_update(page):
+        page.evaluate('navigator.serviceWorker.getRegistration().then((r) => r.update()).then(() => true)')
+
+    def version(page):
+        return page.evaluate("fetch('config/version.json').then((r) => r.json()).then((j) => j.ver)")
+
+    with phone(browser) as page:
+        page.goto(f'{base}#/settings')
+        page.wait_for_function('navigator.serviceWorker.controller !== null')
+        page.fill('#call-name', '민수')
+        page.click('#whats-new')
+        check(f'{VER}에서 바뀐 점' in page.inner_text('#update') and page.locator('#update li').count() >= 1, 'update: 설정에서 바뀐 점이 안 보임')
+        page.wait_for_function("document.querySelector('#update img').complete")
+        page.screenshot(path=os.path.join(OUT, 'update-whats-new.png'))
+        page.click('#update-ok')
+        page.goto(f'{base}#/')
+        page.wait_for_selector('.today')
+
+        release('v98.0', 'aaaaaaa1', ['첫째 바뀐 점이에요', '둘째는 <b>글자 그대로</b> 보여요'])
+        look_for_update(page)
+        page.wait_for_selector('#update-go', timeout=10000)
+        said = page.inner_text('#update')
+        check(all(x in said for x in ['새 버전이 나왔어요', f'{VER} → v98.0', '첫째 바뀐 점이에요', '<b>글자 그대로</b>', '다시 시작하기', '나중에', '주인 열쇠']), f'update: 창에 빠진 글이 있음 ({said})')
+        page.wait_for_function("document.querySelector('#update img').complete")
+        page.screenshot(path=os.path.join(OUT, 'update.png'))
+        check(version(page) == VER, 'update: 누르기도 전에 새 화면으로 바뀜')
+
+        page.click('#update-later')
+        page.click('#nav a[href="#/reports"]')
+        page.wait_for_selector('.feed')
+        page.wait_for_timeout(200)
+        check(page.locator('#update').count() == 0, 'update: 나중에를 눌렀는데 또 뜸')
+        page.goto(f'{base}#/settings')
+        page.wait_for_selector('#check-update')
+        page.click('#check-update')
+        page.wait_for_selector('#update-go')
+        t = time.time()
+        with page.expect_navigation():
+            page.click('#update-go')
+        page.wait_for_selector('.toast')
+        check(time.time() - t < 4, f'update: 다시 시작하는 데 {time.time() - t:.1f}초 (첫 방문한 그 자리에서도 바로 바뀌어야 한다)')
+        check('v98.0로 바뀌었어요' in page.inner_text('.toast'), f'update: 바뀌었다는 알림이 없음 ({page.inner_text(".toast")})')
+        page.screenshot(path=os.path.join(OUT, 'update-done.png'))
+        check(page.locator('#update').count() == 0 and page.inner_text('#app-version') == 'v98.0' and page.input_value('#call-name') == '민수', 'update: 다시 시작한 뒤 판 번호나 설정이 이상함')
+        left = page.evaluate("caches.keys().then((k) => k.filter((x) => x.startsWith('aito-') && x !== 'aito-data'))")
+        check(left == ['aito-aaaaaaa1'], f'update: 옛 화면 저장본이 남음 {left}')
+
+        # 설정을 고치는 중에는 기다렸다가, 다른 화면으로 가면 뜬다
+        release('v98.1', 'aaaaaaa2', ['셋째 바뀐 점'])
+        look_for_update(page)
+        page.wait_for_function("navigator.serviceWorker.getRegistration().then((r) => r.waiting !== null)")
+        page.wait_for_timeout(400)
+        check(page.locator('#update').count() == 0, 'update: 설정을 고치는 중에 창이 끼어듦')
+        page.click('#nav a[href="#/"]')
+        page.wait_for_selector('#update-go')
+        # 창이 떠 있는 사이 더 새것이 나오면 그 내용으로 바뀐다
+        release('v98.2', 'aaaaaaa3', ['넷째 바뀐 점'])
+        look_for_update(page)
+        page.wait_for_function("document.getElementById('update')?.innerText.includes('넷째 바뀐 점')", timeout=10000)
+        page.keyboard.press('Escape')
+        check(page.locator('#update').count() == 0, 'update: Esc로 닫히지 않음')
+        # 나중에를 눌렀어도 앱을 다시 열면 다시 알려 준다
+        page.reload()
+        page.wait_for_selector('#update-go', timeout=10000)
+
+        # 창 없이 새 버전으로 열렸으면(앱을 완전히 닫았다 연 경우) 바뀐 점을 한 번만
+        page.evaluate("localStorage.setItem('aito.version', '\"v0.9\"')")
+        page.click('#update-later')
+        page.reload()
+        page.wait_for_selector('#update-ok')
+        check('v98.0에서 바뀐 점' in page.inner_text('#update'), 'update: 창 없이 바뀌었을 때 바뀐 점을 안 알려 줌')
+
+    # 처음 온 사람에게는 사용법만 보인다
+    with phone(browser, tour=True) as page:
+        page.goto(f'{base}#/')
+        page.wait_for_selector('.tour')
+        check(page.locator('#tour').count() == 1 and page.locator('#update').count() == 0, 'update: 처음 온 사람에게 바뀐 점을 알림')
+    with phone(browser, locale='en-US') as page:
+        page.goto(f'{base}#/')
+        page.wait_for_function('navigator.serviceWorker.controller !== null')
+        page.wait_for_selector('#update-ok')
+        check('What’s new in v98.2' in page.inner_text('#update'), 'update: 영어 화면의 바뀐 점 제목이 이상함')
+        # 바뀐 점을 읽는 사이에 더 새것이 나오면, 확인을 누른 다음에 이어서 뜬다
+        release('v98.3', 'aaaaaaa4', ['다섯째'])
+        look_for_update(page)
+        page.wait_for_function("navigator.serviceWorker.getRegistration().then((r) => r.waiting !== null)")
+        page.wait_for_timeout(400)
+        check(page.locator('#update-go').count() == 0, 'update: 읽던 바뀐 점 창이 갑자기 바뀜')
+        page.click('#update-ok')
+        page.wait_for_selector('#update-go', timeout=10000)
+        check('Something new' in page.inner_text('#update') and not re.search('[가-힣]', page.inner_text('#update')), 'update: 영어 화면의 창에 한국어가 섞임')
+        page.wait_for_function("document.querySelector('#update img').complete")
+        page.screenshot(path=os.path.join(OUT, 'en-update.png'))
+        # 화면이 뜨기도 전에 새 버전이 기다리고 있어도, 창은 고른 언어와 지금 번호로 뜬다
+        page.click('#update-later')
+        Quiet.slow = ('index.json', 1)
+        page.reload()
+        page.wait_for_selector('#update-go', timeout=10000)
+        Quiet.slow = None
+        said = page.inner_text('#update')
+        check('v98.2 → v98.3' in said and not re.search('[가-힣]', said), f'update: 화면이 뜨기 전에 창이 먼저 떠서 언어나 번호가 틀림 ({said[:60]})')
+    web.shutdown()
+    shutil.rmtree(site)
+
+
 HANGUL_LEFT = """() => {
   const c = document.body.cloneNode(true);
   c.querySelectorAll('[lang="ko"], .is-pending, .plot, #tour, script, style').forEach((n) => n.remove());
@@ -546,6 +690,7 @@ with sync_playwright() as p:
         settings_checks(browser)
         owner_checks(browser)
         offline_checks(browser)
+        update_checks(browser)
         weak_checks(browser)
     english_checks(browser)
     browser.close()

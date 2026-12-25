@@ -14,7 +14,27 @@ self.addEventListener('install', (event) => {
   // cache: 'reload' — 브라우저의 짧은 저장본(최대 10분)을 건너뛰고 새 파일만 받는다 (옛 파일과 섞이지 않게)
   event.waitUntil(caches.open(CACHE)
     .then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
+    .then(canAsk)
+    .then((ask) => (ask ? null : self.skipWaiting())));
+});
+
+// 지금 쓰는 화면에 업데이트 창이 있으면(v1.1부터) 사용자가 "다시 시작하기"를 누를 때까지 기다린다.
+// 창이 없던 옛 화면이나 첫 방문이면 바로 맡는다.
+async function canAsk() {
+  for (const k of await caches.keys()) {
+    if (k.startsWith('aito-') && k !== CACHE && k !== DATA_CACHE && await (await caches.open(k)).match('config/version.json')) return true;
+  }
+  return false;
+}
+
+// 내가 들고 온 새 화면의 판 번호와 바뀐 점
+async function about() {
+  try { return { id: CACHE, ...await (await (await caches.open(CACHE)).match('config/version.json')).json() }; } catch { return { id: CACHE }; }
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'restart') self.skipWaiting();
+  if (event.data?.type === 'about') event.waitUntil(about().then((a) => event.ports[0]?.postMessage(a)));
 });
 
 self.addEventListener('activate', (event) => {
@@ -85,8 +105,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 글꼴 CDN 등은 건드리지 않음
-  // 데이터(JSON)는 항상 인터넷 먼저: 새 보고서가 저장본에 가려지지 않게. 설정 파일은 화면 파일이라 아래에서 저장본을 쓴다.
-  if (url.pathname.endsWith('.json') && !url.pathname.endsWith('/config/office.json')) { event.respondWith(networkFirst(event)); return; }
+  // 데이터(JSON)는 항상 인터넷 먼저: 새 보고서가 저장본에 가려지지 않게. 설정 파일(config/)은 화면 파일이라 아래에서 저장본을 쓴다.
+  if (url.pathname.endsWith('.json') && !url.pathname.includes('/config/')) { event.respondWith(networkFirst(event)); return; }
   if (req.mode === 'navigate' && isAppPage(url)) { event.respondWith(cacheFirst(new Request('./index.html'))); return; }
   event.respondWith(cacheFirst(req));
 });
