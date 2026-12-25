@@ -91,7 +91,7 @@
 4. `git add data && git commit -m "data: <collect|briefing|weekly|advice|translate> TODAY"`
 5. `git push origin main`. 거절되면 `git pull --rebase origin main` 뒤 1번부터 한 번 더. `data/index.json`이 부딪히면 원격 것을 받고 `node tools/build-index.mjs`로 다시 만든다.
 
-묻지 않고 올려도 되는 것은 `CLAUDE.md`의 "승인"에 사장님 허락이 적혀 있는 만큼뿐이다. 거기에 로봇의 허락이 없으면 5번을 하지 않고, 마지막 답변에 무엇이 기다리는지 적는다.
+묻지 않고 올려도 되는 것은 `CLAUDE.md`의 "승인"에 사장님 허락이 적혀 있는 만큼뿐이다. 거기에 로봇의 허락이 없거나 적힌 날짜가 지났으면 5번을 하지 않고, 마지막 답변에 무엇이 기다리는지 적는다.
 
 ## 실패했을 때
 - 검사 오류를 세 번 고쳐도 안 되면 문제가 되는 소식(또는 보고서)을 빼고 나머지만 올린다. 커밋 메시지 둘째 줄에 뺀 이유를 적는다.
