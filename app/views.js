@@ -480,7 +480,7 @@ export function renderTour(step, callName = DEFAULT_CALL) {
 
 // 새 버전 창. done: 이미 바뀐 뒤에 무엇이 바뀌었는지만 보여 줄 때
 export function renderUpdate({ from = '', to = '', notes = [], done = false }) {
-  const versions = from && from !== to ? `${from} → ${to}` : to;
+  const versions = from && to && from !== to ? `${from} → ${to}` : to;
   return `<div class="tour-backdrop"><section class="tour update" role="dialog" aria-modal="true" aria-labelledby="update-title" tabindex="-1">`
     + pmImg('ideas', '', 'tour-art')
     + `<h2 id="update-title">${escapeHtml(done ? UPDATE_UI.changed(to) : UPDATE_UI.title)}</h2>`

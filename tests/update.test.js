@@ -90,6 +90,7 @@ test('업데이트 창: 판 번호, 바뀐 점, 설정이 남는다는 안내, �
   assert.doesNotMatch(html, /update-ok/);
   const same = renderUpdate({ from: 'v1.1', to: 'v1.1', notes: [] });
   assert.doesNotMatch(same, /→|<ul/, '번호가 같거나 바뀐 점이 비었어도 이상하게 보이지 않는다');
+  assert.doesNotMatch(renderUpdate({ from: 'v1.1' }), /→|undefined/, '새 화면이 제때 번호를 알려 주지 못해도 이상하게 보이지 않는다');
 });
 
 test('바뀐 점 창: 이미 바뀐 뒤에는 확인 버튼만', () => {
