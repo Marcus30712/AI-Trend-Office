@@ -1,5 +1,5 @@
 {
- "_source": "7c5ce0a0d5c7",
+ "_source": "e24dcbb23660",
  "items": [
   {
    "id": "2026-12-25-models-01",
@@ -19,8 +19,8 @@
   },
   {
    "id": "2026-12-25-research-01",
-   "title": "AI alone finishes 46% of 2-4 hour research tasks",
-   "summary": "OpenAI estimated how often AI finishes research tasks that take people 2-4 hours, with no help. The share rose from 23% in March to 46% in October this year. Results vary a lot by task: 79% for watching over training runs, but only 29% for building practice environments."
+   "title": "Each OpenAI researcher runs 2.8 times last year’s experiments",
+   "summary": "On the 23rd, OpenAI added new numbers to its November report on how much AI speeds up its research. In the 4 weeks to November 22, each active researcher ran 2.83 times as many experiments as last year’s baseline, up from 1.68 times in mid-October. OpenAI did not say what caused the rise."
   },
   {
    "id": "2026-12-25-research-02",
@@ -52,7 +52,7 @@
   {
    "id": "2026-12-25-business-01",
    "title": "Nvidia invested at least $70 billion this year",
-   "summary": "Nvidia joined 148 funding deals this year and put in at least $70 billion, according to a report citing a CNBC count. It invested in big customers such as OpenAI and xAI. Critics say it is funding the companies that buy its own chips, and its credit rating was cut one step on the 22nd."
+   "summary": "Nvidia joined 148 funding deals this year and put in at least $70 billion, according to a report citing a CNBC count. It invested in big customers such as OpenAI and xAI. Critics say it is funding the companies that buy its own chips, and its credit rating was cut to AA- on the 22nd."
   },
   {
    "id": "2026-12-25-business-02",

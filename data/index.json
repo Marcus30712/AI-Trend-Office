@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T22:35:24.966Z",
+ "generatedAt": "2026-12-25T00:12:14.818Z",
  "lastCollectedAt": "2026-12-25T07:34:54+09:00",
  "itemFiles": [
   "2026-12-25.json"
@@ -15,7 +15,7 @@
    "id": "2026-12-25-briefing",
    "type": "briefing",
    "date": "2026-12-25",
-   "headline": "AI가 AI를 연구하는 속도, 이제 숫자로 보인다",
+   "headline": "오픈AI의 AI 연구 실험, 한 명당 작년의 2.8배",
    "itemCount": 15,
    "ideaCount": 2,
    "industries": [
@@ -25,7 +25,7 @@
     "tools",
     "business"
    ],
-   "enHeadline": "How fast AI is researching AI, now in numbers"
+   "enHeadline": "At OpenAI, each researcher runs 2.8 times last year’s experiments"
   }
  ],
  "bots": {
