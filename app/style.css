@@ -158,6 +158,16 @@ a.btn { display: inline-block; text-decoration: none; }
 .tour p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; word-break: keep-all; }
 .tour .tour-step { margin: 0; font-size: 13px; color: var(--muted); }
 .tour-art { width: 110px; height: 140px; object-fit: contain; }
+/* 새 버전 창 */
+.update { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; outline: none; }
+.update .tour-art { width: 92px; height: 116px; }
+.update-notes { margin: 12px 0; padding: 12px 14px 12px 30px; text-align: left; font-size: 15px; line-height: 1.6; word-break: keep-all; background: var(--bg); border-radius: 12px; }
+.update-notes li + li { margin-top: 6px; }
+.tour .update-keep { padding: 10px 12px; font-size: 14px; line-height: 1.55; text-wrap: balance; color: var(--tag-ink); background: var(--live-soft); border-radius: 12px; }
+.update #update-later { width: 100%; margin-top: 8px; padding: 12px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#app-build { margin-left: 4px; font-size: 13px; color: var(--muted); }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 11; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 11px 16px; font-size: 14px; line-height: 1.5; text-align: center; word-break: keep-all; background: var(--ink); color: var(--bg); border-radius: 12px; }
 .tour-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
 
 /* 흐름 이름표 칩 */

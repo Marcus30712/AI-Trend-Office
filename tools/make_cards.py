@@ -110,7 +110,7 @@ def advice_data(lang):
 def screens(browser, lang):
     """카드에 넣을 실제 화면들"""
     ctx = browser.new_context(viewport={'width': 390, 'height': 800}, device_scale_factor=2, locale='ko-KR' if lang == 'ko' else 'en-US')
-    ctx.add_init_script("try { localStorage.setItem('aito.tourDone', 'true'); localStorage.setItem('aito.ownerKey', '\"card\"'); } catch (e) {}")
+    ctx.add_init_script("try { localStorage.setItem('aito.tourDone', 'true'); localStorage.setItem('aito.version', '\"v999.0\"'); localStorage.setItem('aito.ownerKey', '\"card\"'); } catch (e) {}")
     page = ctx.new_page()
     shot = {}
 
@@ -151,7 +151,7 @@ def screens(browser, lang):
     snap('advice')
     page.evaluate("localStorage.removeItem('aito.ownerKey')")
     ctx2 = browser.new_context(viewport={'width': 390, 'height': 800}, device_scale_factor=2, locale='ko-KR' if lang == 'ko' else 'en-US')
-    ctx2.add_init_script("try { localStorage.setItem('aito.tourDone', 'true'); } catch (e) {}")
+    ctx2.add_init_script("try { localStorage.setItem('aito.tourDone', 'true'); localStorage.setItem('aito.version', '\"v999.0\"'); } catch (e) {}")
     page = ctx2.new_page()
     go('#/advice/me', data)
     snap('locked')

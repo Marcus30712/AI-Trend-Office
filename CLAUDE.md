@@ -11,6 +11,7 @@ AI 소식을 로봇들이 매일 모아 보고하는 웹 오피스. 빌드 없�
 
 ## 꼭 지킬 것
 - 화면 파일(`app/`, `lib/`, `assets/`, `config/`, `index.html`, `manifest.webmanifest`)을 바꾸면 `git add` 뒤 `python3 tools/sw_list.py`로 `sw.js`를 다시 만든다. 고칠 곳은 `sw.js.template`이지 `sw.js`가 아니다.
+- 화면 파일을 바꿔 올릴 때마다 `config/version.json`의 판 번호를 올리고 바뀐 점(1~3줄, 쉬운 말, 한국어와 영어 같은 수)을 고친다. 휴대폰의 새 버전 창에 그대로 나온다. 번호를 안 올리면 `npm test`가 막는다.
 - 브라우저 저장 이름은 모두 `aito`로 시작한다. 같은 주소(`marcus30712.github.io`)를 쓰는 CX 트렌드 오피스와 저장 공간을 함께 쓰므로, 다른 앞글자를 쓰면 서로 망가진다.
 - 코드의 `industries`는 "분야"를 뜻한다. CX 트렌드 오피스와 코드를 비슷하게 두려고 이름을 바꾸지 않았다.
 - 로봇·분야 id는 지우거나 바꾸지 않는다. 쌓인 소식이 그 id를 쓴다. 늘릴 때는 `config/office.json`, `bots/morning.md`, `bots/sources.md`, `bots/translate.md`에 함께 더한다.

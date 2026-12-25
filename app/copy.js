@@ -152,13 +152,14 @@ const SETTINGS_KO = {
   tourButton: '보기',
   offlineLabel: '오프라인',
   updateLabel: '업데이트',
-  updateHelp: '보고서와 소식은 열 때마다 새로 받아요. 새 기능이나 화면이 바뀌었을 때 여기서 확인하세요.',
+  updateHelp: '보고서와 소식은 열 때마다 새로 받아요. 새 버전이 나오면 창이 떠서 알려 드려요. 여기서 바로 확인할 수도 있어요.',
   appVersion: '화면 버전',
   updateButton: '업데이트 확인',
+  whatsNew: '바뀐 점 보기',
   update: {
     checking: '확인하는 중…',
     latest: '지금이 최신이에요.',
-    updating: '새 버전을 받는 중이에요. 다 받으면 화면이 한 번 새로고침돼요.',
+    updating: '새 버전이 있어요. 다 받으면 창이 떠요.',
     offline: '인터넷에 연결되면 다시 눌러 주세요.',
     none: '이 브라우저에서는 확인할 수 없어요. 앱을 완전히 닫았다가 다시 열어 주세요.',
   },
@@ -187,6 +188,18 @@ const TOUR_KO = [
   { pose: 'weekly', title: '이렇게 써 보세요', body: '한 줄을 누르면 쉬운 설명과 출처가 나와요. 분야 서랍에서 모아 보고, 아이디어에서 만들어 볼 것을 골라 보세요. 사장님, 그럼 시작해 볼까요?' },
 ];
 const TOUR_UI_KO = { next: '다음', start: '시작하기', close: '닫기', step: (i, n) => `${i} / ${n}` };
+
+// 새 버전 창 (바뀐 점 글은 config/version.json)
+const UPDATE_UI_KO = {
+  title: '새 버전이 나왔어요',
+  changed: (v) => `${v}에서 바뀐 점`,
+  keep: '부를 이름, 주인 열쇠, 언어 같은 설정은 그대로 남아요.',
+  go: '다시 시작하기',
+  going: '다시 시작하는 중…',
+  later: '나중에',
+  ok: '확인',
+  done: (v) => `${v}로 바뀌었어요. 설정은 그대로예요.`,
+};
 
 // ---- English ----
 const COPY_EN = {
@@ -327,13 +340,14 @@ const SETTINGS_EN = {
   tourButton: 'View',
   offlineLabel: 'Offline',
   updateLabel: 'Updates',
-  updateHelp: 'Reports and news refresh each time you open the app. Check here when new features or screens arrive.',
+  updateHelp: 'Reports and news refresh each time you open the app. A window appears when a new version is out. You can also check here.',
   appVersion: 'App version',
   updateButton: 'Check for updates',
+  whatsNew: 'What’s new',
   update: {
     checking: 'Checking…',
     latest: "You're up to date.",
-    updating: 'Downloading the new version. The screen will refresh once it’s done.',
+    updating: 'There’s a new version. A window will appear once it’s downloaded.',
     offline: 'Tap again once you’re online.',
     none: "This browser can't check. Close the app completely and open it again.",
   },
@@ -362,11 +376,21 @@ const TOUR_EN = [
   { pose: 'weekly', title: 'How to use it', body: 'Tap a line for a plain explanation and its source. Browse by topic, and check Ideas for things to build. Shall we get started, Boss?' },
 ];
 const TOUR_UI_EN = { next: 'Next', start: 'Get started', close: 'Close', step: (i, n) => `${i} / ${n}` };
+const UPDATE_UI_EN = {
+  title: 'A new version is ready',
+  changed: (v) => `What’s new in ${v}`,
+  keep: 'Your name, owner key, language and other settings stay as they are.',
+  go: 'Restart',
+  going: 'Restarting…',
+  later: 'Later',
+  ok: 'OK',
+  done: (v) => `You’re now on ${v}. Your settings are unchanged.`,
+};
 
 // ---- 지금 고른 언어 (main.js가 setLang으로 정한다). 아래 export는 바뀌면 가져간 쪽에서도 바로 바뀐다. ----
 const BY_LANG = {
-  ko: { COPY: COPY_KO, DETAIL: DETAIL_KO, ADVICE: ADVICE_KO, SETTINGS: SETTINGS_KO, TOUR: TOUR_KO, TOUR_UI: TOUR_UI_KO },
-  en: { COPY: COPY_EN, DETAIL: DETAIL_EN, ADVICE: ADVICE_EN, SETTINGS: SETTINGS_EN, TOUR: TOUR_EN, TOUR_UI: TOUR_UI_EN },
+  ko: { COPY: COPY_KO, DETAIL: DETAIL_KO, ADVICE: ADVICE_KO, SETTINGS: SETTINGS_KO, TOUR: TOUR_KO, TOUR_UI: TOUR_UI_KO, UPDATE_UI: UPDATE_UI_KO },
+  en: { COPY: COPY_EN, DETAIL: DETAIL_EN, ADVICE: ADVICE_EN, SETTINGS: SETTINGS_EN, TOUR: TOUR_EN, TOUR_UI: TOUR_UI_EN, UPDATE_UI: UPDATE_UI_EN },
 };
 let lang = 'ko';
 export let COPY = COPY_KO;
@@ -375,6 +399,7 @@ export let ADVICE = ADVICE_KO;
 export let SETTINGS = SETTINGS_KO;
 export let TOUR = TOUR_KO;
 export let TOUR_UI = TOUR_UI_KO;
+export let UPDATE_UI = UPDATE_UI_KO;
 
 export function getLang() {
   return lang;
@@ -382,5 +407,5 @@ export function getLang() {
 
 export function setLang(next) {
   lang = next === 'en' ? 'en' : 'ko';
-  ({ COPY, DETAIL, ADVICE, SETTINGS, TOUR, TOUR_UI } = BY_LANG[lang]);
+  ({ COPY, DETAIL, ADVICE, SETTINGS, TOUR, TOUR_UI, UPDATE_UI } = BY_LANG[lang]);
 }
