@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T23:22:40.230Z",
+ "generatedAt": "2026-12-25T23:23:03.528Z",
  "lastCollectedAt": "2026-12-26T08:22:39+09:00",
  "itemFiles": [
   "2026-12-26.json",
@@ -12,6 +12,21 @@
   "reports/2026-12-25-briefing.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-26-briefing",
+   "type": "briefing",
+   "date": "2026-12-26",
+   "headline": "관세청 해킹, 86만 명 정보 유출 추정",
+   "itemCount": 14,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "tools",
+    "policy",
+    "research",
+    "business"
+   ]
+  },
   {
    "id": "2026-12-25-briefing",
    "type": "briefing",
@@ -51,7 +66,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-25T07:34:54+09:00",
+   "lastRun": "2026-12-26T08:23:03+09:00",
    "newCount": 1
   }
  }
