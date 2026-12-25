@@ -364,16 +364,17 @@ function toast(text) {
   setTimeout(() => el.remove(), 5000);
 }
 
-// 어젯밤 열어 둔 앱을 아침에 다시 띄워도 새 브리핑이 보이게: 목차를 다시 받아 바뀌었으면 화면을 새로 그린다.
-// now: 연결이 막 돌아왔거나 새 목차가 뒤늦게 도착했을 때는 쉬는 시간 없이 바로 묻는다. quiet: 바뀐 것이 없으면 화면을 건드리지 않는다
-async function refreshData({ now = false, quiet = false } = {}) {
+// ---- 어젯밤 열어 둔 앱을 아침에 다시 띄워도 새 브리핑이 보이게 ----
+const haveToday = () => latestBriefing(state.index)?.date === seoulDate(new Date());
+
+// 목차를 다시 받아, 더 새것이면 화면을 새로 그린다. quiet: 새것이 아니면 화면을 건드리지 않는다
+async function refreshData({ quiet = false } = {}) {
   if (!state.koConfig) return;
   const before = latestBriefing(state.index);
-  if (!now && !shouldRefresh(state.indexAt, Date.now(), before?.date === seoulDate(new Date()))) return;
   state.indexAt = Date.now();
   const raw = await load.index();
   if (!raw) return;
-  const changed = raw.generatedAt !== state.rawIndex?.generatedAt;
+  const changed = raw.generatedAt > (state.rawIndex?.generatedAt ?? '');
   if (changed) {
     load.forget();
     state.rawIndex = raw;
@@ -384,17 +385,21 @@ async function refreshData({ now = false, quiet = false } = {}) {
   if (changed || !(at.section || quiet)) await route({ keepPlace: true, newBriefing: latestBriefing(state.index)?.id !== before?.id });
   if (changed) keepOfflineCopies();
 }
-// 연결이 돌아왔다는 신호는 인터넷이 정말 되기 조금 전에 오기도 한다. 그때 받은 것은 저장본이므로 잠시 뒤 다시 묻는다
-window.addEventListener('online', () => {
-  refreshData({ now: true });
-  for (const ms of [2000, 8000]) setTimeout(refreshData, ms, { now: true, quiet: true });
-});
+
+// 앱을 다시 띄웠거나 연결이 돌아왔을 때(now: 쉬는 시간 없이 바로 묻는다).
+// 그 순간에는 인터넷이 아직 안 되어 저장본을 받기도 하므로, 연결이 막 돌아왔거나 오늘 브리핑이 없으면 잠시 뒤 두 번 더 묻는다.
+function comeBack({ now = false } = {}) {
+  if (!now && !shouldRefresh(state.indexAt, Date.now(), haveToday())) return;
+  refreshData();
+  for (const ms of [2000, 8000]) setTimeout(() => { if (now || !haveToday()) refreshData({ quiet: true }); }, ms);
+}
+window.addEventListener('online', () => comeBack({ now: true }));
 
 // 앱을 다시 띄울 때 조용히 새 소식과 새 화면 파일(30분에 한 번)을 확인한다
 let lastAutoCheck = Date.now();
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible') return;
-  refreshData();
+  comeBack();
   if (!shouldAutoCheck(lastAutoCheck, Date.now())) return;
   lastAutoCheck = Date.now();
   await checkForUpdate(await swRegistration(), navigator.onLine !== false);
@@ -575,7 +580,7 @@ function registerOffline() {
     reloaded = true;
     location.reload();
   });
-  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'late-index') refreshData({ now: true }); });
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'late-index') refreshData(); });
   navigator.serviceWorker.register('sw.js').then((reg) => { if (reg) watchVersions(reg); }).catch(() => { /* 오프라인 없이도 동작 */ });
 }
 

@@ -1,5 +1,5 @@
 // AI 트렌드 오피스 오프라인 저장 장치. 이 파일은 tools/sw_list.py 가 만든다 (직접 고치지 말 것: sw.js.template 을 고친 뒤 다시 실행).
-const CACHE = 'aito-0a7f50ba';
+const CACHE = 'aito-139c9111';
 const DATA_CACHE = 'aito-data';
 const PRECACHE = [
  "./",

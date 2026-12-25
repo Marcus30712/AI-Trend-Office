@@ -452,21 +452,23 @@ def weak_checks(browser):
         page.context.set_offline(False)
     night_comes()
 
-    # 연결이 돌아왔다는 신호는 인터넷이 정말 되기 조금 전에 오기도 한다. 그래도 새 브리핑을 놓치지 않는다
-    with phone(browser, WED) as page:
-        night_phone(page)
-        morning_comes()
-        page.clock.set_fixed_time(SAT)
-        Quiet.sick = 'index.json'
-        page.evaluate("dispatchEvent(new Event('online'))")
-        page.wait_for_timeout(600)
+    # 연결이 돌아왔다는 신호는 인터넷이 정말 되기 조금 전에 오기도 하고, 앱을 다시 띄운 순간에는 신호도 없이 잠깐 안 되기도 한다(아이폰).
+    # 그래도 새 브리핑을 놓치지 않는다
+    for event, name in [("dispatchEvent(new Event('online'))", '연결 신호가 먼저 왔을 때'), ("document.dispatchEvent(new Event('visibilitychange'))", '다시 띄운 순간 인터넷이 안 됐을 때')]:
+        with phone(browser, WED) as page:
+            night_phone(page)
+            morning_comes()
+            page.clock.set_fixed_time(SAT)
+            Quiet.sick = 'index.json'
+            page.evaluate(event)
+            page.wait_for_timeout(600)
+            Quiet.sick = None
+            try:
+                page.wait_for_function(morning, timeout=4000)
+            except Exception:
+                check(False, f'weak: {name} 어제 브리핑에 머묾')
         Quiet.sick = None
-        try:
-            page.wait_for_function(morning, timeout=4000)
-        except Exception:
-            check(False, 'weak: 연결 신호가 먼저 왔을 때 어제 브리핑에 머묾')
-    Quiet.sick = None
-    night_comes()
+        night_comes()
 
     # 3. 연결이 아주 느린 아침에 새로 열기: 저장본이 금방 보이고, 새 목차가 오면 저절로 바뀐다
     with phone(browser, WED) as page:
