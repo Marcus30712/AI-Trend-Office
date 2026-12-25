@@ -73,6 +73,20 @@ test('꼭 지킬 규칙이 들어 있다', () => {
   assert.ok(g.advice.includes(PLACEHOLDER));
 });
 
+test('쓴 글은 영어판과 함께 올린다: 영어 화면에 한국어가 보이는 시간이 없게', () => {
+  const finish = g.common.slice(g.common.indexOf('## 끝내기'), g.common.indexOf('## 실패했을 때'));
+  assert.ok(finish.indexOf('영어판을 먼저') >= 0 && finish.indexOf('영어판을 먼저') < finish.indexOf('validate.mjs'), '끝내기: 검사하고 올리기 전에 영어판부터');
+  assert.match(finish, /`bots\/translate\.md`의 "함께 올리기"/);
+  // 올리는 단계마다 영어판을 다시 짚어 준다
+  for (const [name, message] of [['morning', 'data: collect TODAY'], ['morning', 'data: briefing TODAY'], ['weekly', 'data: weekly TODAY'], ['advice', 'data: advice TODAY']]) {
+    const step = g[name].split('\n').find((l) => l.includes(`\`${message}\``));
+    assert.ok(step?.includes('영어판'), `${name}: ${message}`);
+  }
+  const together = g.translate.slice(g.translate.indexOf('## 함께 올리기'), g.translate.indexOf('## 순서'));
+  for (const must of ['방금 쓴 파일만', '--strict-en', '08:55', '한국어만 먼저 올린다']) assert.ok(together.includes(must), must);
+  assert.ok(g.interview.includes('영어판은 만들지 않는다'), '잠긴 면접 자문은 번역하지 않는다');
+});
+
 test('로봇의 상시 허락은 CLAUDE.md에 적힌 만큼만', () => {
   assert.match(g.common, /`CLAUDE\.md`의 "승인"/);
   assert.match(readFileSync(at('CLAUDE.md'), 'utf8'), /## 승인/);

@@ -13,7 +13,7 @@
 6. `pmNote`: 2~3문장, 300자 이하. ① 한 주 인사와 가장 중요한 흐름 ② 사장님께 왜 뜻이 있는지 ③ 먼저 볼 곳.
 7. `headline`: "이번 주: …"로 시작하는 한 줄 (35자 안팎).
 8. `windowCount`를 적고 `data/reports/TODAY-weekly.json`에 쓴다. 같은 날 파일이 있으면 덮어쓴다.
-9. `bots/common.md`의 "끝내기" → 커밋 메시지 `data: weekly TODAY`.
+9. `bots/common.md`의 "끝내기"(영어판 → 검사 → 올리기) → 커밋 메시지 `data: weekly TODAY`.
 10. 이어서 `bots/advice.md`대로 자문을 쓴다.
 
 이번 주 소식이 0건이면 `trends: []`, `itemIds: []`, `industrySummary: {}`, `headline`은 "이번 주에는 새 소식이 거의 없었어요", `ideas`는 지난 흐름에서 이어진 것 1개만.

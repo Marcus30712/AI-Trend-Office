@@ -85,13 +85,14 @@
 - 주식이나 코인을 사라, 팔아라, 오를 것이다처럼 투자를 권하는 말로 읽힐 글은 쓰지 않는다. 투자와 실적은 있었던 일과 숫자만.
 
 ## 끝내기 (반드시 이 순서)
-1. `node tools/validate.mjs` → "검사 통과"가 나와야 한다. 오류가 나오면 고친 뒤 다시 돌린다.
-2. `node tools/build-index.mjs`
-3. `git status`로 `data/` 밖에 바뀐 것이 없는지 본다. **`data/` 밖의 파일은 바꾸지 않는다.** 이 저장소 밖의 어떤 것도 건드리지 않는다.
-4. `git add data && git commit -m "data: <collect|briefing|weekly|advice|translate> TODAY"`
-5. `git push origin main`. 거절되면 `git pull --rebase origin main` 뒤 1번부터 한 번 더. `data/index.json`이 부딪히면 원격 것을 받고 `node tools/build-index.mjs`로 다시 만든다.
+1. **영어판을 먼저 만든다.** 이번에 쓰거나 고친 소식, 보고서, 토요일 자문의 영어판을 `bots/translate.md`의 "함께 올리기"대로 쓴다(잠긴 면접 자문은 번역하지 않는다). 한국어만 올리면 영어 화면에 한국어가 그대로 보인다.
+2. `node tools/validate.mjs` → "검사 통과"가 나와야 한다. 오류가 나오면 고친 뒤 다시 돌린다.
+3. `node tools/build-index.mjs`
+4. `git status`로 `data/` 밖에 바뀐 것이 없는지 본다. **`data/` 밖의 파일은 바꾸지 않는다.** 이 저장소 밖의 어떤 것도 건드리지 않는다.
+5. `git add data && git commit -m "data: <collect|briefing|weekly|advice|translate> TODAY"`
+6. `git push origin main`. 거절되면 `git pull --rebase origin main` 뒤 2번부터 한 번 더. `data/index.json`이 부딪히면 원격 것을 받고 `node tools/build-index.mjs`로 다시 만든다.
 
-묻지 않고 올려도 되는 것은 `CLAUDE.md`의 "승인"에 사장님 허락이 적혀 있는 만큼뿐이다. 거기에 로봇의 허락이 없거나 적힌 날짜가 지났으면 5번을 하지 않고, 마지막 답변에 무엇이 기다리는지 적는다.
+묻지 않고 올려도 되는 것은 `CLAUDE.md`의 "승인"에 사장님 허락이 적혀 있는 만큼뿐이다. 거기에 로봇의 허락이 없거나 적힌 날짜가 지났으면 6번을 하지 않고, 마지막 답변에 무엇이 기다리는지 적는다.
 
 ## 실패했을 때
 - 검사 오류를 세 번 고쳐도 안 되면 문제가 되는 소식(또는 보고서)을 빼고 나머지만 올린다. 커밋 메시지 둘째 줄에 뺀 이유를 적는다.
