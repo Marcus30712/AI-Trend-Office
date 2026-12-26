@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T23:23:03.528Z",
+ "generatedAt": "2026-12-26T00:12:29.084Z",
  "lastCollectedAt": "2026-12-26T08:22:39+09:00",
  "itemFiles": [
   "2026-12-26.json",
@@ -9,9 +9,24 @@
  "interviewFiles": [],
  "en": [
   "items/2026-12-25.json",
-  "reports/2026-12-25-briefing.json"
+  "reports/2026-12-25-briefing.json",
+  "reports/2026-12-26-weekly.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-26-weekly",
+   "type": "weekly",
+   "date": "2026-12-26",
+   "headline": "이번 주: AI 해킹은 늘고, 맡긴 일은 확인이 필요했다",
+   "itemCount": 7,
+   "ideaCount": 3,
+   "industries": [
+    "policy",
+    "research",
+    "models"
+   ],
+   "enHeadline": "This week: AI hacking grew, and AI’s work needed checking"
+  },
   {
    "id": "2026-12-26-briefing",
    "type": "briefing",
@@ -66,7 +81,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-26T08:23:03+09:00",
+   "lastRun": "2026-12-26T09:12:28+09:00",
    "newCount": 1
   }
  }
