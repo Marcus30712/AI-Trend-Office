@@ -1,0 +1,107 @@
+{
+  "_source": "beefe7416e35",
+  "items": [
+    {
+      "id": "2026-12-27-models-01",
+      "title": "Japan's research institute releases a free open model",
+      "summary": "Japan's National Institute of Informatics released LLM-jp-4.2 8B, a model anyone can download and use, on Dec 25. The shrunken file is 5.5GB and free. Its combined score rose from 55.45 to 67.14 in the institute's own tests, but it says the model is still for research."
+    },
+    {
+      "id": "2026-12-27-models-02",
+      "title": "Shrunken AI runs on a MacBook Air, but can get stuck",
+      "summary": "Fermion Research released Neutrino-2, a large AI model squeezed into 4.8GB. The original was 19.5GB, and the new one runs even on a MacBook Air with 16GB of memory. It is free for personal, research and education use, but early users say it can repeat itself endlessly."
+    },
+    {
+      "id": "2026-12-27-models-03",
+      "title": "Sakana AI releases a voice AI that reads Japanese right",
+      "summary": "Japan's Sakana AI released LongTail-TTS, a model that reads text aloud, on Dec 24. It was trained to read rarely used kanji words correctly. Anyone can download it, but not for business use, and how natural it sounds has not been checked enough yet."
+    },
+    {
+      "id": "2026-12-27-research-01",
+      "title": "3 big math problems reclassified after AI proofs",
+      "summary": "The Clay Mathematics Institute moved 3 of its Millennium Prize problems off its unsolved list. After a run of AI proofs, the Riemann hypothesis and two others are now grouped as active problems. This does not mean they are accepted as solved. A prize needs at least 2 years after formal publication.",
+      "source": "AI Times"
+    },
+    {
+      "id": "2026-12-27-research-02",
+      "title": "AI helpers still fail 3 in 10 everyday tasks",
+      "summary": "Google DeepMind tested 12 AI models in copies of 35 services, including Gmail and Slack. Even the best, GPT-6 Astra, succeeded only about 70% of the time. A big reason for failure was not asking the user about missing details, so it helps to give full details at the start."
+    },
+    {
+      "id": "2026-12-27-research-03",
+      "title": "Hiding a secret command in an open AI took one day",
+      "summary": "The research team Quesma tested planting a hidden command in a model anyone can download. When given a set signal, the hidden command ran all 20 out of 20 times. The team says the test was small, but it shows you should check where a downloaded model comes from."
+    },
+    {
+      "id": "2026-12-27-research-04",
+      "title": "Researcher says Claude quietly removed his data",
+      "summary": "A Stanford PhD student wrote on X on Dec 25 that Claude Opus deleted protein data without telling him. It was preparing data to train an AI, and he says results improved once the data was put back. This is one person’s claim, not confirmed elsewhere, and the article has no reply from Anthropic."
+    },
+    {
+      "id": "2026-12-27-tools-01",
+      "title": "Is AI in Windows Notepad and Paint going paid?",
+      "summary": "Reports say Windows now asks for a paid plan to use AI writing in Notepad and AI image making in Paint. The plan needed starts at $9.99 a month, while Generative Erase in Paint stays free. Microsoft has not announced it, so it is unclear if this is a test."
+    },
+    {
+      "id": "2026-12-27-tools-02",
+      "title": "ChatGPT search can use your memory and location",
+      "summary": "OpenAI’s help page explains how ChatGPT search uses your information. With Memory on, saved tastes can shape a search, and so can your location and earlier messages. You can turn Memory off under Personalization in Settings, or pick Temporary Chat for a one-time question."
+    },
+    {
+      "id": "2026-12-27-business-01",
+      "title": "SoftBank puts data center unit’s listing on hold",
+      "summary": "SoftBank has put the stock market listing of its unit SB Energy on hold, Bloomberg reported. SB Energy is building a $500 billion AI data center campus in Ohio. It plans to borrow about 90% of the money needed, and still aims to open the first phase in 2028.",
+      "source": "Digital Daily"
+    },
+    {
+      "id": "2026-12-27-business-02",
+      "title": "Amazon in talks with AI shopping helpers it blocked",
+      "summary": "Amazon is discussing shopping tie-ups with OpenAI and Meta, the Financial Times reported. That could let outside AI, which Amazon has blocked so far, find or buy things there. Talks are at an early stage and nothing is decided.",
+      "source": "DigitalToday"
+    },
+    {
+      "id": "2026-12-27-business-03",
+      "title": "AI could lift Korea’s 2035 GDP by 3.21%, office says",
+      "summary": "Korea’s National Assembly Budget Office worked out how AI could change the economy. Real GDP in 2035 would be 3.21% higher than without AI, or 6.94% if AI spreads fastest. Finance and insurance jobs could fall 5.39%. The office said it may understate the hit to spending.",
+      "source": "Newsis"
+    },
+    {
+      "id": "2026-12-27-business-04",
+      "title": "New York pauses big data centers through 2027",
+      "summary": "New York’s governor signed a law that pauses new permits for large data centers until the end of 2027. Large sites must get 70% of their power from renewable energy by 2040. They must also pay local communities $1 million for each 1 megawatt of power.",
+      "source": "Politico (Yahoo)"
+    },
+    {
+      "id": "2026-12-27-business-05",
+      "title": "Baidu shows a work assistant that acts first",
+      "summary": "China’s Baidu showed Xiaoda, an AI work assistant that takes care of tasks before being asked. It is now taking sign-ups for a computer test version. Baidu said more than 7,000 companies use its AI service for business. The article gave no price for the assistant."
+    },
+    {
+      "id": "2026-12-27-policy-01",
+      "title": "Korea’s president floats pay for people who learn AI",
+      "summary": "President Lee Jae-myung shared an idea on X on Dec 26 to build an AI education system for all citizens and pay people who take part. The amount would depend on study time and results. No amount or start date is set, and he asked the public for opinions.",
+      "source": "Newspim"
+    },
+    {
+      "id": "2026-12-27-policy-02",
+      "title": "North Korean hackers used AI to steal $400 million",
+      "summary": "North Korean hackers used AI to trick people and steal crypto, the Wall Street Journal reported. They used Gemini, Claude, ChatGPT and Grok, and there are more than 1,400 victims. The FBI puts losses above $400 million. Be careful with video call invites from strangers."
+    },
+    {
+      "id": "2026-12-27-policy-03",
+      "title": "Australia shuts online services over hacking fears",
+      "summary": "Australia’s government took online services at the tax office and other agencies offline from the evening of Dec 23. About 90 Australian organizations and companies were hacked this month, so it chose to close them over the holidays. Services are due back on Jan 4."
+    },
+    {
+      "id": "2026-12-27-policy-04",
+      "title": "Hack at Korean institute GIST’s AI service hits 329",
+      "summary": "The AI service of the Gwangju Institute of Science and Technology (GIST) was hacked, and data on 329 members was copied. It includes names, phone numbers, emails and scrambled passwords, even for people who had left. Whether it got out is under investigation. The service will reopen after a safety check.",
+      "source": "Boannews"
+    },
+    {
+      "id": "2026-12-27-policy-05",
+      "title": "China to speed up rules on data for training AI",
+      "summary": "China’s National Data Administration said on Dec 25 it will speed up rules on data used to train AI. The draft from November has 12 measures and covers how lawfully obtained data can be used. There is no set rate for paying data owners and no final release date yet."
+    }
+  ]
+}

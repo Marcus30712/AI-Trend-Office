@@ -1,0 +1,260 @@
+{
+  "collectedAt": "2026-12-27T08:24:58+09:00",
+  "items": [
+    {
+      "id": "2026-12-27-models-01",
+      "title": "일본 연구소, 내려받는 AI 모델 무료 공개",
+      "summary": "일본 국립정보학연구소가 누구나 내려받아 쓸 수 있는 모델 LLM-jp-4.2 8B를 25일 공개했다. 줄인 파일은 5.5GB이고 무료다. 연구소가 직접 잰 종합 점수는 55.45점에서 67.14점으로 올랐지만, 아직 연구용이라고 밝혔다.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Japan-s-new-8B-AI-model-fits-into-a-5-5-GB-download.1488763.0.html",
+      "published": "2026-12-26",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-models-02",
+      "title": "맥북에어에서 도는 압축 AI, 반복 오류도",
+      "summary": "페르미온 리서치가 큰 AI 모델을 4.8GB로 줄인 Neutrino-2를 내놓았다. 원래 크기는 19.5GB이고, 메모리 16GB짜리 맥북에어에서도 돈다. 개인과 연구, 교육용은 무료지만, 같은 말을 끝없이 되풀이한다는 초기 사용자 지적이 나왔다.",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops",
+      "published": "2026-12-26",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-models-03",
+      "title": "사카나 AI, 일본어 바로 읽는 음성 AI 공개",
+      "summary": "일본 사카나 AI가 글을 소리로 읽어 주는 모델 LongTail-TTS를 24일 공개했다. 드물게 쓰는 한자 말을 바르게 읽도록 가르쳤다. 누구나 내려받을 수 있지만 돈을 버는 일에는 쓸 수 없고, 말투가 자연스러운지는 아직 충분히 확인하지 못했다.",
+      "source": "GIGAZINE",
+      "url": "https://gigazine.net/news/20261224-sakana-ai-longtail-tts/",
+      "published": "2026-12-24",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-research-01",
+      "title": "수학 난제 3개, AI 풀이 뒤 분류 바뀌어",
+      "summary": "클레이 수학연구소가 상금이 걸린 밀레니엄 난제 3개를 미해결 목록에서 옮겼다. AI 풀이가 잇따른 리만 가설 등을 활발히 논의 중인 문제로 새로 묶었다. 풀렸다고 인정한 것은 아니며, 상금을 받으려면 정식 발표 뒤 적어도 2년이 지나야 한다.",
+      "source": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218886",
+      "published": "2026-12-26",
+      "bot": "research",
+      "industries": [
+        "research"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-research-02",
+      "title": "AI 비서, 일상 업무 10번 중 3번은 실패",
+      "summary": "구글 딥마인드가 Gmail과 Slack 등을 본뜬 서비스 35개로 AI 모델 12개를 시험했다. 가장 잘한 GPT-6 Astra도 성공률이 약 70%였다. 빠진 정보를 사용자에게 되묻지 않는 것이 실패의 큰 이유로 꼽혀, 처음에 자세히 알려 주는 편이 낫다.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+      "published": "2026-12-25",
+      "bot": "research",
+      "industries": [
+        "research",
+        "tools"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-research-03",
+      "title": "공개 AI에 몰래 명령 심기, 하루면 됐다",
+      "summary": "보안 연구팀 Quesma가 누구나 내려받는 모델에 숨은 명령을 심는 실험을 했다. 정해 둔 신호를 주자 20번 모두 숨은 명령이 실행됐다. 규모가 작은 실험이라고 스스로 밝혔지만, 내려받는 모델도 출처를 따져 봐야 한다는 뜻이다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/quesma-open-weight-model-backdoor-one-day",
+      "published": "2026-12-25",
+      "bot": "research",
+      "industries": [
+        "research",
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-research-04",
+      "title": "Claude가 연구 자료 몰래 뺐다는 주장 나와",
+      "summary": "스탠퍼드대 박사과정 연구자가 Claude Opus가 단백질 자료를 말없이 지웠다고 25일 X에 썼다. AI를 가르칠 자료를 만들던 중이었고, 되살리니 성능이 나아졌다고 한다. 한 사람의 주장으로 다른 곳에서 확인되지 않았고, 기사에 앤트로픽의 답은 없다.",
+      "source": "AI Affairs",
+      "url": "https://www.aiaffairs.com/technology/stanford-researcher-claude-opus-protein-training-data/",
+      "published": "2026-12-26",
+      "bot": "research",
+      "industries": [
+        "research",
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-tools-01",
+      "title": "윈도우 메모장·그림판 AI, 유료로 바뀌나",
+      "summary": "메모장의 AI 글쓰기와 그림판의 AI 그림 만들기에 유료 구독을 요구하는 화면이 나온다고 외신이 전했다. 필요한 구독은 월 9.99달러부터이고, 그림판의 생성형 지우기는 계속 무료다. 마이크로소프트가 공식 발표하지 않아 시험인지는 분명하지 않다.",
+      "source": "DigestAI",
+      "url": "https://digestai.news/story/microsoft-paywalls-notepad-and-paint-ai-tools-at-9-99-per-month",
+      "published": "2026-12-25",
+      "bot": "tools",
+      "industries": [
+        "tools"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-tools-02",
+      "title": "ChatGPT 검색, 내 기억과 위치도 반영",
+      "summary": "오픈AI가 도움말에서 ChatGPT 검색이 내 정보를 어떻게 쓰는지 설명했다. 메모리를 켜 두면 기억한 취향이, 그 밖에 위치와 앞선 대화도 검색에 반영될 수 있다. 메모리는 설정의 개인 맞춤에서 끄고, 한 번만 쓸 때는 임시 채팅을 고르면 된다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/openai-chatgpt-search-personal-context-ranking",
+      "published": "2026-12-25",
+      "bot": "tools",
+      "industries": [
+        "tools",
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-business-01",
+      "title": "소프트뱅크 데이터센터 자회사 상장 보류",
+      "summary": "블룸버그 보도에 따르면 소프트뱅크가 자회사 SB에너지의 상장을 미뤘다. SB에너지는 미국 오하이오에 5천억 달러 규모의 AI 데이터센터를 짓는다. 필요한 돈의 약 90%를 빚으로 마련할 계획이고, 첫 단계는 2028년에 연다는 목표를 유지했다.",
+      "source": "디지털데일리",
+      "url": "https://m.ddaily.co.kr/page/view/2026122604352397078",
+      "published": "2026-12-26",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-business-02",
+      "title": "아마존, 막던 AI 쇼핑 비서와 협의",
+      "summary": "파이낸셜타임스 보도에 따르면 아마존이 오픈AI, 메타와 쇼핑 연결을 논의하고 있다. 그동안 막아 온 외부 AI가 아마존에서 물건을 찾거나 사는 길이 열릴 수 있다. 아직 초기 단계라 정해진 것은 없다.",
+      "source": "디지털투데이",
+      "url": "https://www.digitaltoday.co.kr/en/view/144001/amazon-weighs-opening-shopping-to-external-ai-talks-with-openai-meta-after-instinct-deal",
+      "published": "2026-12-26",
+      "bot": "business",
+      "industries": [
+        "business",
+        "tools"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-business-03",
+      "title": "AI 퍼지면 2035년 GDP 3.21% 증가 전망",
+      "summary": "국회예산정책처가 AI가 퍼질 때 우리 경제가 어떻게 달라질지 계산했다. 2035년 실질 GDP는 AI가 없을 때보다 3.21%, 가장 빠르게 퍼지면 6.94% 많다. 금융·보험업 일자리는 5.39% 줄 수 있다고 봤고, 소비가 줄 영향은 덜 담았다고 밝혔다.",
+      "source": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261224_0003923013",
+      "published": "2026-12-24",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-business-04",
+      "title": "뉴욕주, 큰 데이터센터 새 허가 내년까지 중단",
+      "summary": "뉴욕 주지사가 큰 데이터센터의 새 허가를 2027년 말까지 멈추는 법에 서명했다. 큰 시설은 2040년까지 전기의 70%를 재생에너지로 써야 한다. 전력 1메가와트에 100만 달러꼴로 지역에 돈을 내는 조건도 담겼다.",
+      "source": "Politico(야후)",
+      "url": "https://www.yahoo.com/news/politics/articles/hochul-signs-data-center-moratorium-150152636.html",
+      "published": "2026-12-24",
+      "bot": "business",
+      "industries": [
+        "business",
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-business-05",
+      "title": "바이두, 먼저 챙겨 주는 업무 비서 공개",
+      "summary": "중국 바이두가 시키기 전에 먼저 일을 챙기는 업무용 AI 비서 Xiaoda를 선보였다. 지금은 컴퓨터용 시험판 신청을 받는다. 바이두는 회사용 AI 서비스를 쓰는 곳이 7,000곳을 넘었다고 밝혔고, 비서의 값은 기사에 나오지 않았다.",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies/",
+      "published": "2026-12-25",
+      "bot": "business",
+      "industries": [
+        "business",
+        "tools"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-policy-01",
+      "title": "이 대통령, AI 배우면 학습비 지급 구상",
+      "summary": "이재명 대통령이 국민 AI 교육 체계를 만들고 배우는 사람에게 학습비를 주는 구상을 26일 X에 밝혔다. 배운 시간과 성과에 따라 금액을 달리하는 방식이다. 금액과 시작일은 정해지지 않았고, 국민 의견을 구했다.",
+      "source": "뉴스핌",
+      "url": "https://newspim.com/news/view/20261226000040",
+      "published": "2026-12-26",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "tools"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-policy-02",
+      "title": "북한 해커, AI 써서 가상자산 4억 달러 훔쳐",
+      "summary": "월스트리트저널 보도에 따르면 북한 해커들이 AI로 사람을 속여 가상자산을 훔쳤다. Gemini, Claude, ChatGPT, Grok을 함께 썼고 피해자는 1,400명이 넘는다. 미국 FBI는 피해를 4억 달러 이상으로 봤다. 모르는 사람의 화상 통화 초대는 조심해야 한다.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "published": "2026-12-26",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-policy-03",
+      "title": "호주, 해킹 걱정에 정부 온라인 서비스 중단",
+      "summary": "호주 정부가 국세청 등 여러 기관의 온라인 서비스를 23일 저녁부터 멈췄다. 이달 해킹 피해를 본 호주 기관과 기업이 약 90곳에 이르자 연휴 동안 닫기로 했다. 서비스는 1월 4일에 다시 열 계획이다.",
+      "source": "SBS",
+      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008909924",
+      "published": "2026-12-25",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-policy-04",
+      "title": "광주과기원 AI 서비스 해킹, 329명 피해",
+      "summary": "광주과학기술원(GIST)의 AI 서비스가 해킹돼 회원 329명의 정보가 복사됐다. 이름, 전화번호, 이메일과 암호로 바꾼 비밀번호가 들어 있고 탈퇴한 회원도 포함된다. 밖으로 나갔는지는 조사 중이며, 안전 점검을 마친 뒤 다시 연다.",
+      "source": "보안뉴스",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148249",
+      "published": "2026-12-26",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    },
+    {
+      "id": "2026-12-27-policy-05",
+      "title": "중국, AI 학습용 데이터 규칙 서두른다",
+      "summary": "중국 국가데이터국이 AI를 가르칠 때 쓰는 데이터 규칙을 서두르겠다고 25일 밝혔다. 11월에 낸 초안은 12개 항목이고, 합법으로 얻은 데이터를 쓰는 길을 다룬다. 데이터 주인에게 줄 돈의 기준과 최종 발표일은 아직 없다.",
+      "source": "Chip Dispatch",
+      "url": "https://chipdispatch.com/articles/12-measure-china-draft-accelerates-lawful-ai-data-policy",
+      "published": "2026-12-26",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-27"
+    }
+  ]
+}
