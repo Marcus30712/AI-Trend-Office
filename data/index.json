@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T23:24:58.713Z",
+ "generatedAt": "2026-12-26T23:25:00.922Z",
  "lastCollectedAt": "2026-12-27T08:24:58+09:00",
  "itemFiles": [
   "2026-12-27.json",
@@ -17,9 +17,26 @@
   "items/2026-12-27.json",
   "reports/2026-12-25-briefing.json",
   "reports/2026-12-26-briefing.json",
-  "reports/2026-12-26-weekly.json"
+  "reports/2026-12-26-weekly.json",
+  "reports/2026-12-27-briefing.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-27-briefing",
+   "type": "briefing",
+   "date": "2026-12-27",
+   "headline": "이 대통령, AI 배우면 학습비 지급 구상",
+   "itemCount": 14,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "research",
+    "tools",
+    "policy",
+    "business"
+   ],
+   "enHeadline": "Korea’s president floats pay for people who learn AI"
+  },
   {
    "id": "2026-12-26-weekly",
    "type": "weekly",
@@ -89,7 +106,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-26T09:12:28+09:00",
+   "lastRun": "2026-12-27T08:25:00+09:00",
    "newCount": 1
   }
  }
