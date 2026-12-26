@@ -1,0 +1,89 @@
+{
+  "_source": "5da8f9d00162",
+  "headline": "First check where AI answers waver and where data can leak",
+  "big": {
+    "view": "This week, hacking with AI became more common, and results showed that a person should check the end of work given to AI. Contact centers handle customer data and also meet customers who keep complaining. So before deciding how fast to bring in AI, decide which answers must hold when customers push, and which information must never leave.",
+    "roles": {
+      "manager": [
+        {
+          "text": "List every system and test site that holds customer data on one page, and name a person in charge of each."
+        },
+        {
+          "text": "For each task given to AI, write three lines of must-meet conditions and count how many were met."
+        }
+      ],
+      "submanager": [
+        {
+          "text": "Pick five situations where customers keep asking, such as refunds, and test whether the AI’s answer stays the same."
+        }
+      ],
+      "teamlead": [
+        {
+          "text": "Pick three pieces of guidance that must not change when a customer objects, and read them with agents at the next team meeting."
+        }
+      ]
+    }
+  },
+  "act": {
+    "now": [
+      {
+        "text": "Ask your AI about one policy and object three times. If it changes its answer, give that task to a person. Leave out customer data."
+      },
+      {
+        "text": "Open the list of apps connected to your AI. Turn off any connection if you don’t know what it sends to the AI company."
+      }
+    ],
+    "watch": [
+      {
+        "text": "From Jan 1, Colorado requires notice when AI is used in hiring and similar decisions. Watch this if you hire agents with AI."
+      },
+      {
+        "text": "Watch how US nurses’ demand for a right to refuse AI tools is settled. It asks whether frontline staff trust AI."
+      }
+    ],
+    "interview": {
+      "manager": {
+        "question": "Hacking with AI is growing. How would you protect your center’s customer data?",
+        "plot": [
+          "Answer: first make clear where the data is and who is in charge of it",
+          "Evidence: cite Cloudflare’s finding that test sites are hit first, and the Korea Customs Service incident",
+          "Method: remove real customer data from test screens and set the order for reporting an incident",
+          "Example: [one line from my experience]"
+        ]
+      },
+      "submanager": {
+        "question": "How would you measure the quality of AI support?",
+        "plot": [
+          "Answer: look at each must-meet condition rather than the overall score",
+          "Evidence: cite the test where AI met 68.9% of single conditions but fully met them on only 14 of 120 tasks",
+          "Example: [one line from my experience]"
+        ]
+      },
+      "teamlead": {
+        "question": "AI changed its guidance after a customer kept complaining. How would you lead your team?",
+        "plot": [
+          "Answer: agents take over when the guidance must not change",
+          "Evidence: cite the study where chatbots held on to safe advice in 17% of chats when patients kept objecting",
+          "Method: agree as a team on when to take over and what to say first",
+          "Example: [one line from my experience]"
+        ]
+      }
+    }
+  },
+  "risk": {
+    "risks": [
+      {
+        "risk": "A forgotten test support screen can become a way in for hackers.",
+        "prepare": "Close screens you don’t use, and protect the rest as firmly as your real service."
+      },
+      {
+        "risk": "If a customer keeps insisting, AI may drop the right guidance and make a wrong promise.",
+        "prepare": "Set a rule to hand over to a person when the same demand comes twice."
+      },
+      {
+        "risk": "If the AI model you chose is suddenly removed, work may stop or answer quality may change.",
+        "prepare": "Choose one backup model and test it ahead of time with common questions."
+      }
+    ]
+  }
+}

@@ -1,13 +1,16 @@
 {
- "generatedAt": "2026-12-26T00:12:29.084Z",
+ "generatedAt": "2026-12-26T00:12:54.988Z",
  "lastCollectedAt": "2026-12-26T08:22:39+09:00",
  "itemFiles": [
   "2026-12-26.json",
   "2026-12-25.json"
  ],
- "adviceFiles": [],
+ "adviceFiles": [
+  "2026-12-26.json"
+ ],
  "interviewFiles": [],
  "en": [
+  "advice/2026-12-26.json",
   "items/2026-12-25.json",
   "reports/2026-12-25-briefing.json",
   "reports/2026-12-26-weekly.json"
