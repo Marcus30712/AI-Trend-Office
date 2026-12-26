@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T00:12:54.988Z",
+ "generatedAt": "2026-12-26T01:18:38.562Z",
  "lastCollectedAt": "2026-12-26T08:22:39+09:00",
  "itemFiles": [
   "2026-12-26.json",
@@ -12,7 +12,9 @@
  "en": [
   "advice/2026-12-26.json",
   "items/2026-12-25.json",
+  "items/2026-12-26.json",
   "reports/2026-12-25-briefing.json",
+  "reports/2026-12-26-briefing.json",
   "reports/2026-12-26-weekly.json"
  ],
  "reports": [
@@ -43,7 +45,8 @@
     "policy",
     "research",
     "business"
-   ]
+   ],
+   "enHeadline": "Korea customs hack may have exposed 860,000 people"
   },
   {
    "id": "2026-12-25-briefing",
