@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T23:26:16.500Z",
+ "generatedAt": "2026-12-27T23:26:18.608Z",
  "lastCollectedAt": "2026-12-28T08:26:16+09:00",
  "itemFiles": [
   "2026-12-28.json",
@@ -20,9 +20,26 @@
   "reports/2026-12-25-briefing.json",
   "reports/2026-12-26-briefing.json",
   "reports/2026-12-26-weekly.json",
-  "reports/2026-12-27-briefing.json"
+  "reports/2026-12-27-briefing.json",
+  "reports/2026-12-28-briefing.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-28-briefing",
+   "type": "briefing",
+   "date": "2026-12-28",
+   "headline": "모두의 AI 개선, 31일부터 KTX 예매도",
+   "itemCount": 14,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "research",
+    "tools",
+    "policy",
+    "business"
+   ],
+   "enHeadline": "Korea's free AI gets fixes, plus train booking Dec 31"
+  },
   {
    "id": "2026-12-27-briefing",
    "type": "briefing",
@@ -108,7 +125,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-27T08:25:00+09:00",
+   "lastRun": "2026-12-28T08:26:18+09:00",
    "newCount": 1
   }
  }
