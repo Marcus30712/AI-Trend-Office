@@ -1,0 +1,99 @@
+{
+  "_source": "18e0d11afab5",
+  "items": [
+    {
+      "id": "2026-12-28-models-01",
+      "title": "Tencent AI turns text or a photo into a 3D space",
+      "summary": "On Dec 22, Tencent introduced Hy World 3, an AI that makes a 3D space you can walk through from text or a single photo. You can change objects one by one, such as moving just a chair in a room. The article does not give a price or say whether it can be downloaded."
+    },
+    {
+      "id": "2026-12-28-models-02",
+      "title": "NVIDIA releases a small AI with a thinking dial",
+      "summary": "On Dec 22, NVIDIA released Dory 2.0, a small model that lets you pick how long it thinks, from level 1 to 4. Anyone can download it, and business use is allowed. NVIDIA says its math test score rose from 74.8 at level 1 to 94.6 at level 4. It supports English only."
+    },
+    {
+      "id": "2026-12-28-research-01",
+      "title": "OpenAI claims a stronger proof of a famous math problem",
+      "summary": "OpenAI says its AI proved a stronger form of the Birch and Swinnerton-Dyer conjecture, a math problem with a cash prize. It says the AI got there 6 days after the weaker proof posted on Dec 19. Other mathematicians have not yet confirmed either proof."
+    },
+    {
+      "id": "2026-12-28-research-02",
+      "title": "Over 120,000 fake citations found in 2025 papers",
+      "summary": "Researchers at Cornell and UC Berkeley counted 128,193 fake paper citations in 2025 that AI appears to have made up. Of 134 confirmed fakes they followed, about 46% stayed in the final journal version. If AI gives you a source, check that it really exists."
+    },
+    {
+      "id": "2026-12-28-research-03",
+      "title": "Humans beat AI 74% of the time at cartoon captions",
+      "summary": "AI testing company Mercor had people and GPT-6.2 Astra write funny captions for 141 cartoons. 40 past contest finalists and winners picked the human caption in 74% of matchups. AI judges, though, preferred the AI captions. The company ran this test itself."
+    },
+    {
+      "id": "2026-12-28-tools-01",
+      "title": "Korea's free AI gets fixes, plus train booking Dec 31",
+      "summary": "Korea's science ministry said on Dec 27 it will cut odd answers in its free \"AI for Everyone\" service. The AI will recheck the conditions in a question and learn more Korean history and culture. From Dec 31, KT's version, Ieum Cube, will let you book and pay for KTX train tickets by chat. This post relays a Money Today report.",
+      "source": "SuppleTogether"
+    },
+    {
+      "id": "2026-12-28-tools-02",
+      "title": "Check CU store stock from ChatGPT or Claude",
+      "summary": "You can now connect Pocket CU, the app of Korean convenience store chain CU, to ChatGPT, Claude and Kakao Tools. Find Pocket CU in the AI's app menu and connect it. You can ask for deals and for nearby stores that have an item. Delivery and pickup continue in the Pocket CU app.",
+      "source": "Big Data News"
+    },
+    {
+      "id": "2026-12-28-tools-03",
+      "title": "Claude can now sign in to sites with saved passwords",
+      "summary": "Anthropic is testing a feature that lets Claude sign in to websites for you with saved passwords. It is rolling out to paid users in the US and is not available in Korea yet. By default, it asks for approval at each sign-in. Anthropic says the risk from trick text on web pages is not fully gone."
+    },
+    {
+      "id": "2026-12-28-business-01",
+      "title": "SK hynix starts making its next AI memory chip",
+      "summary": "SK hynix said on Dec 27 it has begun early mass production of HBM4E, its next memory for AI chips. The first product stacks 8 layers and holds 32GB. The company says it is over 20% more power-efficient than the last generation. It did not name customers or give output figures."
+    },
+    {
+      "id": "2026-12-28-business-02",
+      "title": "Chinese court: moving to AI is no excuse to fire",
+      "summary": "Beijing No. 3 Intermediate Court rejected the appeal of a company that let a software tester go, saying it had shifted to AI. The court said moving to AI was the company's own choice, so it was not a valid reason. The job contract continues. The court shared the ruling on Dec 22.",
+      "source": "The Paper"
+    },
+    {
+      "id": "2026-12-28-business-03",
+      "title": "McKinsey calls its heaviest AI users about costs",
+      "summary": "The Financial Times reports that consulting firm McKinsey phoned the top 1% of its AI users about spending less. From January to September, use rose about 30 times and the bill about 6 times. There is no hard limit. Staff are taught to use cheaper models for simple jobs."
+    },
+    {
+      "id": "2026-12-28-business-04",
+      "title": "Pickle raises 98 billion won, Dalpha 47 billion won",
+      "summary": "Money Today reports that Pickle, which makes an AI personal assistant, raised $73 million (about 98 billion won). Dalpha, another AI company, raised 47 billion won. Pickle had 1.17 million monthly users in Korea as of Dec 10. They were the 2 largest Korean startup deals of the 4th week of December.",
+      "source": "Money Today"
+    },
+    {
+      "id": "2026-12-28-business-05",
+      "title": "About 30 Chinese robot firms closed in 2 years",
+      "summary": "The Financial Times reports that about 30 Chinese robot companies went bankrupt or closed in 2 years. Infore Robotics, once valued at $500 million, began shutting down in July. One research firm says fewer than 20% of human-shaped robots work in factories or warehouses."
+    },
+    {
+      "id": "2026-12-28-policy-01",
+      "title": "AI-aided hack hits over 50 Chinese payment firms",
+      "summary": "China's Caixin reports that hackers using AI broke into settlement accounts at more than 50 payment companies. They used weak spots in internal management software to send transfer orders to banks. One company lost millions of yuan. Chinese financial regulators issued a warning on Dec 25 to strengthen defenses."
+    },
+    {
+      "id": "2026-12-28-policy-02",
+      "title": "Mistral AI hack may have exposed code and files",
+      "summary": "Vibe, a coding tool from French AI company Mistral, was hacked on Nov 3-4, it has now emerged. Code and uploaded files in some online workspaces used then may have leaked. The company cannot confirm what was copied. If you used it then, it is safer to change your passwords and access keys."
+    },
+    {
+      "id": "2026-12-28-policy-03",
+      "title": "Google blocks Gemini from helping break encryption",
+      "summary": "Google DeepMind is adding a safeguard to its newest Gemini models that blocks requests to break or weaken widely used encryption. It says AI is speeding up code-breaking research. Security checks and study questions still work. Google says harmless questions may sometimes be refused."
+    },
+    {
+      "id": "2026-12-28-policy-04",
+      "title": "Spanish bank: share a password with AI, you pay",
+      "summary": "Spanish bank BBVA is changing its terms so customers cannot give bank passwords to AI helpers. It applies in Spain from Feb 24 next year. Customers would be responsible for transactions made after sharing a password. Their legal rights stay the same, and courts have not ruled on this yet."
+    },
+    {
+      "id": "2026-12-28-policy-05",
+      "title": "At least 16 AI researchers have left top labs",
+      "summary": "TechCrunch counted at least 16 researchers and engineers who have left OpenAI, Anthropic and Google DeepMind since February. Some quit over worries about the pace of AI, and some were fired. Anthropic tested a 14-day wait before using new models to develop AI."
+    }
+  ]
+}
