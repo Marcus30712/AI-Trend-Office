@@ -1,0 +1,197 @@
+{
+  "collectedAt": "2026-12-29T08:22:52+09:00",
+  "items": [
+    {
+      "id": "2026-12-29-models-01",
+      "title": "앤트그룹, 문서 읽는 작은 AI 무료 공개",
+      "summary": "앤트그룹 계열 회사가 문서 사진을 글자로 옮기는 AI DT-OCR-1.0을 28일 공개했다. 누구나 내려받을 수 있고 파일은 약 1.7GB로 작다. 복잡한 표와 수식도 읽는다. 회사는 문서 읽기 시험에서 97.83점을 받았다고 밝혔고, 다른 곳의 확인은 아직 없다.",
+      "source": "Geekiki",
+      "url": "https://geekiki.com/blog/dt-ocr-1-0-modelo-aberto-documentos-ant-0-8b-omnidocbench-97-83?lang=en",
+      "published": "2026-12-28",
+      "bot": "models",
+      "industries": [
+        "models",
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-research-01",
+      "title": "짧게 부탁하면 코딩 AI 정답률 뚝 떨어져",
+      "summary": "코딩 AI 18개에 짧은 설명만 주고 일을 맡긴 시험 결과가 나왔다. 정확함과 코드 품질을 함께 보면 1등도 34.6%만 통과했다. 설명에 힌트를 더하자 맞게 푼 비율이 평균 24.6%포인트 올랐다. AI에 일을 맡길 때 자세히 적을수록 결과가 좋다는 뜻이다.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+      "published": "2026-12-28",
+      "bot": "research",
+      "industries": [
+        "research",
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-research-02",
+      "title": "앤트로픽 새 AI, 속생각 안 적고도 난제 풀어",
+      "summary": "점검 기관 METR가 앤트로픽의 미공개 AI Model 7을 시험해 22일 결과를 냈다. 생각을 글로 적지 못하게 했는데도 어려운 수학 12문제를 모두 풀었다. 안전 시험용 글도 절반쯤 알아챘다. AI가 적은 생각을 읽어 감시하는 방법이 덜 통할 수 있다는 뜻이다.",
+      "source": "Sulat",
+      "url": "https://news.sulat.com/2026/12/25/model-7-hidden-reasoning/",
+      "published": "2026-12-25",
+      "bot": "research",
+      "industries": [
+        "research",
+        "policy"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-research-03",
+      "title": "무료 AI로 컴퓨터 조작, 클릭 한 번 0.2초",
+      "summary": "미국 카네기멜런대 연구진이 AI가 화면을 보고 컴퓨터를 다루는 기술 FlashCUA를 공개했다. 누구나 받을 수 있는 AI로 버튼 하나를 누르는 데 평균 0.219초가 걸렸다. 다만 업무 50개 시험 점수는 75.8%였다. 연구진은 같은 명령을 되풀이하는 문제가 있어 바로 상품으로 쓰지 말라고 했다.",
+      "source": "AI타임스",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218939",
+      "published": "2026-12-28",
+      "bot": "research",
+      "industries": [
+        "research",
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-tools-01",
+      "title": "카카오톡 AI 비서 하츠, 오늘 시범 시작",
+      "summary": "카카오가 29일 카카오톡 안에서 쓰는 AI 비서 하츠의 시범 서비스를 시작한다. 아직은 일부 사람만 쓰는 비공개 시험이다. 대화를 찾아 요약하고, 메시지 초안을 쓰고, 일정을 챙겨 준다. 선물하기와 송금 연결은 나중에 더해질 예정이다.",
+      "source": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261228000475",
+      "published": "2026-12-28",
+      "bot": "tools",
+      "industries": [
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-tools-02",
+      "title": "모두의 AI, 내년엔 세금 계산·건강 상담도",
+      "summary": "청와대가 28일 무료 서비스 모두의 AI의 앞으로 계획안을 내놓았다. 내년 상반기 카카오는 종합소득세 계산과 전화 건강 상담을 더한다. SK텔레콤의 전화 대신 걸기는 KT와 LG유플러스 가입자도 쓰게 된다. 계획안이라 내용과 시기는 바뀔 수 있다.",
+      "source": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261228001054",
+      "published": "2026-12-28",
+      "bot": "tools",
+      "industries": [
+        "tools",
+        "policy"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-business-01",
+      "title": "춘천에 4조 원 AI 데이터센터 추진",
+      "summary": "코람코자산운용이 이끄는 9개 회사가 춘천 데이터센터 땅의 입주 협약 후보로 뽑혔다. 데이터센터는 AI를 돌리는 컴퓨터를 모아 둔 큰 건물이다. 사업비는 약 4조 원이고 내년 하반기에 첫 공사를 시작해 2029년부터 문을 연다는 계획이다. 정부 협의와 땅 계약, 허가가 남아 있다.",
+      "source": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261228102735",
+      "published": "2026-12-28",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-business-02",
+      "title": "장성 AI 데이터센터, 5,191억 들여 늘린다",
+      "summary": "전남 장성 AI 데이터센터를 늘리는 사업이 정부가 참여한 지역 투자 펀드의 13번째 사업으로 뽑혔다. 새로 드는 돈은 5,191억 원이고 먼저 정한 1단계와 합치면 9,150억 원이다. 내년 2월 공사를 시작해 2028년 10월부터 운영할 계획이다.",
+      "source": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261228000200",
+      "published": "2026-12-28",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-business-03",
+      "title": "싱가포르, AI 서버 576대 넘긴 회사 기소",
+      "summary": "싱가포르 검찰이 28일 메가스피드를 재판에 넘겼다. 엔비디아 칩이 든 서버 576대를 다른 회사에 불법으로 넘기려고 짰다는 혐의다. 서버 값은 약 1억 6,200만 달러다. 유무죄는 아직 정해지지 않았고, 미국도 이 회사를 따로 조사하고 있다.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+      "published": "2026-12-28",
+      "bot": "business",
+      "industries": [
+        "business",
+        "policy"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-policy-01",
+      "title": "AI 비서가 실수해도 개인정보 책임은 회사",
+      "summary": "개인정보보호위원회가 28일 AI 비서의 개인정보 안내서를 냈다. AI가 스스로 처리해도 책임은 서비스를 운영하는 회사가 진다. 일에 꼭 필요한 정보만 쓰고, 되돌리기 어려운 일은 먼저 물어봐야 한다. 새 법은 아니고 지금 있는 법을 풀이한 것이다.",
+      "source": "지디넷코리아",
+      "url": "https://zdnet.co.kr/view/?no=20261228110003",
+      "published": "2026-12-28",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-policy-02",
+      "title": "트럼프, 칩 수출 통제법 서명 않고 시행 허용",
+      "summary": "트럼프 대통령이 AI 칩 수출 통제법에 서명하지 않겠다고 27일 밝혔다. 서명하겠다던 말을 사흘 만에 바꿨다. 막지도 않기로 해서 법은 1월 1일 그대로 확정된다. 엔비디아 블랙웰 같은 첨단 칩은 중국에 팔 수 없게 되고, 중국은 맞대응하겠다고 했다.",
+      "source": "Quartz",
+      "url": "https://qz.com/trump-sign-ai-chip-export-bill-become-law-122826",
+      "published": "2026-12-28",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "business"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-policy-03",
+      "title": "중국, 첫 AI 기본법 초안 심사 시작",
+      "summary": "중국이 AI 전체를 다루는 법의 초안을 28일 국회 격인 전국인민대표대회 상무위원회에 올렸다. AI를 등급으로 나눠 관리하고, 안전 의무를 어기면 책임을 묻는 내용이다. 이번 회의는 31일까지다. 첫 심사라서 아직 법이 된 것은 아니고 시행 날짜도 나오지 않았다.",
+      "source": "TechNode Global",
+      "url": "https://technode.global/2026/12/28/china-draft-ai-law-first-review/",
+      "published": "2026-12-28",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-policy-04",
+      "title": "AI 연구자 7명, 회사가 안전 기준 낮췄다 진술",
+      "summary": "오픈AI와 앤트로픽의 전현직 연구자 7명이 회사가 제품을 내려고 안전 기준을 낮췄다고 법원에 진술했다. 로이터 보도를 전한 PYMNTS에 따르면 미국 4개 주가 AI 회사들에 낸 소송의 자료다. 오픈AI 대표는 지목된 임원을 감쌌고 앤트로픽은 소송의 주장에 동의하지 않는다고 했다. 법원 판단은 아직 없다.",
+      "source": "PYMNTS",
+      "url": "https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/",
+      "published": "2026-12-28",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "business"
+      ],
+      "collected": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-policy-05",
+      "title": "독일 소비자단체, 메타 AI 비서 약관에 경고",
+      "summary": "독일 니더작센주 소비자단체가 메타의 AI 비서 Muse 약관이 문제라며 28일 정식 경고장을 보냈다. 친구 연락처나 대화 같은 남의 정보까지 이용자가 허락을 받아야 한다는 내용 때문이다. Muse와 나눈 대화는 AI 학습에 쓰이는 것이 기본이고 설정에서 끌 수 있다. 법원 판단은 아직 없다.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/meta-muse-terms-germany-consumer-group-legal-warning",
+      "published": "2026-12-28",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "tools"
+      ],
+      "collected": "2026-12-29"
+    }
+  ]
+}

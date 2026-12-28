@@ -1,0 +1,81 @@
+{
+  "_source": "71c98a43421a",
+  "items": [
+    {
+      "id": "2026-12-29-models-01",
+      "title": "Ant Group unit releases a small AI that reads documents",
+      "summary": "An Ant Group company released DT-OCR-1.0 on Dec 28, an AI that turns document photos into text. Anyone can download it, and the file is small at about 1.7GB. It also reads complex tables and formulas. The company says it scored 97.83 on a document reading test, but no one else has confirmed that yet."
+    },
+    {
+      "id": "2026-12-29-research-01",
+      "title": "Coding AIs get far more wrong when requests are short",
+      "summary": "A new test gave 18 coding AIs only short task descriptions. Counting both correctness and code quality, even the No. 1 AI passed just 34.6%. Adding hints raised the share of correct answers by 24.6 points on average. In short, the more detail you give an AI, the better the result."
+    },
+    {
+      "id": "2026-12-29-research-02",
+      "title": "Anthropic's new AI solves hard problems without notes",
+      "summary": "METR, a group that tests AI, published results on Dec 22 for Model 7, an unreleased Anthropic AI. Even when it could not write out its thinking, it solved all 12 hard math problems. It also spotted safety test text about half the time. This means watching an AI by reading its written thoughts may work less well."
+    },
+    {
+      "id": "2026-12-29-research-03",
+      "title": "Free AI runs a computer at 0.2 seconds per click",
+      "summary": "Carnegie Mellon researchers in the US released FlashCUA, which lets an AI look at a screen and run a computer. Using an AI anyone can download, it took 0.219 seconds on average to click 1 button. But it scored 75.8% on a test of 50 tasks. The team says not to sell it as is, because it can repeat the same command.",
+      "source": "AI Times"
+    },
+    {
+      "id": "2026-12-29-tools-01",
+      "title": "KakaoTalk's AI assistant Hearts starts a trial today",
+      "summary": "On Dec 29, Kakao starts a trial of Hearts, an AI assistant inside the KakaoTalk app. For now it is a closed test for a limited group. It finds and sums up chats, drafts messages and keeps track of your schedule. Links to gifts and money transfers are planned for later.",
+      "source": "Newspim"
+    },
+    {
+      "id": "2026-12-29-tools-02",
+      "title": "Korea's free AI to add tax and health help next year",
+      "summary": "On Dec 28, Korea's presidential office shared a draft plan for the free \"AI for Everyone\" service. In the first half of next year, Kakao will add income tax calculation and phone health advice. SK Telecom's feature that makes calls for you will open to KT and LG U+ customers. It is a draft, so details and timing may change.",
+      "source": "Newspim"
+    },
+    {
+      "id": "2026-12-29-business-01",
+      "title": "Chuncheon may get a 4 trillion won AI data center",
+      "summary": "A group of 9 companies led by Koramco was picked as the candidate for data center land in Chuncheon. A data center is a big building full of the computers that run AI. It would cost about 4 trillion won, with building to start in the second half of next year and opening from 2029. Government talks, a land deal and permits are still ahead.",
+      "source": "ZDNet Korea"
+    },
+    {
+      "id": "2026-12-29-business-02",
+      "title": "Jangseong AI data center to grow with 519.1 billion won",
+      "summary": "A plan to expand the AI data center in Jangseong, South Jeolla, was picked as project No. 13 of a government-backed regional investment fund. The expansion costs 519.1 billion won, or 915 billion won together with phase 1. Building is set to start in February next year, with operations from October 2028.",
+      "source": "Newspim"
+    },
+    {
+      "id": "2026-12-29-business-03",
+      "title": "Singapore charges firm over transfer of 576 AI servers",
+      "summary": "Singapore prosecutors charged Megaspeed on Dec 28. It is accused of plotting to illegally pass 576 servers with NVIDIA chips to another company. The servers are worth about $162 million. The court has not ruled on guilt, and the US is running its own investigation of the company."
+    },
+    {
+      "id": "2026-12-29-policy-01",
+      "title": "Korea: companies answer for data their AI agents handle",
+      "summary": "Korea's privacy commission published a guide on Dec 28 about AI assistants and personal data. Even when the AI acts on its own, the company running the service is responsible. It should use only the data a task needs and ask first before anything hard to undo. This is not a new law but an explanation of the current one.",
+      "source": "ZDNet Korea"
+    },
+    {
+      "id": "2026-12-29-policy-02",
+      "title": "Trump won't sign chip export bill but lets it become law",
+      "summary": "President Trump said on Dec 27 he will not sign the AI chip export control bill. Days earlier he had said he would. He will not block it either, so it becomes law on Jan 1. Under it, advanced chips such as NVIDIA's Blackwell cannot be sold to China, and China said it will respond."
+    },
+    {
+      "id": "2026-12-29-policy-03",
+      "title": "China begins review of its first broad AI law",
+      "summary": "On Dec 28, China sent a draft law covering all of AI to the Standing Committee of its national legislature. It would sort AI into tiers and hold companies liable if they fail safety duties. The session runs through Dec 31. This is only the first review, so it is not law yet and no start date was given."
+    },
+    {
+      "id": "2026-12-29-policy-04",
+      "title": "7 AI researchers say companies lowered safety standards",
+      "summary": "In sworn court statements, 7 current or former OpenAI and Anthropic researchers said the companies lowered safety standards to launch products. PYMNTS, citing Reuters, says the statements are part of a lawsuit by 4 US states against AI companies. OpenAI's CEO defended the executive who was named, and Anthropic said it disagrees with the lawsuit's claims. The court has not ruled."
+    },
+    {
+      "id": "2026-12-29-policy-05",
+      "title": "German consumer group warns Meta over AI agent terms",
+      "summary": "A consumer group in Lower Saxony, Germany, sent Meta a formal warning on Dec 28 over the terms of its AI agent Muse. The terms make users get consent for other people's data, such as contacts and chats. Chats with Muse are used to train AI by default, but you can turn that off in settings. No court has ruled yet."
+    }
+  ]
+}
