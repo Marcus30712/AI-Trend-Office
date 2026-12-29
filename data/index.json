@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T23:33:14.015Z",
+ "generatedAt": "2026-12-29T23:33:27.358Z",
  "lastCollectedAt": "2026-12-30T08:33:13+09:00",
  "itemFiles": [
   "2026-12-30.json",
@@ -26,9 +26,26 @@
   "reports/2026-12-26-weekly.json",
   "reports/2026-12-27-briefing.json",
   "reports/2026-12-28-briefing.json",
-  "reports/2026-12-29-briefing.json"
+  "reports/2026-12-29-briefing.json",
+  "reports/2026-12-30-briefing.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-30-briefing",
+   "type": "briefing",
+   "date": "2026-12-30",
+   "headline": "구글 해킹, Gemini 4 코드 도둑맞아",
+   "itemCount": 13,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "tools",
+    "research",
+    "policy",
+    "business"
+   ],
+   "enHeadline": "Google says a hacker stole Gemini 4 code"
+  },
   {
    "id": "2026-12-29-briefing",
    "type": "briefing",
@@ -146,7 +163,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-29T08:22:54+09:00",
+   "lastRun": "2026-12-30T08:33:27+09:00",
    "newCount": 1
   }
  }
