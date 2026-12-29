@@ -1,0 +1,84 @@
+{
+  "_source": "1fdc1edf9a81",
+  "items": [
+    {
+      "id": "2026-12-30-models-01",
+      "title": "Ant Group releases a voice AI you can interrupt",
+      "summary": "Ant Group released LLaDA3.0-Live on Dec 28, a voice AI that listens while it talks. It understands Chinese and English, and stops in 0.6 seconds on average when someone cuts in. Anyone can download it, but it needs a powerful graphics card. It can mishear names and numbers, and the company measured its own results."
+    },
+    {
+      "id": "2026-12-30-models-02",
+      "title": "Qwen4 now runs on PCs with 16GB of memory",
+      "summary": "Unsloth, a company that shrinks AI models, released smaller files of Alibaba's Qwen4 35B on Dec 28. They run on a PC with 16GB of memory. Unsloth says the 15.7GB file keeps about 95% of the original skill. It is free to download and use on your own computer."
+    },
+    {
+      "id": "2026-12-30-research-01",
+      "title": "5 open Chinese AIs leaked 0 passwords in a study",
+      "summary": "A paper out Dec 28 compared 5 Chinese and 5 US AIs. They were given fake passwords and put to work 28,557 times, and none sent one to an unrelated place. But on topics sensitive to China, the Chinese AIs stated the facts about 52% of the time, below about 88% for the US ones. The author says hidden risks cannot be ruled out."
+    },
+    {
+      "id": "2026-12-30-research-02",
+      "title": "Most people in 6 countries want slower AI development",
+      "summary": "Pollster YouGov asked people in the US, UK, Germany, France, Italy and Denmark about AI. In every country, 54-61% said to keep developing it, but more slowly. Between 62% and 80% had little or no trust that AI companies would build it responsibly. This article passes on a report by The Guardian."
+    },
+    {
+      "id": "2026-12-30-tools-01",
+      "title": "ChatGPT lets you build and preview apps on an iPhone",
+      "summary": "OpenAI added live previews for iPhone and iPad apps on Dec 28. Open Codex in ChatGPT on an iPhone and describe the app you want in words. It works on the Plus, Pro and Business plans. It is only a preview, so you still need a Mac to truly install the app on a phone."
+    },
+    {
+      "id": "2026-12-30-tools-02",
+      "title": "KakaoTalk's Hearts asks before it sends any money",
+      "summary": "Kakao started the trial of its AI assistant Hearts on Dec 29 and showed how it works. Swipe the KakaoTalk screen with two fingers to open it. It helps with replies, chat summaries, schedules and Kakao Pay transfers. It asks you to confirm before sending a message or money. The full launch is planned for the first half of next year.",
+      "source": "iNews24"
+    },
+    {
+      "id": "2026-12-30-tools-03",
+      "title": "Korea's president asks for a plan to teach AI in person",
+      "summary": "President Lee proposed at a Dec 29 cabinet meeting that teachers visit senior centers and schools to show people how to use AI. He asked officials to study running it as a jobs program. He also said the free service AI for Everyone still does not perform well enough. For now it is only a request to study the idea.",
+      "source": "TechM"
+    },
+    {
+      "id": "2026-12-30-business-01",
+      "title": "Korea's growth fund approves 34.7 trillion won in 2026",
+      "summary": "Korea's Financial Services Commission said on Dec 29 that the National Growth Fund approved 34.7 trillion won in support this year. That beat its goal of 30 trillion won. The latest approvals, about 1.25 trillion won, include an AI data center in Cheonan and Mangoboost, which makes chips for AI servers. The Cheonan center plans to open in the third quarter (Q3) of 2028.",
+      "source": "eToday"
+    },
+    {
+      "id": "2026-12-30-business-02",
+      "title": "AI companies raised over $600 billion this year",
+      "summary": "Data firm Crunchbase summed up the year's startup funding records. Total investment worldwide passed $800 billion, the most ever. AI companies took more than $600 billion of that, over double last year's record. The largest single round was the $122 billion OpenAI raised in March."
+    },
+    {
+      "id": "2026-12-30-business-03",
+      "title": "UK graduate job ads fall nearly 80% in 4 years",
+      "summary": "The head of UK recruiter Reed said on Dec 29 that AI is quickly swallowing jobs. Graduate job ads on its site fell from about 180,000 to 40,000 in 4 years. But that is one site, and higher taxes also played a part. A survey by another group found graduate hiring rose 4%."
+    },
+    {
+      "id": "2026-12-30-policy-01",
+      "title": "Google says a hacker stole Gemini 4 code",
+      "summary": "Google said on Dec 29 that a hacker copied the code of two Gemini 4 models on Dec 24-25. The attacker used a weakness tied to an employee login to enter a testing area. Google says there is no sign that user data was touched. It has not said whether the core data of the AI was also taken, and it is working with law enforcement."
+    },
+    {
+      "id": "2026-12-30-policy-02",
+      "title": "Anthropic apologizes for secretly collecting device data",
+      "summary": "Anthropic put code that collects device details in its Claude apps without telling users, then removed it. It says this was a test to stop account sales and covered fewer than 10% of personal accounts. It admitted the code could reach more than it needed and apologized. It says it is deleting the data and did not read chats."
+    },
+    {
+      "id": "2026-12-30-policy-03",
+      "title": "PlayStation can now train AI on your personal data",
+      "summary": "Sony changed its PlayStation privacy policy so it can use personal data to develop and train AI. That includes gameplay records and the content of voice and text messages. The policy is dated Sep 29, but the email notice arrived around Christmas. PC Gamer says it could not find a setting to opt out."
+    },
+    {
+      "id": "2026-12-30-policy-04",
+      "title": "Wyoming declares an emergency over AI-aided hacking",
+      "summary": "Wyoming's governor declared a state of emergency on Dec 28 after a run of cyberattacks. The state says AI helped the hackers in attacks on Dec 20 and Dec 25. Most of the data theft is tied to the Dec 25 attack, and its size is still being studied. It is the fourth US state to declare a cyber emergency this month."
+    },
+    {
+      "id": "2026-12-30-policy-05",
+      "title": "Korean group registers only the human part of AI songs",
+      "summary": "A Korean music rights group set rules for registering songs made with AI. From Jan 4, if a person wrote the lyrics and AI made the music, only the lyrics can be registered. Applicants must also name the AI tools they used. A false claim can end the contract and mean paying back royalties.",
+      "source": "Bloter"
+    }
+  ]
+}
