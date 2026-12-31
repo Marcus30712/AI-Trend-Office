@@ -1,0 +1,89 @@
+{
+  "_source": "773bfa593d03",
+  "items": [
+    {
+      "id": "2026-12-31-models-01",
+      "title": "Alibaba releases image AI Qwen-Image-3.5",
+      "summary": "Alibaba released Qwen-Image-3.5 on Dec 30, an AI that makes and edits pictures. The company says details hold up even after more than 100 edits in a row. One 1K image costs $0.012, and for now it is only available through a developer connection. No outside tests have confirmed its ability yet."
+    },
+    {
+      "id": "2026-12-31-models-02",
+      "title": "Alibaba's new voice AI speaks 138 languages",
+      "summary": "Alibaba unveiled the Qwen-Audio-4 voice AI family on Dec 30. It has three models: live conversation, reading text aloud, and turning speech into text. The company says the reading model covers 138 languages and 1 minute of live conversation starts at 0.18 yuan. The reading model's voice ranking score is nearly the same as the earlier model's."
+    },
+    {
+      "id": "2026-12-31-models-03",
+      "title": "A free AI that sees, listens and talks",
+      "summary": "China's OpenBMB released MiniCPM-o 5.5 on Dec 29, an AI that sees, listens and talks. Anyone can download and change it for free. It can answer while it is still listening, and there is a version for Macs with Apple chips. Its higher scores than other voice AIs come from the company's own tests."
+    },
+    {
+      "id": "2026-12-31-research-01",
+      "title": "AI finds hidden heart inflammation on routine CT scans",
+      "summary": "An Oxford-led team built an AI that finds inflammation in heart arteries on CT scans. The study followed more than 19,000 patients for about 7 years. Over half of the heart problems hit people whose usual test showed low risk. The AI could spot risk on CT scans taken without injected dye. The report does not say when hospitals will use it."
+    },
+    {
+      "id": "2026-12-31-research-02",
+      "title": "Anonymous AI-assisted math proof is under review",
+      "summary": "Someone posted an anonymous claim to have solved part of the Langlands program, a huge open project in math. The proof was made with help from AI and runs to 18 million lines of computer code. An MIT mathematician is checking it with AI and has found no errors so far. The review is not finished, so no one knows yet if it is right."
+    },
+    {
+      "id": "2026-12-31-tools-01",
+      "title": "Ask AI for Korea's official statistics",
+      "summary": "A service that lets people ask AI for Korea's national statistics will fully launch in the first half of next year. A trial is already running. You connect KOSIS MCP in the settings of the AI app you use. It searches about 260,000 tables, compares numbers and makes tables and charts. No exact launch date has been given.",
+      "source": "Newspim"
+    },
+    {
+      "id": "2026-12-31-tools-02",
+      "title": "Pixelcut updates its photo background remover",
+      "summary": "Photo editing app Pixelcut released a new version of its AI background remover on Dec 30. It works on the web and in phone apps, and you can try it free on the web. The company says it keeps loose strands of hair intact. See-through objects such as glass are not supported yet."
+    },
+    {
+      "id": "2026-12-31-business-01",
+      "title": "Report: SpaceX used Claude to train Grok",
+      "summary": "The New York Times reports that SpaceX staff used Claude for more than 1 year to improve the company's own AI, Grok. Anthropic does not allow its AI to train rivals without permission. Elon Musk disputed the report, saying the amount was tiny and that he was the one who cut it off. Anthropic declined to comment."
+    },
+    {
+      "id": "2026-12-31-business-02",
+      "title": "5 tech giants may spend $1.2 trillion next year",
+      "summary": "The Financial Times reports that 5 big tech companies could spend $1.2 trillion on facilities and equipment next year. They are Amazon, Alphabet, Meta, Microsoft and Oracle. That could top the rest of the 500 leading US companies combined. It is a forecast by analysts, not a plan announced by the companies."
+    },
+    {
+      "id": "2026-12-31-business-03",
+      "title": "SK hynix to buy 9.3 trillion won of chip machines",
+      "summary": "SK hynix decided on Dec 30 to buy about 9.3135 trillion won of chipmaking machines from ASML of the Netherlands. The machines draw circuits on chips. They will arrive in stages until Dec 31, 2028. The amount may change with exchange rates, and the company did not say how many machines it is buying.",
+      "source": "Polinews"
+    },
+    {
+      "id": "2026-12-31-business-04",
+      "title": "18 AI music acts lose 66% of listeners in 6 months",
+      "summary": "Music site Soulless Music tracked 18 AI acts on Spotify from June to December. Their combined monthly listeners fell 66%, and 17 of them lost listeners. An AI cover of a famous song held up better. One site picked these acts, so they may not show the whole picture."
+    },
+    {
+      "id": "2026-12-31-policy-01",
+      "title": "Korea's public call agents may hang up on AI callers",
+      "summary": "Korea's government issued urgent guidelines on Dec 30 for calls that AI assistants make to public offices. Agents may hang up if the caller hides that it is AI, keeps calling back or is abusive. They will not give an AI answers that need an identity check. Reports of disasters or danger to life are taken first. Weekly users of AI assistants grew from 23,000 in October to 1.17 million in December.",
+      "source": "Ministry of the Interior and Safety"
+    },
+    {
+      "id": "2026-12-31-policy-02",
+      "title": "US names encryption to replace after AI finds flaws",
+      "summary": "US agencies on Dec 30 named the encryption methods that should be replaced quickly. Math research at AI companies had revealed weak points. The list includes the widely used P-256 and Ed25519. The weakest methods should be dealt with right away. Officials did not say if hackers could repeat the findings, and more guidance is coming soon."
+    },
+    {
+      "id": "2026-12-31-policy-03",
+      "title": "5 AI company chiefs to face Congress in February",
+      "summary": "The US House announced on Dec 29 that it will hold an AI safety hearing on Feb 9. The heads of Anthropic, Google, Meta, OpenAI and SpaceX will appear. The incoming committee chair said Congress should set strong safety rules. No law has been decided, and the hearing is for listening to views."
+    },
+    {
+      "id": "2026-12-31-policy-04",
+      "title": "UK regulator urges care when AI invests for you",
+      "summary": "The UK's Financial Conduct Authority said on Dec 29 to check what an AI can do before letting it invest for you. It does not regulate general AI tools. You may not be protected if you lose money. In a survey of 667 adults, 12% were fine with an AI investing 100 pounds without asking each time."
+    },
+    {
+      "id": "2026-12-31-policy-05",
+      "title": "Korea to allow some raw personal data for AI in March",
+      "summary": "Korea announced its AI rule changes for the new year on Dec 31. From March 9, an exception will let developers use lawfully collected personal data in its original form to build AI. It must serve the public interest, have safeguards and pass a privacy commission review. On March 10, a special law will also put data center permits under one office.",
+      "source": "NewsWorks"
+    }
+  ]
+}

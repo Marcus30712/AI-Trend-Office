@@ -1,0 +1,216 @@
+{
+  "collectedAt": "2026-12-31T20:41:44+09:00",
+  "items": [
+    {
+      "id": "2026-12-31-models-01",
+      "title": "알리바바, 이미지 AI Qwen-Image-3.5 공개",
+      "summary": "알리바바가 그림을 만들고 고치는 AI Qwen-Image-3.5를 30일 내놓았다. 100번 넘게 이어서 고쳐도 세부가 흐트러지지 않는다고 회사는 밝혔다. 1K 크기 한 장에 0.012달러이고, 개발자용 연결로만 쓸 수 있다. 다른 곳이 확인한 성능 시험은 아직 없다.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+      "published": "2026-12-30",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-models-02",
+      "title": "알리바바, 138개 언어로 말하는 음성 AI",
+      "summary": "알리바바가 음성 AI 묶음 Qwen-Audio-4를 30일 공개했다. 실시간 대화, 글 읽어 주기, 받아쓰기 모델 세 가지다. 읽어 주기는 138개 언어를 지원하고, 실시간 대화는 1분에 0.18위안부터라고 회사는 밝혔다. 읽어 주기의 목소리 순위 점수는 앞선 모델과 거의 비슷하다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/alibaba-qwen-audio-4-voice-model-family",
+      "published": "2026-12-30",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-models-03",
+      "title": "보고 듣고 말하는 AI, 누구나 내려받게 공개",
+      "summary": "중국 오픈BMB가 보고 듣고 말하는 AI MiniCPM-o 5.5를 29일 공개했다. 누구나 무료로 내려받아 고쳐 쓸 수 있다. 사람 말을 들으면서 동시에 답할 수 있고, 애플 칩을 쓴 맥에서 돌리는 파일도 있다. 다른 음성 AI보다 점수가 높다는 것은 회사가 스스로 잰 결과다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/openbmb-minicpm-o-5-5-open-weights",
+      "published": "2026-12-30",
+      "bot": "models",
+      "industries": [
+        "models"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-research-01",
+      "title": "AI, 흔한 CT로 숨은 심장 염증 찾아",
+      "summary": "옥스퍼드대가 이끈 연구팀이 CT 사진에서 심장 혈관의 염증을 찾는 AI를 내놓았다. 환자 1만 9천여 명을 7년쯤 살핀 결과다. 심장 문제의 절반 넘게는 기존 검사에서 위험이 낮게 나온 사람에게 생겼다. 조영제를 넣지 않는 CT로도 위험을 가려낼 수 있었다. 병원에서 언제 쓸지는 나오지 않았다.",
+      "source": "MLQ",
+      "url": "https://mlq.ai/news/oxford-led-ai-tool-detects-hidden-heart-inflammation-on-routine-non-contrast-ct-scans/",
+      "published": "2026-12-30",
+      "bot": "research",
+      "industries": [
+        "research"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-research-02",
+      "title": "이름 모를 이가 올린 AI 수학 증명 검토 중",
+      "summary": "누군가 이름을 밝히지 않고 수학의 큰 숙제인 랭글랜즈 프로그램의 일부를 풀었다는 글을 올렸다. AI의 도움을 받은 증명으로, 컴퓨터 코드가 1,800만 줄이다. MIT 수학자가 AI로 살피고 있는데 아직 틀린 곳은 나오지 않았다. 검토가 끝나지 않아 맞는 증명인지는 모른다.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
+      "published": "2026-12-29",
+      "bot": "research",
+      "industries": [
+        "research"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-tools-01",
+      "title": "AI에 말로 물어 국가통계 찾기, 내년 정식 시작",
+      "summary": "나라 통계를 AI에게 말로 물어보는 서비스가 내년 상반기에 정식으로 시작한다. 지금은 시범 운영 중이다. 쓰던 AI 앱의 설정에서 KOSIS MCP를 연결하면 된다. 통계표 26만여 개를 찾아 비교하고 표와 차트로도 만들어 준다. 정확한 시작 날짜는 아직 나오지 않았다.",
+      "source": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261230001125",
+      "published": "2026-12-31",
+      "bot": "tools",
+      "industries": [
+        "tools"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-tools-02",
+      "title": "사진 배경 지우는 Pixelcut, 새 판 공개",
+      "summary": "사진 편집 앱 Pixelcut이 배경을 지우는 AI의 새 판을 30일 내놓았다. 웹과 휴대폰 앱에서 쓸 수 있고, 웹에서는 무료로 써 볼 수 있다. 회사는 흩날리는 머리카락도 잘 살린다고 밝혔다. 유리처럼 비치는 물건은 아직 잘 지원하지 않는다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/pixelcut-background-remover-v4-api-price-cut",
+      "published": "2026-12-30",
+      "bot": "tools",
+      "industries": [
+        "tools"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-business-01",
+      "title": "스페이스X, Claude로 Grok 가르쳤다는 보도",
+      "summary": "뉴욕타임스 보도에 따르면 스페이스X 직원들이 1년 넘게 Claude를 써서 자사 AI Grok을 개선했다. 앤트로픽은 허락 없이 경쟁 AI를 가르치는 데 쓰지 못하게 한다. 머스크는 쓴 양이 아주 적고 자기가 먼저 끊었다고 반박했다. 앤트로픽은 답하지 않았다.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+      "published": "2026-12-30",
+      "bot": "business",
+      "industries": [
+        "business",
+        "policy"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-business-02",
+      "title": "빅테크 5곳, 내년 1.2조 달러 투자 전망",
+      "summary": "파이낸셜타임스 보도에 따르면 큰 기술 회사 5곳의 내년 시설 투자가 1조 2천억 달러에 이를 전망이다. 아마존, 알파벳, 메타, 마이크로소프트, 오라클이다. 미국 대표 기업 500곳 가운데 나머지를 모두 합친 것보다 많을 수 있다. 분석가들의 예상이고 회사가 밝힌 계획은 아니다.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/big-tech-capex-2027-outspend-sp-500",
+      "published": "2026-12-30",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-business-03",
+      "title": "SK하이닉스, 반도체 장비 9.3조 원 계약",
+      "summary": "SK하이닉스가 네덜란드 ASML에서 반도체 장비를 약 9조 3,135억 원어치 사기로 30일 정했다. 칩에 회로를 그리는 장비다. 2028년 12월 31일까지 차례로 들여온다. 금액은 환율에 따라 달라질 수 있고, 몇 대인지는 밝히지 않았다.",
+      "source": "폴리뉴스",
+      "url": "https://www.polinews.co.kr/news/articleView.html?idxno=752074",
+      "published": "2026-12-31",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-business-04",
+      "title": "AI 가수 18팀, 반년 새 청취자 66% 줄어",
+      "summary": "음악 매체 소울리스 뮤직이 스포티파이의 AI 가수 18팀을 6월부터 12월까지 살폈다. 한 달 청취자를 모두 합치니 66% 줄었고, 17팀이 청취자를 잃었다. 반면 유명 노래를 AI로 다시 부른 곡은 덜 줄었다. 한 매체가 고른 가수들이라 전체 모습은 아닐 수 있다.",
+      "source": "Analytics India Magazine",
+      "url": "https://analyticsindiamag.com/ai-news/ai-artists-lose-66-of-their-spotify-listeners-in-six-months",
+      "published": "2026-12-30",
+      "bot": "business",
+      "industries": [
+        "business"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-policy-01",
+      "title": "공공 상담사, AI가 건 전화 끊을 수 있다",
+      "summary": "정부가 AI 비서가 공공기관에 거는 전화를 다루는 긴급 지침을 30일 내놓았다. AI라고 밝히지 않거나, 되풀이해 걸거나, 욕을 하면 상담사가 끊을 수 있다. 본인 확인이 필요한 일은 AI에게 답하지 않는다. 재난이나 생명이 걸린 신고는 먼저 받는다. AI 비서를 쓰는 사람은 10월 2만 3천 명에서 12월 117만 명으로 늘었다.",
+      "source": "행정안전부",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?amp=&amp=&amp=&amp=&newsId=156796022&pWiseMinistry=ministryNews&repCode=A00031&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98",
+      "published": "2026-12-30",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "tools"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-policy-02",
+      "title": "미국 정부, AI가 약점 찾은 암호 교체 권고",
+      "summary": "미국 정부 기관들이 서둘러 바꿔야 할 암호 방식의 이름을 30일 공개했다. AI 회사들의 수학 연구에서 약점이 드러났기 때문이다. 널리 쓰이는 P-256과 Ed25519도 들어 있다. 가장 약한 방식은 바로 조치하라고 했다. 해커가 같은 방법을 쓸 수 있는지는 밝히지 않았고, 추가 안내가 곧 나온다.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/",
+      "published": "2026-12-30",
+      "bot": "policy",
+      "industries": [
+        "policy",
+        "research"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-policy-03",
+      "title": "AI 회사 대표 5명, 2월 미국 의회 선다",
+      "summary": "미국 하원이 2월 9일 AI 안전 청문회를 열기로 했다고 29일 발표했다. 앤트로픽, 구글, 메타, 오픈AI, 스페이스X의 대표가 나온다. 새 위원장이 될 의원은 의회가 강한 안전 규칙을 만들어야 한다고 말했다. 아직 정해진 법은 없고, 의견을 듣는 자리다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/house-ai-ceos-hearing-february-2027",
+      "published": "2026-12-30",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-policy-04",
+      "title": "영국 금융당국, AI에 투자 맡길 때 주의 당부",
+      "summary": "영국 금융감독청이 AI에게 투자를 맡기기 전에 무엇을 할 수 있는지 확인하라고 29일 알렸다. 일반 AI 도구는 이 기관의 감독을 받지 않는다. 손해가 나도 보호받지 못할 수 있다. 성인 667명 조사에서 12%는 AI가 매번 묻지 않고 100파운드를 투자해도 괜찮다고 답했다.",
+      "source": "ai.info",
+      "url": "https://ai.info/news/fca-warning-ai-agents-investing-consumers",
+      "published": "2026-12-30",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-policy-05",
+      "title": "개인정보 원본, 3월부터 AI 개발에 일부 허용",
+      "summary": "정부가 새해 달라지는 AI 제도를 31일 발표했다. 3월 9일부터 적법하게 모은 개인정보를 가리지 않고 AI 개발에 쓸 수 있는 예외가 생긴다. 공익에 필요하고 안전장치를 갖춰야 하며, 개인정보보호위원회의 심의를 거친다. 3월 10일에는 데이터센터 허가를 한곳에서 처리하는 특별법도 시행된다.",
+      "source": "뉴스웍스",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=908799",
+      "published": "2026-12-31",
+      "bot": "policy",
+      "industries": [
+        "policy"
+      ],
+      "collected": "2026-12-31"
+    }
+  ]
+}
