@@ -292,3 +292,11 @@ h2.today-title { margin: 4px 0 14px; font-size: 19px; line-height: 1.45; letter-
 .card-warn { min-height: 1.4em; color: var(--warn-ink); font-weight: 600; }
 .card-warn:empty { min-height: 0; margin: 6px 0; }
 .card-maker .btn[disabled] { opacity: .45; }
+
+/* 글자 링크: 글자 크기는 그대로 두고 손가락으로 누르는 자리만 위아래로 넓힌다 (2026-12-31 검수) */
+.back, .pm-link, .src a, .adv-date a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.back { margin-bottom: 4px; }
+details.role summary { padding: 8px 12px; margin: -8px -12px; }
+details.role[open] summary { margin-bottom: 0; }
+.lang-pick { padding-block: 0; }
+.lang-pick select { padding-block: 9px; }
