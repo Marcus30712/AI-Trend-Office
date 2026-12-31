@@ -1,0 +1,190 @@
+﻿파일 경로,파일 유형,크기(바이트),주요 역할,수정·관리 메모
+.claude/settings.json,JSON 데이터,538,Claude Code 안전 설정(권한·훅),ChatGPT 환경에서는 적용되지 않음. 같은 규칙을 작업 지침으로 옮길 것
+.github/workflows/test.yml,설정(YAML),332,GitHub Actions 자동 검사 설정,바꾸면 PR 검사 범위가 달라짐
+.gitignore,gitignore,43,Git 제외 목록,
+.nojekyll,nojekyll,0,GitHub Pages가 파일을 그대로 내보내게 하는 표시,지우지 않음
+CLAUDE.md,문서(Markdown),3067,AI 작업 지침(테스트·배포·지킬 것),ChatGPT가 먼저 읽을 문서. 이름은 그대로 두고 내용 유지
+LOG.md,문서(Markdown),7184,작업 기록(판·변경마다),변경마다 항목 추가
+README.ko.md,문서(Markdown),2877,저장소 소개,
+README.md,문서(Markdown),2739,저장소 소개,
+app/card-draw.js,자바스크립트,3533,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/copy.js,자바스크립트,20002,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/load.js,자바스크립트,2480,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/main.js,자바스크립트,26842,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/markdown.js,자바스크립트,2006,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/params.js,자바스크립트,381,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/pm-art.js,자바스크립트,226,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/route.js,자바스크립트,552,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/store.js,자바스크립트,608,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/style.css,CSS,21303,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+app/views.js,자바스크립트,34287,화면 코드(보기·문구·스타일),바꾸면 config/version.json 판 번호 올림
+assets/icons/icon-192.png,그림(PNG),4162,그림·로고·아이콘,
+assets/icons/icon-512.png,그림(PNG),10693,그림·로고·아이콘,
+assets/icons/maskable-192.png,그림(PNG),3858,그림·로고·아이콘,
+assets/icons/maskable-512.png,그림(PNG),9966,그림·로고·아이콘,
+assets/logo/logo.svg,그림(SVG),597,그림·로고·아이콘,
+assets/pm/alert.svg,그림(SVG),2127,그림·로고·아이콘,
+assets/pm/brief.svg,그림(SVG),2165,그림·로고·아이콘,
+assets/pm/face.svg,그림(SVG),1350,그림·로고·아이콘,
+assets/pm/ideas.svg,그림(SVG),2149,그림·로고·아이콘,
+assets/pm/waiting.svg,그림(SVG),1903,그림·로고·아이콘,
+assets/pm/weekly.svg,그림(SVG),2300,그림·로고·아이콘,
+assets/team/act.svg,그림(SVG),1162,그림·로고·아이콘,
+assets/team/big.svg,그림(SVG),1268,그림·로고·아이콘,
+assets/team/business.svg,그림(SVG),1283,그림·로고·아이콘,
+assets/team/models.svg,그림(SVG),1212,그림·로고·아이콘,
+assets/team/policy.svg,그림(SVG),1148,그림·로고·아이콘,
+assets/team/research.svg,그림(SVG),1357,그림·로고·아이콘,
+assets/team/risk.svg,그림(SVG),1274,그림·로고·아이콘,
+assets/team/tools.svg,그림(SVG),1061,그림·로고·아이콘,
+bots/advice.md,문서(Markdown),5905,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/common.md,문서(Markdown),10108,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/interview.md,문서(Markdown),4626,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/morning.md,문서(Markdown),5189,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/sources.md,문서(Markdown),2947,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/translate.md,문서(Markdown),5296,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+bots/weekly.md,문서(Markdown),3756,봇 지시문(무엇을 어떻게 모으고 쓸지),다른 AI 서비스에서 이어갈 때 그대로 쓸 원본
+config/office.json,JSON 데이터,5176,봇·분야 목록과 기능 스위치,이미 있는 id는 지우거나 바꾸지 않음
+config/version.json,JSON 데이터,431,판 번호·바뀐 점,
+data/advice/2026-12-26.json,JSON 데이터,5511,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/en/advice/2026-12-26.json,JSON 데이터,3995,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-25.json,JSON 데이터,7304,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-26.json,JSON 데이터,7289,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-27.json,JSON 데이터,7975,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-28.json,JSON 데이터,7673,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-29.json,JSON 데이터,6526,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-30.json,JSON 데이터,6815,영어 번역 데이터,봇이 추가
+data/en/items/2026-12-31.json,JSON 데이터,7413,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-25-briefing.json,JSON 데이터,773,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-26-briefing.json,JSON 데이터,898,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-26-weekly.json,JSON 데이터,3199,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-27-briefing.json,JSON 데이터,783,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-28-briefing.json,JSON 데이터,887,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-29-briefing.json,JSON 데이터,902,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-30-briefing.json,JSON 데이터,828,영어 번역 데이터,봇이 추가
+data/en/reports/2026-12-31-briefing.json,JSON 데이터,900,영어 번역 데이터,봇이 추가
+data/index.json,JSON 데이터,4288,데이터 목차(생성물),tools/build-index.mjs가 만듦
+data/items/2026-12-25.json,JSON 데이터,12023,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-26.json,JSON 데이터,12126,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-27.json,JSON 데이터,13800,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-28.json,JSON 데이터,13303,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-29.json,JSON 데이터,10516,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-30.json,JSON 데이터,11438,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/items/2026-12-31.json,JSON 데이터,12212,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-25-briefing.json,JSON 데이터,1465,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-26-briefing.json,JSON 데이터,1611,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-26-weekly.json,JSON 데이터,4557,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-27-briefing.json,JSON 데이터,1601,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-28-briefing.json,JSON 데이터,1598,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-29-briefing.json,JSON 데이터,1556,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-30-briefing.json,JSON 데이터,1587,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+data/reports/2026-12-31-briefing.json,JSON 데이터,1575,봇이 올린 소식·보고서 데이터,손으로 고치지 않음. validate.mjs 통과 필요
+docs/img/card-en-01.png,그림(PNG),322124,운영 안내·설계·계획·README 그림,
+docs/img/card-en-02.png,그림(PNG),243496,운영 안내·설계·계획·README 그림,
+docs/img/card-en-03.png,그림(PNG),343096,운영 안내·설계·계획·README 그림,
+docs/img/card-en-04.png,그림(PNG),280032,운영 안내·설계·계획·README 그림,
+docs/img/card-en-05.png,그림(PNG),298079,운영 안내·설계·계획·README 그림,
+docs/img/card-ko-01.png,그림(PNG),284613,운영 안내·설계·계획·README 그림,
+docs/img/card-ko-02.png,그림(PNG),187154,운영 안내·설계·계획·README 그림,
+docs/img/card-ko-03.png,그림(PNG),305545,운영 안내·설계·계획·README 그림,
+docs/img/card-ko-04.png,그림(PNG),219371,운영 안내·설계·계획·README 그림,
+docs/img/card-ko-05.png,그림(PNG),239096,운영 안내·설계·계획·README 그림,
+docs/operations.md,문서(Markdown),7355,운영 안내·설계·계획·README 그림,
+docs/superpowers/plans/2026-12-25-ai-trend-office.md,문서(Markdown),12891,운영 안내·설계·계획·README 그림,
+docs/superpowers/specs/2026-12-25-ai-trend-office-design.md,문서(Markdown),21300,운영 안내·설계·계획·README 그림,
+index.html,HTML,2120,오피스 화면 한 장,바꾸면 sw.js 다시 만들고 판 번호 올림
+lib/advice.js,자바스크립트,6458,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/cache.js,자바스크립트,1988,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/card.js,자바스크립트,3433,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/config-lang.js,자바스크립트,431,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/dates.js,자바스크립트,881,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/feed.js,자바스크립트,778,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/i18n.js,자바스크립트,7528,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/lang.js,자바스크립트,490,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/pm.js,자바스크립트,1844,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/posts.js,자바스크립트,1967,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/prefs.js,자바스크립트,1112,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/schedule.js,자바스크립트,2117,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/schema.js,자바스크립트,9284,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/seal.js,자바스크립트,2128,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/status.js,자바스크립트,702,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/text.js,자바스크립트,510,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/theme.js,자바스크립트,253,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/today.js,자바스크립트,2045,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/update.js,자바스크립트,1833,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/url.js,자바스크립트,200,화면이 쓰는 계산·규칙 코드(테스트 대상),
+lib/windows.js,자바스크립트,4535,화면이 쓰는 계산·규칙 코드(테스트 대상),
+manifest.webmanifest,앱 매니페스트,842,홈 화면 앱 정보,
+package.json,JSON 데이터,140,Node 설정(테스트 명령·의존성),
+scripts/check.sh,셸 스크립트,951,Claude 종료 훅용 검사 스크립트,
+sw.js,자바스크립트,8798,서비스 워커(생성물),직접 고치지 않음. sw.js.template을 고치고 tools/sw_list.py
+sw.js.template,템플릿,5699,서비스 워커 원본,
+tests/advice-fixtures.js,자바스크립트,2219,단위 테스트·화면 확인,
+tests/advice-tools.test.js,자바스크립트,8403,단위 테스트·화면 확인,
+tests/advice-views.test.js,자바스크립트,8592,단위 테스트·화면 확인,
+tests/advice.test.js,자바스크립트,4789,단위 테스트·화면 확인,
+tests/assets.test.js,자바스크립트,2046,단위 테스트·화면 확인,
+tests/bot-guides.test.js,자바스크립트,7081,단위 테스트·화면 확인,
+tests/bot-share.test.js,자바스크립트,1449,단위 테스트·화면 확인,
+tests/build-index.test.js,자바스크립트,3498,단위 테스트·화면 확인,
+tests/cache.test.js,자바스크립트,3566,단위 테스트·화면 확인,
+tests/card-draw.test.js,자바스크립트,2274,단위 테스트·화면 확인,
+tests/card-views.test.js,자바스크립트,2809,단위 테스트·화면 확인,
+tests/card.test.js,자바스크립트,3514,단위 테스트·화면 확인,
+tests/context.test.js,자바스크립트,4654,단위 테스트·화면 확인,
+tests/copy-en.test.js,자바스크립트,2956,단위 테스트·화면 확인,
+tests/dates-en.test.js,자바스크립트,1105,단위 테스트·화면 확인,
+tests/fake-en.mjs,자바스크립트(모듈),995,단위 테스트·화면 확인,
+tests/fixpass.test.js,자바스크립트,2626,단위 테스트·화면 확인,
+tests/fixtures/data/advice/2026-12-05.json,JSON 데이터,3093,단위 테스트·화면 확인,
+tests/fixtures/data/index.json,JSON 데이터,1596,단위 테스트·화면 확인,
+tests/fixtures/data/items/2026-12-01.json,JSON 데이터,1788,단위 테스트·화면 확인,
+tests/fixtures/data/items/2026-12-02.json,JSON 데이터,3092,단위 테스트·화면 확인,
+tests/fixtures/data/items/2026-12-05.json,JSON 데이터,2181,단위 테스트·화면 확인,
+tests/fixtures/data/reports/2026-12-02-briefing.json,JSON 데이터,891,단위 테스트·화면 확인,
+tests/fixtures/data/reports/2026-12-05-briefing.json,JSON 데이터,817,단위 테스트·화면 확인,
+tests/fixtures/data/reports/2026-12-05-weekly.json,JSON 데이터,1891,단위 테스트·화면 확인,
+tests/helpers.js,자바스크립트,2382,단위 테스트·화면 확인,
+tests/i18n.test.js,자바스크립트,7757,단위 테스트·화면 확인,
+tests/icons.test.js,자바스크립트,3159,단위 테스트·화면 확인,
+tests/lang.test.js,자바스크립트,1624,단위 테스트·화면 확인,
+tests/leftovers.test.js,자바스크립트,2455,단위 테스트·화면 확인,
+tests/load.test.js,자바스크립트,6202,단위 테스트·화면 확인,
+tests/markdown.test.js,자바스크립트,2564,단위 테스트·화면 확인,
+tests/pm-names.test.js,자바스크립트,2548,단위 테스트·화면 확인,
+tests/pm.test.js,자바스크립트,2166,단위 테스트·화면 확인,
+tests/polish.test.js,자바스크립트,2157,단위 테스트·화면 확인,
+tests/prefs.test.js,자바스크립트,1496,단위 테스트·화면 확인,
+tests/readme.test.js,자바스크립트,2442,단위 테스트·화면 확인,
+tests/review-fixes.test.js,자바스크립트,1809,단위 테스트·화면 확인,
+tests/route.test.js,자바스크립트,1180,단위 테스트·화면 확인,
+tests/schedule.test.js,자바스크립트,2354,단위 테스트·화면 확인,
+tests/schema.test.js,자바스크립트,6188,단위 테스트·화면 확인,
+tests/screens.py,파이썬,40202,단위 테스트·화면 확인,
+tests/settings-view.test.js,자바스크립트,4175,단위 테스트·화면 확인,
+tests/status-feed.test.js,자바스크립트,3496,단위 테스트·화면 확인,
+tests/sw-list.test.js,자바스크립트,447,단위 테스트·화면 확인,
+tests/sw-run.test.js,자바스크립트,9538,단위 테스트·화면 확인,
+tests/sw-template.test.js,자바스크립트,1201,단위 테스트·화면 확인,
+tests/tags.test.js,자바스크립트,2766,단위 테스트·화면 확인,
+tests/team.test.js,자바스크립트,2870,단위 테스트·화면 확인,
+tests/theme.test.js,자바스크립트,1190,단위 테스트·화면 확인,
+tests/today.test.js,자바스크립트,3050,단위 테스트·화면 확인,
+tests/ui-polish.test.js,자바스크립트,3150,단위 테스트·화면 확인,
+tests/update.test.js,자바스크립트,7192,단위 테스트·화면 확인,
+tests/validate-en.test.js,자바스크립트,4991,단위 테스트·화면 확인,
+tests/validate.test.js,자바스크립트,5398,단위 테스트·화면 확인,
+tests/views-detail.test.js,자바스크립트,8203,단위 테스트·화면 확인,
+tests/views-en.test.js,자바스크립트,7609,단위 테스트·화면 확인,
+tests/views.test.js,자바스크립트,9905,단위 테스트·화면 확인,
+tests/windows.test.js,자바스크립트,3511,단위 테스트·화면 확인,
+tools/build-index.mjs,자바스크립트(모듈),831,데이터 검사·목차·잠그기·아이콘 도구,
+tools/context.mjs,자바스크립트(모듈),2604,데이터 검사·목차·잠그기·아이콘 도구,
+tools/data-io.mjs,자바스크립트(모듈),1614,데이터 검사·목차·잠그기·아이콘 도구,
+tools/i18n-node.mjs,자바스크립트(모듈),1998,데이터 검사·목차·잠그기·아이콘 도구,
+tools/make_cards.py,파이썬,19284,데이터 검사·목차·잠그기·아이콘 도구,
+tools/make_icons.py,파이썬,1145,데이터 검사·목차·잠그기·아이콘 도구,
+tools/seal-interview.mjs,자바스크립트(모듈),2558,데이터 검사·목차·잠그기·아이콘 도구,
+tools/sw_list.py,파이썬,2134,데이터 검사·목차·잠그기·아이콘 도구,
+tools/translate-todo.mjs,자바스크립트(모듈),521,데이터 검사·목차·잠그기·아이콘 도구,
+tools/validate.mjs,자바스크립트(모듈),5353,데이터 검사·목차·잠그기·아이콘 도구,
