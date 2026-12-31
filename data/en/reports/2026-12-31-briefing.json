@@ -1,0 +1,15 @@
+{
+  "_source": "5e734518eb96",
+  "headline": "Korea's public call agents may hang up on AI callers",
+  "pmNote": "Boss, sorry I'm late today! There are now guidelines for how public offices handle calls from AI assistants. If you have an AI make calls for you, let it say it is an AI first, and handle anything that needs an identity check yourself. Start with the Rules & Safety section, then try asking for national statistics, a find from the Tools & Features Robot.",
+  "ideas": [
+    {
+      "title": "A note for AI phone calls",
+      "description": "A one-page note to fill in before an AI assistant calls for you: what it should say, what to ask, and what to do yourself."
+    },
+    {
+      "title": "My town in one page of statistics",
+      "description": "A one-page sheet for study or presentations: ask AI for the statistics you want and collect them as tables and charts."
+    }
+  ]
+}

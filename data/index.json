@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T11:41:44.862Z",
+ "generatedAt": "2026-12-31T11:42:03.003Z",
  "lastCollectedAt": "2026-12-31T20:41:44+09:00",
  "itemFiles": [
   "2026-12-31.json",
@@ -29,9 +29,26 @@
   "reports/2026-12-27-briefing.json",
   "reports/2026-12-28-briefing.json",
   "reports/2026-12-29-briefing.json",
-  "reports/2026-12-30-briefing.json"
+  "reports/2026-12-30-briefing.json",
+  "reports/2026-12-31-briefing.json"
  ],
  "reports": [
+  {
+   "id": "2026-12-31-briefing",
+   "type": "briefing",
+   "date": "2026-12-31",
+   "headline": "공공 상담사, AI가 건 전화 끊을 수 있다",
+   "itemCount": 13,
+   "ideaCount": 2,
+   "industries": [
+    "models",
+    "research",
+    "tools",
+    "business",
+    "policy"
+   ],
+   "enHeadline": "Korea's public call agents may hang up on AI callers"
+  },
   {
    "id": "2026-12-30-briefing",
    "type": "briefing",
@@ -165,7 +182,7 @@
    "newCount": 5
   },
   "editor": {
-   "lastRun": "2026-12-30T08:33:27+09:00",
+   "lastRun": "2026-12-31T20:42:02+09:00",
    "newCount": 1
   }
  }
